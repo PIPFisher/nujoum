@@ -2,7 +2,7 @@
   "name": "Nujoum — Mon ciel étoilé",
   "short_name": "Nujoum",
   "start_url": "./",
-  "display": "standalone",
+  "display": "browser",
   "background_color": "#070b1f",
   "theme_color": "#070b1f",
   "icons": [

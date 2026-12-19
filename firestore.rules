@@ -24,8 +24,10 @@ service cloud.firestore {
     function validTheme(t) { return t in ['night', 'aurora', 'desert', 'ocean', 'lanterns']; }
     function validAv(a) { return a is string && a.size() <= 40; }
     // Une étoile par compte et par ciel : l'identifiant du document est celui de l'auteur.
+    // Une étoile supprimée par le propriétaire ne peut pas être remise par son auteur.
+    function blocked(s, u) { return exists(/databases/$(database)/documents/skies/$(s)/blocked/$(u)); }
     function canWriteOwn(skyId, uid) {
-      return signedIn() && me() == uid && !opened() && exists(skyDoc(skyId)) && !isOwner(skyId);
+      return signedIn() && me() == uid && !opened() && exists(skyDoc(skyId)) && !isOwner(skyId) && !blocked(skyId, uid);
     }
     // L'auteur peut retirer son étoile avant l'ouverture ; le propriétaire peut toujours supprimer une étoile
     function canDelete(skyId, uid) {
@@ -56,15 +58,19 @@ service cloud.firestore {
     }
 
     // Compte : retient le ciel de chaque personne. Créé une seule fois, jamais modifié.
+    // Lisible par tous : il ne contient que l'identifiant du ciel (pour « Lui rendre une étoile »).
     match /accounts/{uid} {
-      allow get: if signedIn() && me() == uid;
+      allow get: if true;
       allow list: if false;
       allow create: if signedIn() && me() == uid
         && request.resource.data.keys().hasOnly(['sky', 'createdAt'])
         && request.resource.data.createdAt == request.time
         && request.resource.data.sky is string
+        && request.resource.data.sky.matches('^[a-z0-9]{6}$')
         && getAfter(skyDoc(request.resource.data.sky)).data.ownerUid == uid;
-      allow update, delete: if false;
+      allow update: if false;
+      // Suppression du compte seulement avec son ciel (sinon on pourrait se créer un deuxième ciel)
+      allow delete: if signedIn() && me() == uid && !existsAfter(skyDoc(resource.data.sky));
     }
 
     match /skies/{skyId} {
@@ -89,21 +95,31 @@ service cloud.firestore {
         && (!request.resource.data.diff(resource.data).affectedKeys().hasAny(['lastSeen'])
             || (request.resource.data.lastSeen == request.time
                 && request.time > resource.data.get('lastSeen', timestamp.value(0)) + duration.value(60, 's')));
-      allow delete: if false;
+      // Suppression du ciel seulement avec le compte (bouton « Supprimer mon compte et mon ciel »)
+      allow delete: if isOwner(skyId) && !existsAfter(acctDoc(me()));
 
       // Partie visible des étoiles : prénom, type, couleur
       match /stars/{uid} {
         allow read: if true;
-        allow create: if canWriteOwn(skyId, uid) && validStar();
+        allow create: if canWriteOwn(skyId, uid) && validStar()
+          && existsAfter(/databases/$(database)/documents/skies/$(skyId)/messages/$(uid));
         allow update: if canWriteOwn(skyId, uid) && validStar() && notTooFast();
         allow delete: if canDelete(skyId, uid);
+      }
+
+      // Auteurs bloqués (étoile supprimée par le propriétaire)
+      match /blocked/{uid} {
+        allow read: if false;
+        allow create, update: if isOwner(skyId) && request.resource.data.size() == 0;
+        allow delete: if false;
       }
 
       // Contenu scellé des messages
       match /messages/{uid} {
         allow get: if (signedIn() && me() == uid) || (isOwner(skyId) && opened());
         allow list: if isOwner(skyId) && opened();
-        allow create: if canWriteOwn(skyId, uid) && validMessage();
+        allow create: if canWriteOwn(skyId, uid) && validMessage()
+          && existsAfter(/databases/$(database)/documents/skies/$(skyId)/stars/$(uid));
         allow update: if canWriteOwn(skyId, uid) && validMessage() && notTooFast();
         allow delete: if canDelete(skyId, uid);
       }
@@ -116,7 +132,7 @@ service cloud.firestore {
         && existsAfter(/databases/$(database)/documents/skies/$(skyId)/stars/$(uid))
         && request.resource.data.keys().hasOnly(['at'])
         && request.resource.data.at == request.time;
-      allow delete: if false;
+      allow delete: if signedIn() && me() == uid;
     }
   }
 }
