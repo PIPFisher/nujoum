@@ -1,0 +1,110 @@
+rules_version = '2';
+
+// Nujoum — règles de sécurité Firestore
+// Les messages restent illisibles pour tout le monde (y compris la propriétaire)
+// jusqu'au 1er janvier 2027 à 00:00 GMT, soit minuit à l'heure du Maroc.
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() { return request.auth != null; }
+    function opened() { return request.time >= timestamp.date(2027, 1, 1); }
+    function skyDoc(s) { return /databases/$(database)/documents/skies/$(s); }
+    function isOwner(s) {
+      return signedIn() && (
+        get(skyDoc(s)).data.ownerUid == request.auth.uid ||
+        exists(/databases/$(database)/documents/skies/$(s)/owners/$(request.auth.uid))
+      );
+    }
+    function validName(n) { return n is string && n.size() >= 1 && n.size() <= 24; }
+    function validKind(k) { return k in ['wish', 'doua', 'memory', 'thanks']; }
+    function validColor(c) { return c in ['gold', 'silver', 'rose', 'turquoise', 'mint']; }
+    function validTheme(t) { return t in ['night', 'aurora', 'desert', 'ocean', 'lanterns']; }
+    function validAv(a) { return a is string && a.size() <= 40; }
+    // Une étoile par personne et par ciel : l'identifiant du document est celui de l'auteur.
+    // On ne peut pas déposer d'étoile dans son propre ciel.
+    function canWriteOwn(skyId, uid) {
+      return signedIn() && request.auth.uid == uid && !opened() && exists(skyDoc(skyId)) && !isOwner(skyId);
+    }
+    function canDelete(skyId, uid) {
+      return (signedIn() && request.auth.uid == uid && !opened()) || (isOwner(skyId) && opened());
+    }
+
+    match /skies/{skyId} {
+      allow get: if true;
+      allow list: if false;
+      allow create: if signedIn()
+        && skyId.matches('^[a-z0-9]{6}$')
+        && request.resource.data.keys().hasOnly(['name', 'ownerUid', 'createdAt', 'avatar', 'theme'])
+        && validName(request.resource.data.name)
+        && request.resource.data.ownerUid == request.auth.uid
+        && request.resource.data.createdAt == request.time
+        && validAv(request.resource.data.get('avatar', ''))
+        && validTheme(request.resource.data.get('theme', 'night'));
+      // La propriétaire peut changer son avatar et le décor de son ciel
+      allow update: if isOwner(skyId)
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['avatar', 'theme'])
+        && validAv(request.resource.data.get('avatar', ''))
+        && validTheme(request.resource.data.get('theme', 'night'));
+      allow delete: if false;
+
+      // Récupération du ciel sur un autre téléphone, avec le code secret
+      match /owners/{uid} {
+        allow get: if signedIn() && request.auth.uid == uid;
+        allow create: if signedIn() && request.auth.uid == uid
+          && request.resource.data.keys().hasOnly(['code'])
+          && request.resource.data.code == get(/databases/$(database)/documents/secrets/$(skyId)).data.code;
+        allow update, delete: if false;
+      }
+
+      // Partie visible des étoiles : prénom, type, couleur
+      match /stars/{uid} {
+        allow read: if true;
+        allow create, update: if canWriteOwn(skyId, uid)
+          && request.resource.data.keys().hasOnly(['from', 'kind', 'color', 'av', 'createdAt'])
+          && validName(request.resource.data.from)
+          && validKind(request.resource.data.kind)
+          && validColor(request.resource.data.color)
+          && validAv(request.resource.data.get('av', ''))
+          && request.resource.data.createdAt == request.time;
+        allow delete: if canDelete(skyId, uid);
+      }
+
+      // Contenu scellé des messages
+      match /messages/{uid} {
+        allow get: if (signedIn() && request.auth.uid == uid) || (isOwner(skyId) && opened());
+        allow list: if isOwner(skyId) && opened();
+        allow create, update: if canWriteOwn(skyId, uid)
+          && request.resource.data.keys().hasOnly(['from', 'kind', 'text', 'createdAt'])
+          && validName(request.resource.data.from)
+          && validKind(request.resource.data.kind)
+          && request.resource.data.text is string
+          && request.resource.data.text.size() >= 1
+          && request.resource.data.text.size() <= 400
+          && request.resource.data.createdAt == request.time;
+        allow delete: if canDelete(skyId, uid);
+      }
+    }
+
+    // Étoiles envoyées par chaque personne (pour les points et les badges)
+    match /users/{uid}/given/{skyId} {
+      allow read: if signedIn() && request.auth.uid == uid;
+      allow create, update: if signedIn() && request.auth.uid == uid
+        && existsAfter(/databases/$(database)/documents/skies/$(skyId)/stars/$(uid))
+        && request.resource.data.keys().hasOnly(['at'])
+        && request.resource.data.at == request.time;
+      allow delete: if false;
+    }
+
+    // Codes secrets : jamais lisibles depuis le site
+    match /secrets/{skyId} {
+      allow read: if false;
+      allow create: if signedIn()
+        && getAfter(/databases/$(database)/documents/skies/$(skyId)).data.ownerUid == request.auth.uid
+        && request.resource.data.keys().hasOnly(['code'])
+        && request.resource.data.code is string
+        && request.resource.data.code.size() == 6;
+      allow update, delete: if false;
+    }
+  }
+}
