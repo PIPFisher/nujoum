@@ -1194,6 +1194,7 @@ const SKYLINE = `<svg class="skyline" viewBox="0 0 400 96" preserveAspectRatio="
 
 /* ---------- Démarrage ---------- */
 applyLang();
+$("#view").replaceChildren(h("div", { class: "spin" }), h("p", { class: "center muted" }, t("loading")));
 (async () => {
   try { api = CONFIG.firebase ? await makeFirebase(CONFIG.firebase) : makeDemo(); }
   catch (e) { console.error(e); return renderError(); }
