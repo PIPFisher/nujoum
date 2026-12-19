@@ -26,8 +26,32 @@ service cloud.firestore {
     function canWriteOwn(skyId, uid) {
       return signedIn() && request.auth.uid == uid && !opened() && exists(skyDoc(skyId)) && !isOwner(skyId);
     }
+    // L'auteur peut retirer son étoile avant l'ouverture ; la propriétaire peut toujours supprimer une étoile
     function canDelete(skyId, uid) {
-      return (signedIn() && request.auth.uid == uid && !opened()) || (isOwner(skyId) && opened());
+      return (signedIn() && request.auth.uid == uid && !opened()) || isOwner(skyId);
+    }
+    // Pas plus d'une modification toutes les 20 secondes
+    function notTooFast() {
+      return request.time > resource.data.createdAt + duration.value(20, 's');
+    }
+    function validStar() {
+      return request.resource.data.keys().hasOnly(['from', 'kind', 'color', 'av', 'sky', 'createdAt'])
+        && (!('sky' in request.resource.data) || (request.resource.data.sky is string
+            && request.resource.data.sky.matches('^[a-z0-9]{6}$') && isOwner(request.resource.data.sky)))
+        && validName(request.resource.data.from)
+        && validKind(request.resource.data.kind)
+        && validColor(request.resource.data.color)
+        && validAv(request.resource.data.get('av', ''))
+        && request.resource.data.createdAt == request.time;
+    }
+    function validMessage() {
+      return request.resource.data.keys().hasOnly(['from', 'kind', 'text', 'createdAt'])
+        && validName(request.resource.data.from)
+        && validKind(request.resource.data.kind)
+        && request.resource.data.text is string
+        && request.resource.data.text.size() >= 1
+        && request.resource.data.text.size() <= 400
+        && request.resource.data.createdAt == request.time;
     }
 
     match /skies/{skyId} {
@@ -47,7 +71,8 @@ service cloud.firestore {
         && validAv(request.resource.data.get('avatar', ''))
         && validTheme(request.resource.data.get('theme', 'night'))
         && (!request.resource.data.diff(resource.data).affectedKeys().hasAny(['lastSeen'])
-            || request.resource.data.lastSeen == request.time);
+            || (request.resource.data.lastSeen == request.time
+                && request.time > resource.data.get('lastSeen', timestamp.value(0)) + duration.value(60, 's')));
       allow delete: if false;
 
       // Récupération du ciel sur un autre téléphone, avec le code secret
@@ -62,14 +87,8 @@ service cloud.firestore {
       // Partie visible des étoiles : prénom, type, couleur
       match /stars/{uid} {
         allow read: if true;
-        allow create, update: if canWriteOwn(skyId, uid)
-          && request.resource.data.keys().hasOnly(['from', 'kind', 'color', 'av', 'sky', 'createdAt'])
-          && (!('sky' in request.resource.data) || (request.resource.data.sky is string && request.resource.data.sky.matches('^[a-z0-9]{6}$')))
-          && validName(request.resource.data.from)
-          && validKind(request.resource.data.kind)
-          && validColor(request.resource.data.color)
-          && validAv(request.resource.data.get('av', ''))
-          && request.resource.data.createdAt == request.time;
+        allow create: if canWriteOwn(skyId, uid) && validStar();
+        allow update: if canWriteOwn(skyId, uid) && validStar() && notTooFast();
         allow delete: if canDelete(skyId, uid);
       }
 
@@ -77,14 +96,8 @@ service cloud.firestore {
       match /messages/{uid} {
         allow get: if (signedIn() && request.auth.uid == uid) || (isOwner(skyId) && opened());
         allow list: if isOwner(skyId) && opened();
-        allow create, update: if canWriteOwn(skyId, uid)
-          && request.resource.data.keys().hasOnly(['from', 'kind', 'text', 'createdAt'])
-          && validName(request.resource.data.from)
-          && validKind(request.resource.data.kind)
-          && request.resource.data.text is string
-          && request.resource.data.text.size() >= 1
-          && request.resource.data.text.size() <= 400
-          && request.resource.data.createdAt == request.time;
+        allow create: if canWriteOwn(skyId, uid) && validMessage();
+        allow update: if canWriteOwn(skyId, uid) && validMessage() && notTooFast();
         allow delete: if canDelete(skyId, uid);
       }
     }
