@@ -389,9 +389,8 @@ async function makeFirebase(cfg) {
     import(`${base}/firebase-app.js`), import(`${base}/firebase-auth.js`), import(`${base}/firebase-firestore.js`),
   ]);
   const app = appM.initializeApp(cfg);
-  const auth = authM.getAuth(app);
+  const auth = TEST_MODE ? authM.initializeAuth(app, { persistence: authM.inMemoryPersistence }) : authM.getAuth(app);   // essai : nouveau visiteur à chaque chargement
   const db = fs.getFirestore(app);
-  if (TEST_MODE) await authM.setPersistence(auth, authM.inMemoryPersistence);   // essai : nouveau visiteur à chaque chargement
   await auth.authStateReady();
   if (!auth.currentUser) await authM.signInAnonymously(auth);
   const uid = auth.currentUser.uid;
