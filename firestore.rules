@@ -1,34 +1,35 @@
 rules_version = '2';
 
 // Nujoum — règles de sécurité Firestore
-// Les messages restent illisibles pour tout le monde (y compris la propriétaire)
-// jusqu'au 1er janvier 2027 à 00:00 GMT, soit minuit à l'heure du Maroc.
+// - Lire un ciel et voir ses étoiles : ouvert à tous (lien partagé).
+// - Créer un ciel ou écrire une étoile : compte Google obligatoire.
+// - Un compte = un seul ciel (document accounts/{uid}, jamais modifiable).
+// - Personne ne peut écrire dans son propre ciel.
+// - Les messages restent scellés jusqu'au 1er janvier 2027 à 00:00 GMT (minuit au Maroc).
 
 service cloud.firestore {
   match /databases/{database}/documents {
 
-    function signedIn() { return request.auth != null; }
+    function signedIn() {
+      return request.auth != null && request.auth.token.firebase.sign_in_provider == 'google.com';
+    }
+    function me() { return request.auth.uid; }
     function opened() { return request.time >= timestamp.date(2027, 1, 1); }
     function skyDoc(s) { return /databases/$(database)/documents/skies/$(s); }
-    function isOwner(s) {
-      return signedIn() && (
-        get(skyDoc(s)).data.ownerUid == request.auth.uid ||
-        exists(/databases/$(database)/documents/skies/$(s)/owners/$(request.auth.uid))
-      );
-    }
+    function acctDoc(u) { return /databases/$(database)/documents/accounts/$(u); }
+    function isOwner(s) { return signedIn() && get(skyDoc(s)).data.ownerUid == me(); }
     function validName(n) { return n is string && n.size() >= 1 && n.size() <= 24; }
     function validKind(k) { return k in ['wish', 'doua', 'memory', 'thanks']; }
     function validColor(c) { return c in ['gold', 'silver', 'rose', 'turquoise', 'mint']; }
     function validTheme(t) { return t in ['night', 'aurora', 'desert', 'ocean', 'lanterns']; }
     function validAv(a) { return a is string && a.size() <= 40; }
-    // Une étoile par personne et par ciel : l'identifiant du document est celui de l'auteur.
-    // On ne peut pas déposer d'étoile dans son propre ciel.
+    // Une étoile par compte et par ciel : l'identifiant du document est celui de l'auteur.
     function canWriteOwn(skyId, uid) {
-      return signedIn() && request.auth.uid == uid && !opened() && exists(skyDoc(skyId)) && !isOwner(skyId);
+      return signedIn() && me() == uid && !opened() && exists(skyDoc(skyId)) && !isOwner(skyId);
     }
-    // L'auteur peut retirer son étoile avant l'ouverture ; la propriétaire peut toujours supprimer une étoile
+    // L'auteur peut retirer son étoile avant l'ouverture ; le propriétaire peut toujours supprimer une étoile
     function canDelete(skyId, uid) {
-      return (signedIn() && request.auth.uid == uid && !opened()) || isOwner(skyId);
+      return (signedIn() && me() == uid && !opened()) || (exists(skyDoc(skyId)) && isOwner(skyId));
     }
     // Pas plus d'une modification toutes les 20 secondes
     function notTooFast() {
@@ -54,18 +55,33 @@ service cloud.firestore {
         && request.resource.data.createdAt == request.time;
     }
 
+    // Compte : retient le ciel de chaque personne. Créé une seule fois, jamais modifié.
+    match /accounts/{uid} {
+      allow get: if signedIn() && me() == uid;
+      allow list: if false;
+      allow create: if signedIn() && me() == uid
+        && request.resource.data.keys().hasOnly(['sky', 'createdAt'])
+        && request.resource.data.createdAt == request.time
+        && request.resource.data.sky is string
+        && getAfter(skyDoc(request.resource.data.sky)).data.ownerUid == uid;
+      allow update, delete: if false;
+    }
+
     match /skies/{skyId} {
       allow get: if true;
       allow list: if false;
+      // Un seul ciel par compte : le compte ne doit pas exister avant, et doit pointer vers ce ciel après
       allow create: if signedIn()
         && skyId.matches('^[a-z0-9]{6}$')
         && request.resource.data.keys().hasOnly(['name', 'ownerUid', 'createdAt', 'avatar', 'theme'])
         && validName(request.resource.data.name)
-        && request.resource.data.ownerUid == request.auth.uid
+        && request.resource.data.ownerUid == me()
         && request.resource.data.createdAt == request.time
         && validAv(request.resource.data.get('avatar', ''))
-        && validTheme(request.resource.data.get('theme', 'night'));
-      // La propriétaire peut changer son avatar, le décor de son ciel et signaler sa présence
+        && validTheme(request.resource.data.get('theme', 'night'))
+        && !exists(acctDoc(me()))
+        && getAfter(acctDoc(me())).data.sky == skyId;
+      // Le propriétaire peut changer son avatar, le décor de son ciel et signaler sa présence
       allow update: if isOwner(skyId)
         && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['avatar', 'theme', 'lastSeen'])
         && validAv(request.resource.data.get('avatar', ''))
@@ -74,15 +90,6 @@ service cloud.firestore {
             || (request.resource.data.lastSeen == request.time
                 && request.time > resource.data.get('lastSeen', timestamp.value(0)) + duration.value(60, 's')));
       allow delete: if false;
-
-      // Récupération du ciel sur un autre téléphone, avec le code secret
-      match /owners/{uid} {
-        allow get: if signedIn() && request.auth.uid == uid;
-        allow create: if signedIn() && request.auth.uid == uid
-          && request.resource.data.keys().hasOnly(['code'])
-          && request.resource.data.code == get(/databases/$(database)/documents/secrets/$(skyId)).data.code;
-        allow update, delete: if false;
-      }
 
       // Partie visible des étoiles : prénom, type, couleur
       match /stars/{uid} {
@@ -94,7 +101,7 @@ service cloud.firestore {
 
       // Contenu scellé des messages
       match /messages/{uid} {
-        allow get: if (signedIn() && request.auth.uid == uid) || (isOwner(skyId) && opened());
+        allow get: if (signedIn() && me() == uid) || (isOwner(skyId) && opened());
         allow list: if isOwner(skyId) && opened();
         allow create: if canWriteOwn(skyId, uid) && validMessage();
         allow update: if canWriteOwn(skyId, uid) && validMessage() && notTooFast();
@@ -102,25 +109,14 @@ service cloud.firestore {
       }
     }
 
-    // Étoiles envoyées par chaque personne (pour les points et les badges)
+    // Étoiles envoyées par chaque compte (pour les points et les badges)
     match /users/{uid}/given/{skyId} {
-      allow read: if signedIn() && request.auth.uid == uid;
-      allow create, update: if signedIn() && request.auth.uid == uid
+      allow read: if signedIn() && me() == uid;
+      allow create, update: if signedIn() && me() == uid
         && existsAfter(/databases/$(database)/documents/skies/$(skyId)/stars/$(uid))
         && request.resource.data.keys().hasOnly(['at'])
         && request.resource.data.at == request.time;
       allow delete: if false;
-    }
-
-    // Codes secrets : jamais lisibles depuis le site
-    match /secrets/{skyId} {
-      allow read: if false;
-      allow create: if signedIn()
-        && getAfter(/databases/$(database)/documents/skies/$(skyId)).data.ownerUid == request.auth.uid
-        && request.resource.data.keys().hasOnly(['code'])
-        && request.resource.data.code is string
-        && request.resource.data.code.size() == 6;
-      allow update, delete: if false;
     }
   }
 }

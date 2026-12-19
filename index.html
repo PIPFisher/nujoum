@@ -83,6 +83,14 @@ h2{font-size:19px;margin:0 0 6px}
 .btn:disabled{opacity:.55;cursor:default}
 .btn.primary{background:linear-gradient(135deg,#fbe08f,#efb13a);color:#2a1a00;box-shadow:0 8px 24px rgba(240,180,60,.25)}
 .btn.wa{background:#25d366;color:#03200e}
+.btn.google{background:#fff;color:#1f1f1f;border:1px solid #dadce0}.btn.google svg{width:20px;height:20px;flex:none}
+.top-r{display:flex;gap:8px;align-items:center}
+.acct{height:38px;min-width:38px;border-radius:19px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-weight:700;font-size:14px;padding:0 12px;cursor:pointer;display:flex;align-items:center;gap:6px}
+.acct .av{width:28px;height:30px;margin:0 -6px}
+.acct-box{display:flex;gap:14px;align-items:center;margin:4px 0 14px}.acct-box .av{width:64px;height:72px;flex:none}
+.acct-mail{font-weight:700;word-break:break-all}
+.why{list-style:none;padding:0;margin:6px 0 14px}.why li{display:flex;gap:10px;margin:8px 0;line-height:1.4}
+.step-n{display:inline-flex;width:26px;height:26px;border-radius:13px;background:var(--card);border:1px solid var(--line);align-items:center;justify-content:center;font-weight:700;flex:none}
 .btn.ghost{background:rgba(255,255,255,.04);color:var(--ink);border:1px solid var(--line)}
 .row{display:flex;gap:10px}.row .btn{flex:1}
 .link{display:block;margin:14px auto 0;background:none;border:0;color:var(--muted);text-decoration:underline;font:inherit;font-size:14px;cursor:pointer;padding:6px}
@@ -108,7 +116,7 @@ label.l{display:block;font-weight:700;margin:16px 0 7px;font-size:14px;color:var
 .banner{display:flex;gap:10px;align-items:flex-start;font-size:14px;border-radius:16px;padding:12px 14px;margin-top:14px;border:1px solid}
 .banner.gold{background:rgba(246,196,83,.09);border-color:rgba(246,196,83,.35)}
 .banner.teal{background:rgba(70,209,201,.08);border-color:rgba(70,209,201,.35)}
-.demo{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:13px;background:rgba(70,209,201,.08);
+.demo{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;font-size:13px;background:rgba(70,209,201,.08);
   border:1px solid rgba(70,209,201,.35);border-radius:14px;padding:9px 12px;margin-bottom:12px}
 .demo button{flex:none;border:1px solid rgba(70,209,201,.5);background:none;color:#9ff0ea;border-radius:999px;padding:7px 11px;font:inherit;font-size:13px;cursor:pointer}
 .mine-list button{margin-top:8px}
@@ -240,7 +248,7 @@ footer{text-align:center;color:var(--muted);font-size:13px;margin-top:24px}
 <div id="app">
   <header class="top">
     <button class="brand" id="brand" type="button"><svg viewBox="0 0 100 100"><use href="#moon"/></svg><span>Nujoum</span></button>
-    <button class="lang" id="lang" type="button"></button>
+    <div class="top-r"><button class="acct" id="acct" type="button" hidden></button><button class="lang" id="lang" type="button"></button></div>
   </header>
   <main id="view"></main>
   <footer id="foot"></footer>
@@ -269,6 +277,12 @@ const CONFIG = {
 const REVEAL = Date.parse(CONFIG.revealISO);
 const TEST_MODE = location.hash === "#essai-n7q2";      // mode essai réservé aux tests
 const FB_VERSION = "10.14.1";
+const UA = navigator.userAgent || "";
+const IS_IOS = /iPhone|iPad|iPod/.test(UA) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+const IS_ANDROID = /Android/i.test(UA);
+// Navigateurs intégrés (WhatsApp, Instagram, Snapchat, TikTok, Facebook…) : Google y refuse la connexion
+const IN_APP = /FBAN|FBAV|FB_IAB|Instagram|Snapchat|musical_ly|Bytedance|TikTok|WhatsApp|Line\/|MicroMessenger|; wv\)/i.test(UA)
+  || (IS_IOS && !/Safari\//.test(UA) && !/CriOS|FxiOS|EdgiOS|OPiOS/.test(UA));
 
 /* ---------- Textes FR / AR ---------- */
 const T = {
@@ -302,7 +316,37 @@ const T = {
     hide: "Supprimer ce message", confirmHide: "Supprimer ce message pour toujours ?", hidden: "Message supprimé",
     empty: "Pas encore d'étoile… Partage ton lien !", emptyVisitor: "Sois la première étoile de ce ciel ✨",
     notFound: "Ce ciel n'existe pas, ou le lien est incomplet.", loading: "Chargement du ciel…",
-    privacy: "Pas d'inscription, pas de numéro, pas de photo.",
+    privacy: "Pas de numéro, pas de photo. Ton e-mail n'est jamais affiché.",
+    signInTitle: "Connecte-toi avec Google",
+    signInBtn: "Continuer avec Google", signingIn: "Connexion…",
+    why_create: "Dernière étape : connecte-toi pour créer ton ciel.",
+    why_write: "Pour écrire une étoile, connecte-toi d'abord.",
+    why_claim: "C'est ton ciel ? Connecte-toi avec le compte qui l'a créé.",
+    why_general: "Connecte-toi pour retrouver ton ciel et tes étoiles.",
+    why1: "Un compte = une personne = un seul ciel. Pas de faux comptes.",
+    why2: "Personne ne peut écrire dans son propre ciel.",
+    why3: "Tu retrouves ton ciel sur n'importe quel téléphone.",
+    why4: "Ton adresse e-mail n'est jamais montrée à tes amis.",
+    popupBlocked: "La fenêtre Google ne s'est pas ouverte. Réessaie, ou ouvre Nujoum dans Safari ou Chrome.",
+    authFailed: "La connexion n'a pas marché. Réessaie.",
+    inAppTitle: "Ouvre Nujoum dans ton navigateur",
+    inAppText: "Google ne permet pas de se connecter depuis WhatsApp, Instagram ou Snapchat. Ouvre Nujoum dans Safari ou Chrome, puis reconnecte-toi.",
+    openBrowser: "🌐 Ouvrir dans le navigateur",
+    inAppIos: "Si rien ne se passe : copie le lien, ouvre Safari et colle-le dans la barre d'adresse.",
+    inAppAndroid: "Si rien ne se passe : appuie sur ⋮ en haut, puis « Ouvrir dans Chrome ».",
+    tryAnyway: "Essayer quand même ici",
+    account: "Mon compte", signIn: "Connexion", signOut: "Se déconnecter", signedOut: "Tu es déconnecté·e",
+    googleAcct: "Compte Google", noSkyYet: "Pas encore de ciel avec ce compte.",
+    alreadySky: "Tu as déjà un ciel avec ce compte 🌙",
+    welcomeBack: "Re-bonjour {n} 🌙", signedInNew: "Connecté ! Crée ton ciel 🌙",
+    selfWrite: "C'est ton propre ciel 😉 Tu ne peux pas t'écrire à toi-même.",
+    deviceSelf: "Ce ciel a été créé sur ce téléphone avec un autre compte. On ne peut pas s'écrire à soi-même 😉",
+    createdToast: "Ton ciel est prêt ! Ton compte Google le garde pour toi 🌙",
+    loginNote: "Connexion avec Google : un seul ciel par personne.",
+    haveSky: "Déjà un ciel ? Connecte-toi",
+    claimSignIn: "C'est ton ciel ? Connecte-toi",
+    pickAcct: "Choisis un compte (essai)", newAcct: "➕ Nouveau compte d'essai", acctName: "Prénom du compte d'essai",
+    newDevice: "📱 Nouveau téléphone", wipeAll: "🧹 Tout effacer",
     filter: "Ton message contient un mot pas très gentil 😅", tooShort: "Écris ton prénom et un message.",
     errGeneric: "Oups, ça n'a pas marché. Vérifie ta connexion et réessaie.", offline: "Impossible de se connecter. Réessaie dans un instant.",
     retry: "Réessayer",
@@ -393,7 +437,37 @@ const T = {
     hide: "حذف هذه الرسالة", confirmHide: "حذف هذه الرسالة نهائياً؟", hidden: "تم حذف الرسالة",
     empty: "لا توجد نجوم بعد… شارك رابطك!", emptyVisitor: "كن أول نجمة في هذه السماء ✨",
     notFound: "هذه السماء غير موجودة، أو الرابط ناقص.", loading: "جارٍ تحميل السماء…",
-    privacy: "بدون تسجيل، بدون رقم هاتف، بدون صور.",
+    privacy: "بدون رقم هاتف، بدون صور. بريدك لا يظهر أبداً.",
+    signInTitle: "سجّل الدخول بحساب Google",
+    signInBtn: "المتابعة باستخدام Google", signingIn: "جارٍ الدخول…",
+    why_create: "الخطوة الأخيرة: سجّل الدخول لإنشاء سمائك.",
+    why_write: "لكتابة نجمة، سجّل الدخول أولاً.",
+    why_claim: "هل هذه سماؤك؟ سجّل الدخول بالحساب الذي أنشأها.",
+    why_general: "سجّل الدخول لتسترجع سماءك ونجومك.",
+    why1: "حساب واحد = شخص واحد = سماء واحدة. لا حسابات مزيفة.",
+    why2: "لا أحد يستطيع الكتابة في سمائه.",
+    why3: "تجد سماءك على أي هاتف.",
+    why4: "بريدك الإلكتروني لا يظهر أبداً لأصدقائك.",
+    popupBlocked: "لم تُفتح نافذة Google. أعد المحاولة، أو افتح Nujoum في Safari أو Chrome.",
+    authFailed: "لم ينجح تسجيل الدخول. أعد المحاولة.",
+    inAppTitle: "افتح Nujoum في المتصفح",
+    inAppText: "لا يسمح Google بتسجيل الدخول من داخل واتساب أو إنستغرام أو سناب شات. افتح Nujoum في Safari أو Chrome ثم سجّل الدخول.",
+    openBrowser: "🌐 افتح في المتصفح",
+    inAppIos: "إذا لم يحدث شيء: انسخ الرابط، افتح Safari والصقه في شريط العنوان.",
+    inAppAndroid: "إذا لم يحدث شيء: اضغط على ⋮ في الأعلى ثم «فتح في Chrome».",
+    tryAnyway: "جرّب هنا على كل حال",
+    account: "حسابي", signIn: "دخول", signOut: "تسجيل الخروج", signedOut: "تم تسجيل الخروج",
+    googleAcct: "حساب Google", noSkyYet: "لا توجد سماء بهذا الحساب بعد.",
+    alreadySky: "لديك سماء بهذا الحساب من قبل 🌙",
+    welcomeBack: "مرحباً من جديد {n} 🌙", signedInNew: "تم الدخول! أنشئ سماءك 🌙",
+    selfWrite: "هذه سماؤك 😉 لا يمكنك الكتابة لنفسك.",
+    deviceSelf: "أُنشئت هذه السماء على هذا الهاتف بحساب آخر. لا يمكن الكتابة لنفسك 😉",
+    createdToast: "سماؤك جاهزة! حساب Google يحفظها لك 🌙",
+    loginNote: "الدخول بحساب Google: سماء واحدة لكل شخص.",
+    haveSky: "لديك سماء؟ سجّل الدخول",
+    claimSignIn: "هل هذه سماؤك؟ سجّل الدخول",
+    pickAcct: "اختر حساباً (تجربة)", newAcct: "➕ حساب تجربة جديد", acctName: "اسم حساب التجربة",
+    newDevice: "📱 هاتف جديد", wipeAll: "🧹 امسح كل شيء",
     filter: "رسالتك فيها كلمة غير لطيفة 😅", tooShort: "اكتب اسمك ورسالة.",
     errGeneric: "عذراً، لم تنجح العملية. تحقق من الاتصال وأعد المحاولة.", offline: "تعذّر الاتصال. أعد المحاولة بعد قليل.",
     retry: "أعد المحاولة",
@@ -464,8 +538,7 @@ const COLORS = { gold: "#f6c453", silver: "#dfe6f5", rose: "#f39ac0", turquoise:
 const MAX_NAME = 24, MAX_TEXT = 400;
 
 /* ---------- Petits outils ---------- */
-const LSP = TEST_MODE ? "essai_" : "";      // mode essai : stockage séparé, vidé à chaque chargement
-if (TEST_MODE) try { Object.keys(localStorage).filter((k) => k.startsWith(LSP)).forEach((k) => localStorage.removeItem(k)); } catch {}
+const LSP = TEST_MODE ? "essai_" : "";      // mode essai : stockage séparé, avec faux comptes Google
 const ls = {
   get(k, d) { try { const v = localStorage.getItem(LSP + k); return v == null ? d : JSON.parse(v); } catch { return d; } },
   set(k, v) { try { localStorage.setItem(LSP + k, JSON.stringify(v)); } catch {} },
@@ -540,70 +613,88 @@ async function makeFirebase(cfg) {
     import(`${base}/firebase-app.js`), import(`${base}/firebase-auth.js`), import(`${base}/firebase-firestore.js`),
   ]), 30000);
   const app = appM.initializeApp(cfg);
-  // Pas de module popup/redirection : évite le chargement d'iframes Google, lent sur iPhone
+  // Le module "popup" est chargé dès le départ : sur iPhone, la fenêtre Google doit s'ouvrir tout de suite après l'appui
   const auth = authM.initializeAuth(app, {
-    persistence: TEST_MODE ? authM.inMemoryPersistence : [authM.indexedDBLocalPersistence, authM.browserLocalPersistence],
+    persistence: [authM.indexedDBLocalPersistence, authM.browserLocalPersistence],
+    popupRedirectResolver: authM.browserPopupRedirectResolver,
   });
-  // Long polling forcé : plus fiable dans les navigateurs intégrés (WhatsApp, Instagram…) et derrière les proxys
+  // Long polling forcé : plus fiable dans les navigateurs intégrés et derrière les proxys
   const db = fs.initializeFirestore(app, {
     experimentalForceLongPolling: true,
     localCache: fs.memoryLocalCache({ garbageCollector: fs.memoryLruGarbageCollector() }),
   });
-  await withTimeout(auth.authStateReady(), 30000);
-  if (!auth.currentUser) await withTimeout(authM.signInAnonymously(auth), 30000);
-  const uid = auth.currentUser.uid;
+  await withTimeout(auth.authStateReady(), 15000).catch(() => {});
+  if (auth.currentUser?.isAnonymous) await authM.signOut(auth).catch(() => {});   // anciennes sessions sans compte
+  const user = () => (auth.currentUser && !auth.currentUser.isAnonymous ? auth.currentUser : null);
+  const need = () => { const u = user(); if (!u) throw Object.assign(new Error("unauth"), { code: "unauth" }); return u.uid; };
   const d = (...p) => fs.doc(db, ...p);
   const skyData = (id, x) => ({ id, ...x, lastSeen: x.lastSeen?.toMillis?.() || 0 });
-  return {
-    mode: "live", uid, now: () => Date.now(),
+  const api = {
+    mode: "live",
+    get uid() { return user()?.uid || null; },
+    email() { return user()?.email || ""; },
+    now: () => Date.now(),
+    signIn() {                                                    // à appeler directement dans l'appui (sans attente avant)
+      const p = new authM.GoogleAuthProvider(); p.setCustomParameters({ prompt: "select_account" });
+      return authM.signInWithPopup(auth, p);
+    },
+    signOut() { return authM.signOut(auth); },
+    onAuth(cb) { return authM.onAuthStateChanged(auth, (u) => cb(u && !u.isAnonymous ? u.uid : null)); },
+    async loadAccount() {
+      const uid = user()?.uid; if (!uid) return null;
+      const a = await withTimeout(fs.getDoc(d("accounts", uid)), 20000);
+      const me = { uid, email: api.email(), sky: null };
+      if (a.exists()) {
+        const sk = await api.getSky(a.data().sky).catch(() => null);
+        if (sk && sk.ownerUid === uid) me.sky = { id: sk.id, name: sk.name, avatar: sk.avatar, theme: sk.theme };
+      }
+      return me;
+    },
     async createSky(name, avatar) {
-      const mineOnServer = async (id) => { const x = await withTimeout(fs.getDocFromServer(d("skies", id)), 15000).catch(() => null); return !!(x?.exists() && x.data().ownerUid === uid); };
-      const old = ls.get("nujoum_pending_sky", null);            // une tentative précédente a peut-être abouti en retard
-      if (old && await mineOnServer(old.id)) { ls.del("nujoum_pending_sky"); return { id: old.id, code: old.code }; }
-      const id = rid(6), code = rid(6, UPPER);
-      ls.set("nujoum_pending_sky", { id, code, name });
+      const uid = need(), id = rid(6), ts = fs.serverTimestamp();
       const b = fs.writeBatch(db);
-      b.set(d("skies", id), { name, ownerUid: uid, createdAt: fs.serverTimestamp(), avatar: avatar || DEFAULT_AV, theme: "night" });
-      b.set(d("secrets", id), { code });
+      b.set(d("skies", id), { name, ownerUid: uid, createdAt: ts, avatar: avatar || DEFAULT_AV, theme: "night" });
+      b.set(d("accounts", uid), { sky: id, createdAt: ts });              // un seul ciel par compte (vérifié par les règles)
       try { await withTimeout(b.commit(), 60000); }
       catch (e) {
-        if (e.code !== "timeout") { ls.del("nujoum_pending_sky"); throw e; }
-        if (!(await mineOnServer(id))) throw e;                  // on garde la trace pour la prochaine tentative
+        // Ciel déjà existant pour ce compte, ou écriture arrivée en retard : on regarde ce que le serveur a gardé
+        const a = await withTimeout(fs.getDocFromServer(d("accounts", uid)), 20000).catch(() => null);
+        if (a?.exists()) return { id: a.data().sky, existed: a.data().sky !== id };
+        throw e;
       }
-      ls.del("nujoum_pending_sky");
-      return { id, code };
+      return { id, existed: false };
     },
     async stars(id) { const x = await withTimeout(fs.getDocs(fs.collection(db, "skies", id, "stars")), 15000); return x.docs.map((y) => ({ uid: y.id, ...y.data() })); },
     async getSky(id) { const s = await withTimeout(fs.getDoc(d("skies", id))); return s.exists() ? skyData(id, s.data()) : null; },
-    watchSky(id, cb) { return fs.onSnapshot(d("skies", id), (s) => cb(s.exists() ? skyData(id, s.data()) : null), () => {}); },
     async givenIds() {                                            // cache local : relu au plus une fois par session
-      if (state.givenCache) return state.givenCache;
-      try { state.givenCache = (await withTimeout(fs.getDocs(fs.collection(db, "users", uid, "given")), 15000)).docs.map((x) => x.id); }
-      catch { state.givenCache = ls.get("nujoum_given", []); }
-      ls.set("nujoum_given", state.givenCache); return state.givenCache;
+      const uid = user()?.uid; if (!uid) return [];
+      if (state.givenCache?.uid === uid) return state.givenCache.ids;
+      let ids;
+      try { ids = (await withTimeout(fs.getDocs(fs.collection(db, "users", uid, "given")), 15000)).docs.map((x) => x.id); }
+      catch { ids = ls.get("nujoum_given_" + uid, []); }
+      state.givenCache = { uid, ids }; ls.set("nujoum_given_" + uid, ids); return ids;
     },
     async heartbeat(id) { try { await fs.updateDoc(d("skies", id), { lastSeen: fs.serverTimestamp() }); } catch {} },
-    async isOwner(sky) {
-      if (sky.ownerUid === uid) return true;
-      try { return (await fs.getDoc(d("skies", sky.id, "owners", uid))).exists(); } catch { return false; }
-    },
+    async isOwner(sky) { return !!user() && sky.ownerUid === user().uid; },
     watchStars(id, cb) {
       return fs.onSnapshot(fs.collection(db, "skies", id, "stars"),
         (snap) => cb(snap.docs.map((x) => ({ uid: x.id, ...x.data(), createdAt: x.data().createdAt?.toMillis?.() || Date.now() }))),
         () => cb(null));
     },
-    async myMessage(id) { try { const s = await fs.getDoc(d("skies", id, "messages", uid)); return s.exists() ? s.data() : null; } catch { return null; } },
+    async myMessage(id) { const uid = user()?.uid; if (!uid) return null; try { const s = await fs.getDoc(d("skies", id, "messages", uid)); return s.exists() ? s.data() : null; } catch { return null; } },
     async saveStar(id, m) {
+      const uid = need();
       const b = fs.writeBatch(db), ts = fs.serverTimestamp();
       b.set(d("skies", id, "stars", uid), { from: m.from, kind: m.kind, color: m.color, av: m.av || DEFAULT_AV, createdAt: ts, ...(m.sky ? { sky: m.sky } : {}) });
       b.set(d("skies", id, "messages", uid), { from: m.from, kind: m.kind, text: m.text, createdAt: ts });
       b.set(d("users", uid, "given", id), { at: ts });
       await withTimeout(b.commit(), 45000);
-      if (state.givenCache && !state.givenCache.includes(id)) state.givenCache.push(id);
+      if (state.givenCache?.uid === uid && !state.givenCache.ids.includes(id)) state.givenCache.ids.push(id);
     },
     async counts(skyId) {
       const n = async (q) => { try { return (await fs.getCountFromServer(q)).data().count; } catch { return 0; } };
-      const [r, g] = await Promise.all([skyId ? n(fs.collection(db, "skies", skyId, "stars")) : 0, n(fs.collection(db, "users", uid, "given"))]);
+      const uid = user()?.uid;
+      const [r, g] = await Promise.all([skyId ? n(fs.collection(db, "skies", skyId, "stars")) : 0, uid ? n(fs.collection(db, "users", uid, "given")) : 0]);
       return { r, g };
     },
     async updateSky(id, patch) { await fs.updateDoc(d("skies", id), patch); },
@@ -616,60 +707,96 @@ async function makeFirebase(cfg) {
       b.delete(d("skies", id, "messages", u)); b.delete(d("skies", id, "stars", u));
       await b.commit();
     },
-    async claim(id, code) { await fs.setDoc(d("skies", id, "owners", uid), { code }); },
   };
+  return api;
 }
 
 function makeDemo() {
-  const KEY = "nujoum_demo_v1";
-  let uid = ls.get("nujoum_demo_uid", null);
-  if (!uid) { uid = "u" + rid(12); ls.set("nujoum_demo_uid", uid); }
-  const db = ls.get(KEY, { skies: {} });
-  const subs = new Set();
+  const KEY = "nujoum_demo_v2";
+  let uid = ls.get("nujoum_demo_user", null);
+  const db = ls.get(KEY, { skies: {}, accounts: {}, given: {} });
+  db.accounts = db.accounts || {}; db.given = db.given || {};
+  const subs = new Set(), authSubs = new Set();
   const save = () => { ls.set(KEY, db); subs.forEach((f) => f()); };
+  const setUser = (u) => { uid = u; ls.set("nujoum_demo_user", u); authSubs.forEach((f) => f(u)); };
+  const need = () => { if (!uid) throw Object.assign(new Error("unauth"), { code: "unauth" }); return uid; };
+  const isEx = (id) => ls.get("nujoum_example", null) === id;
   const api = {
-    mode: "demo", uid,
+    mode: "demo",
+    get uid() { return uid; },
+    email() { return uid ? db.accounts[uid]?.email || "" : ""; },
     now: () => (ls.get("nujoum_demo_future", false) ? Math.max(Date.now(), REVEAL + 1000) : Date.now()),
-    async createSky(name, avatar, seed) {
-      const id = rid(6), code = rid(6, UPPER);
-      db.skies[id] = { name, ownerUid: uid, owners: [], code, createdAt: Date.now(), stars: {}, messages: {}, avatar: avatar || DEFAULT_AV, theme: "night" };
-      if (seed) seed.forEach(([from, kind, color, text, av], i) => {
-        const u = "demo" + i, at = Date.now() - (seed.length - i) * 3600e3;
+    // Faux compte Google : une liste de comptes d'essai à choisir
+    signIn() {
+      return new Promise((resolve, reject) => {
+        const nameIn = h("input", { maxlength: 20, placeholder: t("acctName"), autocomplete: "off" });
+        const pick = (u) => { state.sheetOnClose = null; closeSheet(); setUser(u); resolve({ user: { uid: u } }); };
+        openSheet(t("pickAcct"),
+          h("div", { class: "friends" }, Object.entries(db.accounts).map(([u, a]) =>
+            h("button", { class: "btn ghost", type: "button", onclick: () => pick(u) }, a.email))),
+          h("form", { onsubmit: (e) => {
+            e.preventDefault();
+            const nm = cleanName(nameIn.value).toLowerCase().replace(/[^a-z0-9]/g, "") || "eleve";
+            const u = "t" + rid(10); db.accounts[u] = { email: `${nm}.${rid(3)}@gmail.com`, sky: null }; save(); pick(u);
+          } }, h("label", { class: "l" }, t("newAcct")), nameIn, h("button", { class: "btn primary", type: "submit" }, t("newAcct"))));
+        state.sheetOnClose = () => reject(Object.assign(new Error("closed"), { code: "auth/popup-closed-by-user" }));
+      });
+    },
+    async signOut() { setUser(null); },
+    onAuth(cb) { authSubs.add(cb); return () => authSubs.delete(cb); },
+    async loadAccount() {
+      if (!uid) return null;
+      const a = db.accounts[uid] || {}, sk = a.sky && db.skies[a.sky];
+      return { uid, email: a.email || "", sky: sk ? { id: a.sky, name: sk.name, avatar: sk.avatar, theme: sk.theme } : null };
+    },
+    async createSky(name, avatar) {
+      need();
+      const a = db.accounts[uid] = db.accounts[uid] || { email: "", sky: null };
+      if (a.sky && db.skies[a.sky]) return { id: a.sky, existed: true };
+      const id = rid(6);
+      db.skies[id] = { name, ownerUid: uid, createdAt: Date.now(), stars: {}, messages: {}, avatar: avatar || DEFAULT_AV, theme: "night" };
+      a.sky = id; save(); return { id, existed: false };
+    },
+    async exampleSky() {
+      const id = rid(6);
+      db.skies[id] = { name: "Yasmine", ownerUid: "example", createdAt: Date.now(), stars: {}, messages: {}, avatar: "1.2.9.1.0.1.0.5.4.1", theme: "night" };
+      EXAMPLE.forEach(([from, kind, color, text, av], i) => {
+        const u = "demo" + i, at = Date.now() - (EXAMPLE.length - i) * 3600e3;
         db.skies[id].stars[u] = { from, kind, color, av, createdAt: at };
         db.skies[id].messages[u] = { from, kind, text, createdAt: at };
       });
-      save(); return { id, code };
+      ls.set("nujoum_example", id); save(); return id;
     },
     async getSky(id) { const s = db.skies[id]; return s ? { id, name: s.name, ownerUid: s.ownerUid, avatar: s.avatar, theme: s.theme, lastSeen: s.lastSeen || 0 } : null; },
-    watchSky(id, cb) { const f = () => api.getSky(id).then(cb); subs.add(f); f(); return () => subs.delete(f); },
-    async givenIds() { return Object.keys((db.given || {})[uid] || {}); },
+    async givenIds() { return uid ? Object.keys(db.given[uid] || {}) : []; },
     async stars(id) { const s = db.skies[id]; return s ? Object.entries(s.stars).map(([u, v]) => ({ uid: u, ...v })) : []; },
     async heartbeat(id) { if (db.skies[id]) { db.skies[id].lastSeen = Date.now(); ls.set(KEY, db); } },
-    async isOwner(sky) { const s = db.skies[sky.id]; return !!s && (s.ownerUid === uid || s.owners.includes(uid)); },
+    async isOwner(sky) { const s = db.skies[sky.id]; return !!s && (isEx(sky.id) || (!!uid && s.ownerUid === uid)); },
     watchStars(id, cb) {
       const f = () => { const s = db.skies[id]; cb(s ? Object.entries(s.stars).map(([u, v]) => ({ uid: u, ...v })) : []); };
       subs.add(f); f(); return () => subs.delete(f);
     },
-    async myMessage(id) { return db.skies[id]?.messages[uid] || null; },
+    async myMessage(id) { return uid ? db.skies[id]?.messages[uid] || null : null; },
     async saveStar(id, m) {
+      need();
       if (api.now() >= REVEAL) throw new Error("closed");
       const s = db.skies[id], at = Date.now();
       if (!s) throw new Error("nf");
-      if (await api.isOwner({ id })) throw new Error("own");
+      if (s.ownerUid === uid) throw Object.assign(new Error("own"), { code: "permission-denied" });
+      if (m.sky && db.skies[m.sky]?.ownerUid !== uid) throw Object.assign(new Error("sky"), { code: "permission-denied" });
       s.stars[uid] = { from: m.from, kind: m.kind, color: m.color, av: m.av, sky: m.sky, createdAt: at };
       s.messages[uid] = { from: m.from, kind: m.kind, text: m.text, createdAt: at };
-      db.given = db.given || {}; (db.given[uid] = db.given[uid] || {})[id] = at;
+      (db.given[uid] = db.given[uid] || {})[id] = at;
       save();
     },
-    async counts(skyId) { return { r: skyId && db.skies[skyId] ? Object.keys(db.skies[skyId].stars).length : 0, g: Object.keys((db.given || {})[uid] || {}).length }; },
+    async counts(skyId) { return { r: skyId && db.skies[skyId] ? Object.keys(db.skies[skyId].stars).length : 0, g: uid ? Object.keys(db.given[uid] || {}).length : 0 }; },
     async updateSky(id, patch) { Object.assign(db.skies[id], patch); save(); },
     async messages(id) {
       const s = db.skies[id];
-      if (!(await api.isOwner({ id })) || api.now() < REVEAL) throw new Error("denied");
+      if (!(await api.isOwner({ id })) || api.now() < REVEAL) throw Object.assign(new Error("denied"), { code: "permission-denied" });
       return Object.entries(s.messages).map(([u, v]) => ({ uid: u, ...v })).sort((a, b) => a.createdAt - b.createdAt);
     },
     async removeStar(id, u) { const s = db.skies[id]; delete s.stars[u]; delete s.messages[u]; save(); },
-    async claim(id, code) { const s = db.skies[id]; if (!s || s.code !== code) throw new Error("bad"); s.owners.push(uid); save(); },
   };
   return api;
 }
@@ -884,8 +1011,14 @@ const myAv = () => ls.get("nujoum_avatar", DEFAULT_AV);
 /* ---------- État ---------- */
 let api;
 const state = { id: null, sky: null, owner: false, stars: [], myMsg: null, unsub: null, msgs: null, opened: false, seen: new Set() };
-const mine = () => ls.get("nujoum_mine", []);
-const addMine = (s) => ls.set("nujoum_mine", [s, ...mine().filter((x) => x.id !== s.id)].slice(0, 10));
+// Un compte Google = un ciel. state.me = { uid, email, sky: { id, name, avatar, theme } | null }
+const mine = () => (state.me?.sky ? [state.me.sky] : []);
+const devSkies = () => ls.get("nujoum_dev_skies", []);          // ciels créés sur ce téléphone (tous comptes)
+function setMySky(sky) {
+  if (!state.me) return;
+  state.me.sky = sky; ls.set("nujoum_me", state.me);
+  if (sky && !devSkies().includes(sky.id)) ls.set("nujoum_dev_skies", [...devSkies(), sky.id].slice(-20));
+}
 const isOpen = () => api.now() >= REVEAL;
 const shareUrl = (id) => (CONFIG.siteUrl ? CONFIG.siteUrl.replace(/\/$/, "") + "/" : location.origin + location.pathname) + "?c=" + id;
 
@@ -906,13 +1039,14 @@ function toast(msg) {
   clearTimeout(toastTimer); toastTimer = setTimeout(() => el.classList.remove("on"), 3200);
 }
 function openSheet(title, ...content) {
+  const f = state.sheetOnClose; state.sheetOnClose = null; if (f) f();
   const sh = $("#sheet"); sh.replaceChildren(
     h("div", { class: "grab" }),
     h("div", { class: "sheet-head" }, h("h2", {}, title), h("button", { class: "x", type: "button", "aria-label": lang === "ar" ? "إغلاق" : "Fermer", onclick: closeSheet }, "×")),
     ...content.flat().filter((x) => x != null && x !== false && x !== ""));
   $("#sheetWrap").classList.add("on"); sh.scrollTop = 0;
 }
-function closeSheet() { $("#sheetWrap").classList.remove("on"); }
+function closeSheet() { $("#sheetWrap").classList.remove("on"); const f = state.sheetOnClose; state.sheetOnClose = null; if (f) f(); }
 $("#sheetWrap").addEventListener("click", (e) => { if (e.target.id === "sheetWrap") closeSheet(); });
 document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeSheet(); });
 
@@ -950,17 +1084,13 @@ async function mount() {
     state.sky = sky;
     state.owner = await api.isOwner(sky);
     if (seq !== mountSeq) return;
-    const saved = mine().find((m) => m.id === sky.id);
-    if (!state.owner && saved?.code && !TEST_MODE) {          // autre navigateur du même téléphone : on se reconnaît avec le code
-      try { await api.claim(sky.id, saved.code); state.owner = true; } catch {}
-    }
     state.myMsg = await api.myMessage(sky.id);
     if (seq !== mountSeq) return;
     if (!state.owner) addFriend(sky);
     else if (!ls.get("nujoum_gpicked", false) && sky.avatar) { ls.set("nujoum_avatar", sky.avatar); ls.set("nujoum_gpicked", true); }
     state.stats = null;
     render();
-    if (state.intent === "deposit" && !state.owner && !isOpen()) { state.intent = null; setTimeout(openDeposit, 300); }
+    if (state.intent === "deposit") { state.intent = null; if (state.owner) toast(t("selfWrite")); else if (!isOpen()) setTimeout(openDeposit, 300); }
     let first = true;
     state.unsub = api.watchStars(sky.id, async (stars) => {
       if (seq !== mountSeq || !stars) return;
@@ -989,7 +1119,14 @@ function demoBar() {
   if (api.mode !== "demo") return null;
   const future = ls.get("nujoum_demo_future", false);
   return h("div", { class: "demo" }, h("span", {}, t("demoBanner")),
-    h("button", { type: "button", onclick: () => { ls.set("nujoum_demo_future", !future); mount(); } }, future ? t("demoNow") : t("demoFuture")));
+    h("button", { type: "button", onclick: () => { ls.set("nujoum_demo_future", !future); mount(); } }, future ? t("demoNow") : t("demoFuture")),
+    TEST_MODE ? h("button", { type: "button", onclick: async () => {
+      ["nujoum_dev_skies", "nujoum_friends", "nujoum_me", "nujoum_avatar", "nujoum_gpicked", "nujoum_from", "nujoum_pts_" + (api.uid || "x")].forEach(ls.del);
+      await api.signOut(); location.reload();
+    } }, t("newDevice")) : null,
+    TEST_MODE ? h("button", { type: "button", onclick: () => {
+      Object.keys(localStorage).filter((k) => k.startsWith(LSP)).forEach((k) => localStorage.removeItem(k)); location.href = location.pathname + location.hash; location.reload();
+    } }, t("wipeAll")) : null);
 }
 
 function skyEl({ small = false, withStars = false, theme = "night", host = null } = {}) {
@@ -1043,15 +1180,105 @@ function shareButtons(id) {
       h("button", { class: "btn ghost", type: "button", onclick: () => copy(url) }, t("copy"))),
   ];
 }
-function keepCodeSheet(id, code) {
-  const full = `${id}-${code}`, url = shareUrl(id);
-  openSheet(t("keepTitle"),
-    h("p", { class: "muted" }, t("keepText")),
-    h("div", { class: "code secret-code" }, full),
-    h("a", { class: "btn wa", href: "https://wa.me/?text=" + encodeURIComponent(t("waSelf", { code: full, url })), target: "_blank", rel: "noopener" }, t("sendMeCode")),
-    h("button", { class: "btn ghost", type: "button", onclick: () => copy(full, t("codeCopied")) }, t("copyShort")),
-    h("button", { class: "btn primary", type: "button", onclick: closeSheet }, t("keepDone")));
+const GOOGLE_G = '<svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>';
+// Après la connexion, on fait ce que la personne voulait faire (créer, écrire…)
+function requireUser(why, then) {
+  if (api.uid) return then && then();
+  openSignIn(why, then);
 }
+function openSignIn(why, then) {
+  if (IN_APP && api.mode === "live" && !state.tryInApp) return openInApp(why, then);
+  const err = h("div", { class: "err" });
+  const btn = h("button", { class: "btn google", type: "button", html: GOOGLE_G + "<span></span>" });
+  btn.querySelector("span").textContent = t("signInBtn");
+  btn.onclick = () => {
+    state.afterAuth = then || null;
+    let p;
+    try { p = api.signIn(); } catch (e) { p = Promise.reject(e); }   // la fenêtre Google s'ouvre ici, sans attente
+    btn.disabled = true; btn.querySelector("span").textContent = t("signingIn"); err.textContent = "";
+    p.then(() => { if (btn.isConnected) closeSheet(); }).catch((e) => {
+      console.error(e);
+      state.afterAuth = null;
+      if (!btn.isConnected) return;
+      btn.disabled = false; btn.querySelector("span").textContent = t("signInBtn");
+      const c = e?.code || "";
+      if (c === "auth/popup-closed-by-user" || c === "auth/cancelled-popup-request" || c === "auth/user-cancelled") return;
+      err.textContent = c === "auth/popup-blocked" || c === "auth/web-storage-unsupported" || c === "auth/operation-not-supported-in-this-environment"
+        ? t("popupBlocked") : t("authFailed") + (c ? " (" + t("errCode", { c }) + ")" : "");
+    });
+  };
+  openSheet(t("signInTitle"),
+    h("p", { style: "margin:0 0 4px;font-weight:700" }, t("why_" + (why || "general"))),
+    h("ul", { class: "why" }, ["🌙", "🔒", "📱", "🙈"].map((e, i) => h("li", {}, h("span", {}, e), h("span", { class: "muted" }, t("why" + (i + 1)))))),
+    btn, err);
+}
+function openInApp(why, then) {
+  const url = location.href.replace(/#.*$/, "");
+  const noProto = url.replace(/^https?:\/\//, "");
+  const target = IS_ANDROID ? `intent://${noProto}#Intent;scheme=https;S.browser_fallback_url=${encodeURIComponent(url)};end`
+    : IS_IOS ? "x-safari-" + url : url;
+  openSheet(t("inAppTitle"),
+    h("p", { class: "muted" }, t("inAppText")),
+    h("a", { class: "btn primary", href: target, target: IS_IOS || IS_ANDROID ? null : "_blank", rel: "noopener" }, t("openBrowser")),
+    h("button", { class: "btn ghost", type: "button", onclick: () => copy(url) }, t("copy")),
+    h("p", { class: "muted small-t" }, IS_ANDROID ? t("inAppAndroid") : t("inAppIos")),
+    h("button", { class: "link", type: "button", onclick: () => { state.tryInApp = true; openSignIn(why, then); } }, t("tryAnyway")));
+}
+function paintAcct() {
+  const b = $("#acct"); if (!b || !api) return;
+  b.hidden = false;
+  if (api.uid) { b.innerHTML = avatarSvg(myAv()); b.setAttribute("aria-label", t("account")); b.onclick = openAccount; }
+  else { b.textContent = t("signIn"); b.removeAttribute("aria-label"); b.onclick = () => openSignIn("general"); }
+}
+function openAccount() {
+  const me = state.me || {};
+  openSheet(t("account"),
+    h("div", { class: "acct-box" }, h("div", { html: avatarSvg(myAv()) }),
+      h("div", {}, h("div", { class: "muted small-t" }, t("googleAcct")), h("div", { class: "acct-mail", dir: "ltr" }, me.email || api.email()),
+        h("div", { class: "muted small-t", style: "margin-top:4px" }, me.sky ? t("skyOf", { n: me.sky.name }) : t("noSkyYet")))),
+    me.sky ? h("button", { class: "btn primary", type: "button", onclick: () => go(me.sky.id) }, "🌙 ", t("goMySky"))
+      : h("button", { class: "btn primary", type: "button", onclick: () => go(null) }, "🌙 ", t("createOwn")),
+    h("button", { class: "btn ghost", type: "button", onclick: async () => {
+      try { await api.signOut(); } catch (e) { console.error(e); }
+      ["nujoum_avatar", "nujoum_gpicked", "nujoum_from", "nujoum_theme"].forEach(ls.del);   // la personne suivante choisit le sien
+      closeSheet(); toast(t("signedOut")); paintAcct(); render();
+    } }, t("signOut")));
+}
+// Charge le compte (ciel, avatar) après connexion ; une seule fois à la fois
+let meLoading = null;
+function refreshMe() {
+  const uid = api.uid;
+  if (!uid) { state.me = null; ls.del("nujoum_me"); return Promise.resolve(null); }
+  if (meLoading?.uid === uid) return meLoading.p;
+  const cached = ls.get("nujoum_me", null);
+  if (cached?.uid === uid && !state.me) state.me = cached;
+  const p = api.loadAccount().then((me) => {
+    if (api.uid !== uid) return state.me;
+    const prev = state.me;
+    state.me = me; ls.set("nujoum_me", me);
+    if (me?.sky) {
+      setMySky(me.sky);
+      if (me.sky.avatar && (!prev || prev.uid !== uid)) { ls.set("nujoum_avatar", me.sky.avatar); ls.set("nujoum_gpicked", true); }
+      if (me.sky.theme) ls.set("nujoum_theme", me.sky.theme);
+    }
+    return me;
+  }).catch((e) => { console.error(e); return state.me; }).finally(() => { if (meLoading?.uid === uid) meLoading = null; });
+  meLoading = { uid, p };
+  return p;
+}
+async function onAuthChange(uid) {
+  if (uid === state.knownUid) return;
+  const wasIn = !!state.knownUid;
+  state.knownUid = uid; state.givenCache = null; friendCache.clear(); state.wroteCache = null;
+  hbId = null; clearInterval(state.hbTimer);
+  await refreshMe();
+  if (api.uid !== uid) return;
+  paintAcct(); startHeartbeat();
+  if (uid && !wasIn) toast(state.me?.sky ? t("welcomeBack", { n: state.me.sky.name }) : t("signedInNew"));
+  const f = state.afterAuth; state.afterAuth = null;
+  if (f && uid) f(); else if (state.id) mount(); else render();
+}
+
 function genderPicker(onPick) {
   const cur = parseAv(myAv()), picked = ls.get("nujoum_gpicked", false);
   const box = h("div", { class: "gpick" });
@@ -1079,13 +1306,12 @@ function renderHome() {
       h("button", { class: "btn primary", type: "button", onclick: () => go(my.id) }, "🌙 ", t("goMySky")),
       h("button", { class: "btn ghost", type: "button", onclick: () => openCollection(my.id) }, "🎁 ", t("collection")),
       open ? null : [h("p", { class: "muted small-t", style: "margin:16px 0 0" }, t("shareMine")), shareButtons(my.id)]));
-    owned.slice(1).forEach((m) => parts.push(h("button", { class: "btn ghost", type: "button", onclick: () => go(m.id) }, "🌙 ", t("openMine", { n: m.name }))));
     api.counts(my.id).then((st) => {
       if (state.id) return;
       statBox.replaceChildren(progressEl(st));
-      const last = ls.get("nujoum_pts", null);                     // récompenses gagnées pendant l'absence
+      const last = ls.get("nujoum_pts_" + (api.uid || "x"), null);                     // récompenses gagnées pendant l'absence
       if (last != null && pts(st) > last) celebrate(newlyUnlocked(last, pts(st)));
-      ls.set("nujoum_pts", pts(st));
+      ls.set("nujoum_pts_" + (api.uid || "x"), pts(st));
     }).catch(() => {});
     if (!open) parts.push(writeToCard());
   } else {
@@ -1094,28 +1320,39 @@ function renderHome() {
     const err = h("div", { class: "err" });
     const btn = h("button", { class: "btn primary", type: "submit" }, t("create"));
     const avBox = h("div", { html: avatarSvg(myAv()) });
+    const doCreate = async (name) => {
+      if (state.me?.sky) { toast(t("alreadySky")); return go(state.me.sky.id); }
+      const b = $("#createForm button[type=submit]"), er = $("#createForm .err");
+      if (b) { b.disabled = true; b.textContent = t("creating"); }
+      const slow = setTimeout(() => { if (er) er.textContent = t("slowNet"); }, 8000);
+      try {
+        const { id, existed } = await api.createSky(name, myAv());
+        clearTimeout(slow);
+        if (existed) { await refreshMe(); toast(t("alreadySky")); return go(id); }
+        setMySky({ id, name, avatar: myAv(), theme: "night" }); ls.set("nujoum_from", name);
+        go(id); startHeartbeat(); setTimeout(() => toast(t("createdToast")), 600);
+      } catch (e2) {
+        clearTimeout(slow); console.error(e2);
+        if (er && er.isConnected) er.textContent = errMsg(e2); else toast(errMsg(e2));
+        if (b && b.isConnected) { b.disabled = false; b.textContent = t("create"); }
+      }
+    };
     const form = h("form", { id: "createForm", onsubmit: async (e) => {
       e.preventDefault();
       const name = cleanName(nameIn.value);
       if (!ls.get("nujoum_gpicked", false)) { err.textContent = t("pickGErr"); return; }
       if (!name) { err.textContent = t("nameNeeded"); nameIn.focus(); return; }
       if (isRude(name)) { err.textContent = t("filterName"); return; }
-      btn.disabled = true; err.textContent = ""; btn.textContent = t("creating");
-      const slow = setTimeout(() => { err.textContent = t("slowNet"); }, 8000);
-      try {
-        const { id, code } = await api.createSky(name, myAv());
-        clearTimeout(slow);
-        addMine({ id, name, code }); ls.set("nujoum_from", name); ls.set("nujoum_pts", 0);
-        try { navigator.storage?.persist?.(); } catch {}
-        go(id); startHeartbeat(); setTimeout(() => keepCodeSheet(id, code), 700);
-      } catch (e2) { clearTimeout(slow); console.error(e2); err.textContent = errMsg(e2); btn.disabled = false; btn.textContent = t("create"); }
+      err.textContent = "";
+      requireUser("create", () => doCreate(name));
     } },
       h("h2", {}, t("homeCreate")),
       h("label", { class: "l" }, t("pickG")),
       genderPicker(() => { avBox.innerHTML = avatarSvg(myAv()); err.textContent = ""; }),
       h("div", { class: "me", style: "margin-top:12px" }, avBox, h("div", { style: "flex:1" },
         h("button", { class: "btn ghost", type: "button", style: "margin:0", onclick: () => openCollection(null, () => { avBox.innerHTML = avatarSvg(myAv()); }) }, "🎨 ", t("edit")))),
-      h("label", { class: "l", for: "name" }, t("yourName")), nameIn, err, btn);
+      h("label", { class: "l", for: "name" }, t("yourName")), nameIn, err, btn,
+      api.uid ? null : h("p", { class: "muted small-t center", style: "margin:10px 0 0" }, t("loginNote")));
     const jump = (sel, focusSel) => () => { const el = $(sel); if (!el) return; el.scrollIntoView({ behavior: "smooth", block: "start" }); setTimeout(() => $(focusSel)?.focus({ preventScroll: true }), 450); };
     parts.push(
       h("div", { class: "card" },
@@ -1131,10 +1368,8 @@ function renderHome() {
         open ? null : countdownEl()));
   }
   parts.push(friendsCard());
-  parts.push(h("button", { class: "link", type: "button", onclick: openRecover }, t("recover")));
-  if (api.mode === "demo") parts.push(h("button", { class: "link", type: "button", onclick: async () => {
-    const { id, code } = await api.createSky("Yasmine", "1.2.9.1.0.1.0.5.4.1", EXAMPLE); addMine({ id, name: "Yasmine", code }); go(id);
-  } }, t("example")));
+  if (!api.uid) parts.push(h("button", { class: "link", type: "button", onclick: () => openSignIn("general") }, t("haveSky")));
+  if (api.mode === "demo" && !TEST_MODE) parts.push(h("button", { class: "link", type: "button", onclick: async () => { go(await api.exampleSky()); } }, t("example")));
   show(...parts);
   tick();
   if (state.intent === "write") { state.intent = null; setTimeout(() => { $("#writeCard")?.scrollIntoView({ behavior: "smooth", block: "center" }); $("#writeCode")?.focus({ preventScroll: true }); }, 200); }
@@ -1234,16 +1469,10 @@ function paintFriend(row, sky, gave, wroteMe) {
 
 /* Présence : la propriétaire signale qu'elle est là, toutes les minutes */
 let hbId = null;
-async function startHeartbeat() {
-  const my = mine()[0]; if (!my || TEST_MODE || hbId === my.id) return;
+function startHeartbeat() {
+  const my = mine()[0]; if (!my || hbId === my.id) return;
   hbId = my.id;
-  try {
-    const sky = await api.getSky(my.id); if (!sky) return;
-    let ok = await api.isOwner(sky);
-    if (!ok && my.code) ok = await api.claim(my.id, my.code).then(() => true).catch(() => false);
-    if (ok) state.mySkyOk = my.id;                                // mon ciel est confirmé côté serveur
-  } catch { return; }
-  const beat = () => { if (document.visibilityState === "visible" && hbId === my.id) api.heartbeat(my.id); };
+  const beat = () => { if (document.visibilityState === "visible" && hbId === my.id && mine()[0]?.id === my.id) api.heartbeat(my.id); };
   beat();
   clearInterval(state.hbTimer); state.hbTimer = setInterval(beat, 120000);
   if (!state.hbVis) { state.hbVis = true; document.addEventListener("visibilitychange", () => state.hbBeat && state.hbBeat()); }
@@ -1272,7 +1501,7 @@ function paintCount() {
 }
 
 function renderSky() {
-  const sky = state.sky, open = isOpen(), mineSaved = mine().find((m) => m.id === sky.id);
+  const sky = state.sky, open = isOpen();
   const parts = [demoBar(), skyEl({ withStars: true, theme: sky.theme, host: sky.avatar || DEFAULT_AV })];
 
   const info = h("div", { class: "card" },
@@ -1296,12 +1525,6 @@ function renderSky() {
       h("div", { id: "progress" }),
       h("button", { class: "btn ghost", type: "button", onclick: () => openCollection(sky.id) }, "🎁 ", t("collection")),
       open ? null : h("button", { class: "btn ghost", type: "button", onclick: () => go(null, "write") }, t("homeWrite"))));
-    if (mineSaved?.code) {
-      const secret = h("div", { class: "secret", hidden: true }, h("p", { class: "muted small-t", style: "margin:0" }, t("codeHelp")),
-        h("div", { class: "code secret-code" }, `${sky.id}-${mineSaved.code}`));
-      const btn = h("button", { class: "btn ghost lockbtn", type: "button", onclick: () => { secret.hidden = !secret.hidden; } }, t("showSecret"));
-      parts.push(h("div", { class: "card" }, btn, secret));
-    }
   } else {
     if (open) info.append(h("div", { class: "banner gold" }, "🌙", h("span", {}, t("openedVisitor", { n: sky.name }))), h("p", { class: "muted small-t" }, t("closed")));
     else {
@@ -1314,7 +1537,7 @@ function renderSky() {
       mine().length ? h("button", { class: "btn ghost", type: "button", onclick: () => go(mine()[0].id) }, t("mySkyBtn"))
         : h("button", { class: "btn ghost", type: "button", onclick: () => go(null) }, "🌙 ", t("createOwn")),
       open ? null : h("button", { class: "btn ghost", type: "button", onclick: () => go(null, "write") }, t("writeAnother")),
-      h("button", { class: "link", type: "button", onclick: openClaim }, t("claimLink", { n: cleanName(sky.name) }))));
+      api.uid ? null : h("button", { class: "link", type: "button", onclick: () => openSignIn("claim") }, t("claimSignIn"))));
   }
   show(...parts);
   const skyBox = $("#sky");
@@ -1377,7 +1600,10 @@ function onStar(s) {
 /* ---------- Feuilles ---------- */
 function openDeposit() {
   if (isOpen()) return toast(t("closed"));
-  if (state.owner) return toast(t("ownNoStar"));
+  if (state.owner) return toast(t("selfWrite"));
+  const skyId = state.sky?.id;
+  if (!api.uid) return requireUser("write", () => { if (state.sky?.id === skyId) { state.intent = "deposit"; mount(); } else go(skyId, "deposit"); });
+  if (devSkies().includes(skyId) && !mine().some((m) => m.id === skyId)) return toast(t("deviceSelf"));
   const prev = state.myMsg || {};
   let kind = KINDS[prev.kind] ? prev.kind : "wish";
   const myStar = state.stars.find((s) => s.uid === api.uid);
@@ -1410,12 +1636,12 @@ function openDeposit() {
     const isNew = !state.myMsg, mySky = mine()[0]?.id || null, skyAtSubmit = state.sky.id, skyName = state.sky.name;
     try {
       const before = isNew ? await api.counts(mySky).catch(() => null) : null;
-      await api.saveStar(skyAtSubmit, { from, kind, color, text, av: myAv(), sky: mySky && (state.mySkyOk === mySky || api.mode === "demo") ? mySky : undefined });
+      await api.saveStar(skyAtSubmit, { from, kind, color, text, av: myAv(), sky: mySky || undefined });
       ls.set("nujoum_from", from);
       if (state.sky?.id !== skyAtSubmit) return;                   // l'utilisateur a changé de page entre-temps
       state.myMsg = { from, kind, text };
       closeSheet(); renderSky(); window.scrollTo({ top: 0, behavior: "smooth" });
-      if (before) { const after = { r: before.r, g: before.g + 1 }; ls.set("nujoum_pts", pts(after)); setTimeout(() => afterSend(newlyUnlocked(pts(before), pts(after))), 1100); }
+      if (before) { const after = { r: before.r, g: before.g + 1 }; ls.set("nujoum_pts_" + (api.uid || "x"), pts(after)); setTimeout(() => afterSend(newlyUnlocked(pts(before), pts(after))), 1100); }
       else toast(t("sent", { n: skyName }));
     } catch (e2) { console.error(e2); err.textContent = isOpen() ? t("closed") : errMsg(e2); btn.disabled = false; }
   } },
@@ -1561,35 +1787,6 @@ async function openAll() {
     openSheet(t("allTitle") + ` (${list.length})`, box);
   } catch (e) { console.error(e); toast(e.code === "permission-denied" ? t("almostTime") : errMsg(e)); }
 }
-function parseCode(raw) {
-  const s = String(raw || "").trim().replace(/\s/g, "");
-  const m = s.match(/^([a-z0-9]{6})[-_]?([A-Za-z0-9]{6})$/i);
-  return m ? { id: m[1].toLowerCase(), code: m[2].toUpperCase() } : (/^[A-Za-z0-9]{6}$/.test(s) ? { id: null, code: s.toUpperCase() } : null);
-}
-function codeSheet(fixedId) {
-  const input = h("input", { placeholder: fixedId ? "XXXXXX" : "abc123-XXXXXX", autocapitalize: "characters", autocomplete: "off", dir: "ltr" });
-  const err = h("div", { class: "err" });
-  const btn = h("button", { class: "btn primary", type: "submit" }, t("claimBtn"));
-  const form = h("form", { onsubmit: async (e) => {
-    e.preventDefault();
-    const p = parseCode(input.value); const id = fixedId || p?.id;
-    if (!p || !id) { err.textContent = t("wrongCode"); return; }
-    btn.disabled = true; err.textContent = "";
-    try {
-      const sky = await api.getSky(id); if (!sky) throw new Error("nf");
-      if (!(await api.isOwner(sky))) await api.claim(id, p.code);
-      addMine({ id, name: sky.name, code: p.code }); closeSheet();
-      if (sky.avatar) { ls.set("nujoum_avatar", sky.avatar); ls.set("nujoum_gpicked", true); }
-      if (sky.theme) ls.set("nujoum_theme", sky.theme);
-      startHeartbeat();
-      if (state.id === id) mount(); else go(id);
-    } catch (e2) { console.error(e2); err.textContent = t("wrongCode"); btn.disabled = false; }
-  } }, h("label", { class: "l" }, t("enterCode")), input, err, btn);
-  return form;
-}
-function openClaim() { openSheet(t("claimLink", { n: cleanName(state.sky.name) }), codeSheet(state.sky.id)); }
-function openRecover() { openSheet(t("recover"), codeSheet(null)); }
-
 /* Silhouette : médina, coupoles, minaret et palmiers */
 const SKYLINE = `<svg class="skyline" viewBox="0 0 400 96" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
 <defs><linearGradient id="gl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0d1233"/><stop offset="1" stop-color="#060918"/></linearGradient></defs>
@@ -1627,16 +1824,17 @@ const SKYLINE = `<svg class="skyline" viewBox="0 0 400 96" preserveAspectRatio="
 applyLang();
 $("#view").replaceChildren(h("div", { class: "spin" }), h("p", { class: "center muted" }, t("loading")));
 (async () => {
-  try { api = CONFIG.firebase ? await makeFirebase(CONFIG.firebase) : makeDemo(); }
+  try { api = CONFIG.firebase && !TEST_MODE ? await makeFirebase(CONFIG.firebase) : makeDemo(); }
   catch (e) { console.error(e); return renderError(); }
+  ["nujoum_mine", "nujoum_pending_sky", "nujoum_given"].forEach(ls.del);        // anciennes versions (code secret)
   state.id = validId(new URLSearchParams(location.search).get("c"));
-  const pend = ls.get("nujoum_pending_sky", null);
-  if (pend && api.mode === "live") api.getSky(pend.id).then((sk) => {
-    if (sk?.ownerUid === api.uid) { addMine({ id: pend.id, name: sk.name, code: pend.code }); ls.del("nujoum_pending_sky"); if (!state.id) render(); startHeartbeat(); }
-  }).catch(() => {});
+  state.knownUid = api.uid;
+  if (api.uid) { const c = ls.get("nujoum_me", null); if (c?.uid === api.uid) state.me = c; }
+  paintAcct();
   mount();
   setInterval(tick, 1000);
-  startHeartbeat();
+  if (api.uid) refreshMe().then(() => { paintAcct(); startHeartbeat(); if (!state.id) render(); });
+  api.onAuth((uid) => onAuthChange(uid));
 })();
 </script>
 </body>
