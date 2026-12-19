@@ -41,11 +41,13 @@ service cloud.firestore {
         && request.resource.data.createdAt == request.time
         && validAv(request.resource.data.get('avatar', ''))
         && validTheme(request.resource.data.get('theme', 'night'));
-      // La propriétaire peut changer son avatar et le décor de son ciel
+      // La propriétaire peut changer son avatar, le décor de son ciel et signaler sa présence
       allow update: if isOwner(skyId)
-        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['avatar', 'theme'])
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['avatar', 'theme', 'lastSeen'])
         && validAv(request.resource.data.get('avatar', ''))
-        && validTheme(request.resource.data.get('theme', 'night'));
+        && validTheme(request.resource.data.get('theme', 'night'))
+        && (!request.resource.data.diff(resource.data).affectedKeys().hasAny(['lastSeen'])
+            || request.resource.data.lastSeen == request.time);
       allow delete: if false;
 
       // Récupération du ciel sur un autre téléphone, avec le code secret
@@ -61,7 +63,8 @@ service cloud.firestore {
       match /stars/{uid} {
         allow read: if true;
         allow create, update: if canWriteOwn(skyId, uid)
-          && request.resource.data.keys().hasOnly(['from', 'kind', 'color', 'av', 'createdAt'])
+          && request.resource.data.keys().hasOnly(['from', 'kind', 'color', 'av', 'sky', 'createdAt'])
+          && (!('sky' in request.resource.data) || (request.resource.data.sky is string && request.resource.data.sky.matches('^[a-z0-9]{6}$')))
           && validName(request.resource.data.from)
           && validKind(request.resource.data.kind)
           && validColor(request.resource.data.color)

@@ -167,6 +167,22 @@ footer{text-align:center;color:var(--muted);font-size:13px;margin-top:24px}
 .celebrate{display:grid;justify-items:center;text-align:center;gap:8px;padding:6px 0 4px}
 .celebrate .av{width:130px}
 
+/* ---------- Amis & code ---------- */
+.friends{display:grid;gap:10px;margin-top:8px}
+.friend{display:flex;align-items:center;gap:12px;padding:8px;border-radius:16px;background:rgba(0,0,0,.2);border:1px solid var(--line)}
+.favatar{position:relative;width:48px;flex:none}
+.favatar .av{width:48px;display:block;background:rgba(255,255,255,.05);border-radius:14px}
+.favatar .dot{position:absolute;right:-2px;bottom:-2px;width:14px;height:14px;border-radius:50%;background:#3ddc84;border:2px solid #11163b}
+.fmeta{flex:1;min-width:0;display:grid;line-height:1.3}
+.fmeta b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fmeta span{font-size:12px;color:var(--muted)}
+.fmeta span.on{color:#3ddc84}
+.fmeta .tag{color:var(--gold)}
+.friend .given{font-size:12px;color:#9be7a5;flex:none}
+.friend .chip{flex:none;padding:8px 14px}
+.skycode{display:flex;align-items:center;gap:10px;margin-top:14px;padding:10px 12px;border-radius:14px;border:1px dashed var(--gold);background:rgba(246,196,83,.07)}
+.skycode b{font-family:ui-monospace,Menlo,monospace;font-size:22px;letter-spacing:2px;flex:1;text-align:center}
+
 /* ---------- Feuille du bas & toast ---------- */
 .sheet-wrap{position:fixed;inset:0;background:rgba(3,5,18,.62);display:flex;align-items:flex-end;justify-content:center;z-index:50;
   opacity:0;pointer-events:none;transition:opacity .2s}
@@ -265,7 +281,7 @@ const T = {
     errGeneric: "Oups, ça n'a pas marché. Vérifie ta connexion et réessaie.", offline: "Impossible de se connecter. Réessaie dans un instant.",
     retry: "Réessayer",
     demoBanner: "Aperçu : les étoiles restent sur cet appareil.", demoFuture: "Voir le 1er janvier", demoNow: "Revenir à aujourd'hui",
-    waText: "Dépose-moi une étoile ✨ Elle s'ouvrira le 31 décembre à minuit 🌙 {url}",
+    waText: "Dépose-moi une étoile ✨ Elle s'ouvrira le 31 décembre à minuit 🌙 Mon code Nujoum : {code} {url}",
     foot: "Bonne année, inchallah pleine de baraka 🌙",
     you: "toi", nameNeeded: "Écris ton prénom.",
     collection: "Ma collection", myAvatar: "Mon avatar", edit: "Personnaliser", save: "Enregistrer", saved: "Avatar enregistré ✨",
@@ -278,6 +294,13 @@ const T = {
     dupName: "Une étoile signée {n} est déjà dans ce ciel. Si ce n'est pas toi, ajoute l'initiale de ton nom (ex. {n} B.).",
     goMySky: "Ouvrir mon ciel", writeFriends: "Écris aux ciels de tes amis pour gagner des points !",
     ownNoStar: "C'est ton ciel : ce sont tes amis qui y déposent les étoiles.",
+    skyCode: "Le code de ton ciel", skyCodeHelp: "Tes amis peuvent taper ce code dans Nujoum pour t'écrire.",
+    writeTo: "Écrire à un ami ✍️", writeToHelp: "Tape le code de son ciel (ex. ABC-DEF) ou colle son lien.", openSky: "Ouvrir son ciel",
+    codeNotFound: "Aucun ciel avec ce code. Vérifie les lettres.",
+    friends: "Mes amis", friendsEmpty: "Tes amis apparaîtront ici dès que tu ouvriras leur ciel ou qu'ils t'écriront.",
+    online: "En ligne", seenAgo: "Vu il y a {x}", neverSeen: "Pas encore vu", uMin: "{n} min", uH: "{n} h", uD: "{n} j",
+    starGiven: "✓ Étoile déposée", wroteYou: "T'a écrit ✨", write: "Écrire", giveBack: "Lui rendre une étoile ✨",
+    errCode: "Code : {c}",
   },
   ar: {
     heroTitle: "سماؤك المرصّعة بالنجوم",
@@ -314,7 +337,7 @@ const T = {
     errGeneric: "عذراً، لم تنجح العملية. تحقق من الاتصال وأعد المحاولة.", offline: "تعذّر الاتصال. أعد المحاولة بعد قليل.",
     retry: "أعد المحاولة",
     demoBanner: "معاينة: تبقى النجوم على هذا الجهاز فقط.", demoFuture: "شاهد 1 يناير", demoNow: "عُد إلى اليوم",
-    waText: "ضع لي نجمة ✨ ستُفتح ليلة 31 ديسمبر عند منتصف الليل 🌙 {url}",
+    waText: "ضع لي نجمة ✨ ستُفتح ليلة 31 ديسمبر عند منتصف الليل 🌙 رمزي في نجوم: {code} {url}",
     foot: "سنة سعيدة، إن شاء الله مليئة بالبركة 🌙",
     you: "أنت", nameNeeded: "اكتب اسمك.",
     collection: "مجموعتي", myAvatar: "شخصيتي", edit: "تخصيص", save: "حفظ", saved: "تم حفظ الشخصية ✨",
@@ -327,6 +350,13 @@ const T = {
     dupName: "توجد نجمة باسم {n} في هذه السماء. إذا لم تكن أنت، أضف الحرف الأول من اسم عائلتك.",
     goMySky: "افتح سمائي", writeFriends: "اكتب في سماء أصدقائك لتربح نقاطاً!",
     ownNoStar: "هذه سماؤك: أصدقاؤك هم من يضعون النجوم فيها.",
+    skyCode: "رمز سمائك", skyCodeHelp: "يمكن لأصدقائك كتابة هذا الرمز في نجوم ليكتبوا لك.",
+    writeTo: "اكتب لصديق ✍️", writeToHelp: "اكتب رمز سمائه (مثلاً ABC-DEF) أو الصق رابطه.", openSky: "افتح سماءه",
+    codeNotFound: "لا توجد سماء بهذا الرمز. تحقق من الحروف.",
+    friends: "أصدقائي", friendsEmpty: "سيظهر أصدقاؤك هنا عندما تفتح سماءهم أو يكتبون لك.",
+    online: "متصل الآن", seenAgo: "شوهد منذ {x}", neverSeen: "لم يظهر بعد", uMin: "{n} د", uH: "{n} س", uD: "{n} ي",
+    starGiven: "✓ وضعت نجمة", wroteYou: "كتب لك ✨", write: "اكتب", giveBack: "ردّ له نجمة ✨",
+    errCode: "الرمز: {c}",
   }
 };
 const KINDS = { wish: "✨", doua: "🤲", memory: "📸", thanks: "💛" };
@@ -334,11 +364,23 @@ const COLORS = { gold: "#f6c453", silver: "#dfe6f5", rose: "#f39ac0", turquoise:
 const MAX_NAME = 24, MAX_TEXT = 400;
 
 /* ---------- Petits outils ---------- */
+const LSP = TEST_MODE ? "essai_" : "";      // mode essai : stockage séparé, vidé à chaque chargement
+if (TEST_MODE) try { Object.keys(localStorage).filter((k) => k.startsWith(LSP)).forEach((k) => localStorage.removeItem(k)); } catch {}
 const ls = {
-  get(k, d) { try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch { return d; } },
-  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} },
-  del(k) { try { localStorage.removeItem(k); } catch {} },
+  get(k, d) { try { const v = localStorage.getItem(LSP + k); return v == null ? d : JSON.parse(v); } catch { return d; } },
+  set(k, v) { try { localStorage.setItem(LSP + k, JSON.stringify(v)); } catch {} },
+  del(k) { try { localStorage.removeItem(LSP + k); } catch {} },
 };
+const fmtCode = (id) => (id || "").toUpperCase().replace(/^(...)(...)$/, "$1-$2");
+function parseSkyId(raw) {
+  const str = String(raw || "").trim();
+  const m = str.match(/[?&]c=([a-z0-9]{6})/i);
+  if (m) return m[1].toLowerCase();
+  const c = str.replace(/[^a-z0-9]/gi, "").toLowerCase();
+  return /^[a-z0-9]{6}$/.test(c) ? c : null;
+}
+const withTimeout = (p, ms = 20000) => Promise.race([p, new Promise((_, r) => setTimeout(() => r(Object.assign(new Error("timeout"), { code: "timeout" })), ms))]);
+const errMsg = (e) => t("errGeneric") + (e && (e.code || e.message) ? " (" + t("errCode", { c: e.code || e.message }) + ")" : "");
 let lang = ls.get("nujoum_lang", null) || ((navigator.language || "").toLowerCase().startsWith("ar") ? "ar" : "fr");
 const t = (k, v = {}) => (T[lang][k] ?? T.fr[k] ?? k).replace(/\{(\w+)\}/g, (_, x) => v[x] ?? "");
 const $ = (s) => document.querySelector(s);
@@ -390,11 +432,12 @@ async function makeFirebase(cfg) {
   ]);
   const app = appM.initializeApp(cfg);
   const auth = TEST_MODE ? authM.initializeAuth(app, { persistence: authM.inMemoryPersistence }) : authM.getAuth(app);   // essai : nouveau visiteur à chaque chargement
-  const db = fs.getFirestore(app);
+  const db = fs.initializeFirestore(app, { experimentalAutoDetectLongPolling: true });
   await auth.authStateReady();
   if (!auth.currentUser) await authM.signInAnonymously(auth);
   const uid = auth.currentUser.uid;
   const d = (...p) => fs.doc(db, ...p);
+  const skyData = (id, x) => ({ id, ...x, lastSeen: x.lastSeen?.toMillis?.() || 0 });
   return {
     mode: "live", uid, now: () => Date.now(),
     async createSky(name, avatar) {
@@ -403,10 +446,14 @@ async function makeFirebase(cfg) {
         const b = fs.writeBatch(db);
         b.set(d("skies", id), { name, ownerUid: uid, createdAt: fs.serverTimestamp(), avatar: avatar || DEFAULT_AV, theme: "night" });
         b.set(d("secrets", id), { code });
-        try { await b.commit(); return { id, code }; } catch (e) { if (i === 4) throw e; }
+        try { await withTimeout(b.commit()); return { id, code }; }
+        catch (e) { if (i === 4 || e.code !== "permission-denied") throw e; }   // permission-denied : code déjà pris, on retente
       }
     },
-    async getSky(id) { const s = await fs.getDoc(d("skies", id)); return s.exists() ? { id, ...s.data() } : null; },
+    async getSky(id) { const s = await withTimeout(fs.getDoc(d("skies", id))); return s.exists() ? skyData(id, s.data()) : null; },
+    watchSky(id, cb) { return fs.onSnapshot(d("skies", id), (s) => cb(s.exists() ? skyData(id, s.data()) : null), () => {}); },
+    async givenIds() { try { return (await fs.getDocs(fs.collection(db, "users", uid, "given"))).docs.map((x) => x.id); } catch { return []; } },
+    async heartbeat(id) { try { await fs.updateDoc(d("skies", id), { lastSeen: fs.serverTimestamp() }); } catch {} },
     async isOwner(sky) {
       if (sky.ownerUid === uid) return true;
       try { return (await fs.getDoc(d("skies", sky.id, "owners", uid))).exists(); } catch { return false; }
@@ -419,10 +466,10 @@ async function makeFirebase(cfg) {
     async myMessage(id) { try { const s = await fs.getDoc(d("skies", id, "messages", uid)); return s.exists() ? s.data() : null; } catch { return null; } },
     async saveStar(id, m) {
       const b = fs.writeBatch(db), ts = fs.serverTimestamp();
-      b.set(d("skies", id, "stars", uid), { from: m.from, kind: m.kind, color: m.color, av: m.av || DEFAULT_AV, createdAt: ts });
+      b.set(d("skies", id, "stars", uid), { from: m.from, kind: m.kind, color: m.color, av: m.av || DEFAULT_AV, createdAt: ts, ...(m.sky ? { sky: m.sky } : {}) });
       b.set(d("skies", id, "messages", uid), { from: m.from, kind: m.kind, text: m.text, createdAt: ts });
       b.set(d("users", uid, "given", id), { at: ts });
-      await b.commit();
+      await withTimeout(b.commit());
     },
     async counts(skyId) {
       const n = async (q) => { try { return (await fs.getCountFromServer(q)).data().count; } catch { return 0; } };
@@ -463,7 +510,10 @@ function makeDemo() {
       });
       save(); return { id, code };
     },
-    async getSky(id) { const s = db.skies[id]; return s ? { id, name: s.name, ownerUid: s.ownerUid, avatar: s.avatar, theme: s.theme } : null; },
+    async getSky(id) { const s = db.skies[id]; return s ? { id, name: s.name, ownerUid: s.ownerUid, avatar: s.avatar, theme: s.theme, lastSeen: s.lastSeen || 0 } : null; },
+    watchSky(id, cb) { const f = () => api.getSky(id).then(cb); subs.add(f); f(); return () => subs.delete(f); },
+    async givenIds() { return Object.keys((db.given || {})[uid] || {}); },
+    async heartbeat(id) { if (db.skies[id]) { db.skies[id].lastSeen = Date.now(); ls.set(KEY, db); } },
     async isOwner(sky) { const s = db.skies[sky.id]; return !!s && (s.ownerUid === uid || s.owners.includes(uid)); },
     watchStars(id, cb) {
       const f = () => { const s = db.skies[id]; cb(s ? Object.entries(s.stars).map(([u, v]) => ({ uid: u, ...v })) : []); };
@@ -474,7 +524,7 @@ function makeDemo() {
       if (api.now() >= REVEAL) throw new Error("closed");
       const s = db.skies[id], at = Date.now();
       if (await api.isOwner({ id })) throw new Error("own");
-      s.stars[uid] = { from: m.from, kind: m.kind, color: m.color, av: m.av, createdAt: at };
+      s.stars[uid] = { from: m.from, kind: m.kind, color: m.color, av: m.av, sky: m.sky, createdAt: at };
       s.messages[uid] = { from: m.from, kind: m.kind, text: m.text, createdAt: at };
       db.given = db.given || {}; (db.given[uid] = db.given[uid] || {})[id] = at;
       save();
@@ -742,6 +792,7 @@ function go(id) {
 async function mount() {
   closeSheet();
   if (state.unsub) { state.unsub(); state.unsub = null; }
+  (state.friendUnsubs || []).forEach((u) => u()); state.friendUnsubs = [];
   state.sky = null; state.stars = []; state.msgs = null; state.myMsg = null; state.owner = false; state.seen = new Set();
   state.opened = isOpen();
   if (!state.id) return render();
@@ -756,6 +807,7 @@ async function mount() {
       try { await api.claim(sky.id, saved.code); state.owner = true; } catch {}
     }
     state.myMsg = await api.myMessage(sky.id);
+    if (!state.owner) addFriend(sky);
     state.stats = null;
     render();
     let first = true;
@@ -856,7 +908,7 @@ function renderHome() {
       if (isRude(name)) { err.textContent = t("filter"); return; }
       btn.disabled = true; err.textContent = "";
       try { const { id, code } = await api.createSky(name, myAv()); addMine({ id, name, code }); ls.set("nujoum_from", name); go(id); }
-      catch (e2) { console.error(e2); err.textContent = t("errGeneric"); btn.disabled = false; }
+      catch (e2) { console.error(e2); err.textContent = errMsg(e2); btn.disabled = false; }
     } },
       h("div", { class: "me" }, avBox, h("div", { style: "flex:1" },
         h("button", { class: "btn ghost", type: "button", style: "margin:0", onclick: () => openCollection(null, () => { avBox.innerHTML = avatarSvg(myAv()); }) }, "🎨 ", t("edit")))),
@@ -869,12 +921,95 @@ function renderHome() {
         countdownEl()),
       h("div", { class: "card" }, form, h("p", { class: "muted small-t center" }, t("privacy"))));
   }
+  parts.push(writeToCard(), friendsCard());
   parts.push(h("button", { class: "link", type: "button", onclick: openRecover }, t("recover")));
   if (api.mode === "demo") parts.push(h("button", { class: "link", type: "button", onclick: async () => {
     const { id, code } = await api.createSky("Yasmine", "1.2.9.1.0.1.0.5.4.1", EXAMPLE); addMine({ id, name: "Yasmine", code }); go(id);
   } }, t("example")));
   show(...parts);
   tick();
+}
+
+/* Écrire à un ami avec son code */
+function writeToCard() {
+  const input = h("input", { placeholder: "ABC-DEF", autocapitalize: "characters", autocomplete: "off", spellcheck: "false", dir: "ltr", maxlength: 200, enterkeyhint: "go" });
+  const err = h("div", { class: "err" });
+  const btn = h("button", { class: "btn primary", type: "submit" }, t("openSky"));
+  return h("div", { class: "card" },
+    h("h2", {}, t("writeTo")), h("p", { class: "muted small-t", style: "margin:0 0 6px" }, t("writeToHelp")),
+    h("form", { onsubmit: async (e) => {
+      e.preventDefault();
+      const id = parseSkyId(input.value);
+      if (!id) { err.textContent = t("codeNotFound"); return; }
+      btn.disabled = true; err.textContent = "";
+      try { const sky = await api.getSky(id); if (!sky) { err.textContent = t("codeNotFound"); btn.disabled = false; return; } addFriend(sky); go(id); }
+      catch (e2) { console.error(e2); err.textContent = errMsg(e2); btn.disabled = false; }
+    } }, input, err, btn));
+}
+
+/* Amis : ciels visités, ciels où j'ai écrit, et ceux qui m'ont écrit */
+const friendsLocal = () => ls.get("nujoum_friends", []);
+function addFriend(sky) {
+  if (!sky || mine().some((m) => m.id === sky.id)) return;
+  ls.set("nujoum_friends", [{ id: sky.id, name: sky.name }, ...friendsLocal().filter((f) => f.id !== sky.id)].slice(0, 60));
+}
+function agoText(ms) {
+  if (!ms) return t("neverSeen");
+  const s = Math.max(0, (Date.now() - ms) / 1000);
+  if (s < 150) return t("online");
+  const m = Math.round(s / 60), hh = Math.round(s / 3600), dd = Math.round(s / 86400);
+  return t("seenAgo", { x: m < 60 ? t("uMin", { n: m }) : hh < 24 ? t("uH", { n: hh }) : t("uD", { n: dd }) });
+}
+const isOnline = (ms) => ms && Date.now() - ms < 150000;
+function friendsCard() {
+  const list = h("div", { class: "friends" }, h("p", { class: "muted small-t" }, t("loading")));
+  const box = h("div", { class: "card" }, h("h2", {}, t("friends")), list);
+  loadFriends(list);
+  return box;
+}
+async function loadFriends(list) {
+  (state.friendUnsubs || []).forEach((u) => u()); state.friendUnsubs = [];
+  const myIds = new Set(mine().map((m) => m.id));
+  const given = new Set(await api.givenIds().catch(() => []));
+  const wrote = new Map();                                   // ciels de ceux qui m'ont écrit
+  const my = mine()[0];
+  if (my) {
+    await new Promise((res) => { const un = api.watchStars(my.id, (stars) => { (stars || []).forEach((st) => st.sky && wrote.set(st.sky, st.from)); res(); setTimeout(() => un(), 0); }); });
+  }
+  const ids = [...new Set([...friendsLocal().map((f) => f.id), ...given, ...wrote.keys()])].filter((id) => !myIds.has(id)).slice(0, 40);
+  if (!ids.length) { list.replaceChildren(h("p", { class: "muted small-t" }, t("friendsEmpty"))); return; }
+  const rows = new Map();
+  list.replaceChildren(...ids.map((id) => {
+    const row = h("div", { class: "friend" }); rows.set(id, row);
+    const f = friendsLocal().find((x) => x.id === id);
+    paintFriend(row, { id, name: f?.name || wrote.get(id) || "…", avatar: DEFAULT_AV, lastSeen: 0 }, given.has(id), wrote.has(id));
+    return row;
+  }));
+  ids.forEach((id) => state.friendUnsubs.push(api.watchSky(id, (sky) => { if (sky) paintFriend(rows.get(id), sky, given.has(id), wrote.has(id)); })));
+}
+function paintFriend(row, sky, gave, wroteMe) {
+  if (!row) return;
+  const on = isOnline(sky.lastSeen);
+  row.replaceChildren(
+    h("div", { class: "favatar", html: avatarSvg(sky.avatar || DEFAULT_AV) }, on ? h("i", { class: "dot" }) : null),
+    h("div", { class: "fmeta" },
+      h("b", {}, cleanName(sky.name)),
+      h("span", { class: on ? "on" : "" }, agoText(sky.lastSeen)),
+      wroteMe && !gave ? h("span", { class: "tag" }, t("wroteYou")) : null),
+    gave ? h("span", { class: "given" }, t("starGiven"))
+      : h("button", { class: "chip", type: "button", onclick: () => go(sky.id) }, t("write")));
+}
+
+/* Présence : la propriétaire signale qu'elle est là, toutes les minutes */
+async function startHeartbeat() {
+  const my = mine()[0]; if (!my || TEST_MODE) return;
+  try {
+    const sky = await api.getSky(my.id); if (!sky) return;
+    if (!(await api.isOwner(sky)) && my.code) await api.claim(my.id, my.code).catch(() => {});
+  } catch { return; }
+  const beat = () => { if (document.visibilityState === "visible") api.heartbeat(my.id); };
+  beat(); setInterval(beat, 60000);
+  document.addEventListener("visibilitychange", beat);
 }
 
 function progressEl(st) {
@@ -905,15 +1040,18 @@ function renderSky() {
   parts.push(info);
 
   if (state.owner) {
-    const url = shareUrl(sky.id);
+    const url = shareUrl(sky.id), code = fmtCode(sky.id);
+    info.append(h("div", { class: "skycode" }, h("span", { class: "muted small-t" }, t("skyCode")),
+      h("b", { dir: "ltr" }, code), h("button", { class: "chip", type: "button", onclick: () => copy(code) }, t("copy").split(" ")[0])),
+      h("p", { class: "muted small-t", style: "margin:4px 0 0" }, t("skyCodeHelp")));
     if (open) {
       info.append(h("div", { class: "banner gold" }, "🌙", h("span", {}, t("openedOwner"))),
         h("button", { class: "btn primary", type: "button", onclick: openAll }, t("readAll")));
     } else {
       info.append(h("div", { class: "banner gold" }, "🌙", h("span", {}, t("ownerBanner"))),
-        h("a", { class: "btn wa", href: "https://wa.me/?text=" + encodeURIComponent(t("waText", { url })), target: "_blank", rel: "noopener" }, t("shareWA")),
+        h("a", { class: "btn wa", href: "https://wa.me/?text=" + encodeURIComponent(t("waText", { url, code })), target: "_blank", rel: "noopener" }, t("shareWA")),
         h("div", { class: "row" },
-          navigator.share ? h("button", { class: "btn ghost", type: "button", onclick: () => navigator.share({ title: "Nujoum", text: t("waText", { url: "" }).trim(), url }).catch(() => {}) }, t("share")) : null,
+          navigator.share ? h("button", { class: "btn ghost", type: "button", onclick: () => navigator.share({ title: "Nujoum", text: t("waText", { url: "", code }).trim(), url }).catch(() => {}) }, t("share")) : null,
           h("button", { class: "btn ghost", type: "button", onclick: () => copy(url) }, t("copy"))),
         h("div", { class: "banner teal" }, "🔒", h("span", {}, t("sealedOwner"))));
     }
@@ -921,7 +1059,8 @@ function renderSky() {
       h("div", { class: "me" }, h("div", { html: avatarSvg(sky.avatar || myAv()) }),
         h("div", {}, h("h2", {}, t("collection")), h("div", { class: "muted small-t" }, t("howPoints")))),
       h("div", { id: "progress" }),
-      h("button", { class: "btn ghost", type: "button", onclick: () => openCollection(sky.id) }, "🎁 ", t("collection"))));
+      h("button", { class: "btn ghost", type: "button", onclick: () => openCollection(sky.id) }, "🎁 ", t("collection")),
+      h("button", { class: "btn ghost", type: "button", onclick: () => go(null) }, "✍️ ", t("writeTo").replace(" ✍️", ""))));
     if (mineSaved?.code) {
       parts.push(h("div", { class: "card" }, h("h2", {}, t("codeLabel")), h("p", { class: "muted small-t", style: "margin:0" }, t("codeHelp")),
         h("div", { class: "code" }, `${sky.id}-${mineSaved.code}`)));
@@ -977,9 +1116,11 @@ function paintStars() {
 function onStar(s) {
   if (isOpen() && state.owner) return openMessage(s.uid);
   if (s.uid === api.uid && !isOpen()) return openDeposit();
+  const giveBack = state.owner && s.sky && !mine().some((m) => m.id === s.sky)
+    ? h("button", { class: "btn primary", type: "button", onclick: () => go(s.sky) }, t("giveBack")) : null;
   openSheet("✨",
     h("div", { class: "celebrate" }, h("div", { html: avatarSvg(s.av || DEFAULT_AV) }), h("b", {}, cleanName(s.from)),
-      h("p", { class: "muted", style: "margin:0" }, t("sealed", { f: cleanName(s.from) }))));
+      h("p", { class: "muted", style: "margin:0" }, t("sealed", { f: cleanName(s.from) }))), giveBack);
 }
 
 /* ---------- Feuilles ---------- */
@@ -1015,12 +1156,12 @@ function openDeposit() {
     const isNew = !state.myMsg, mySky = mine()[0]?.id || null;
     try {
       const before = isNew ? await api.counts(mySky).catch(() => null) : null;
-      await api.saveStar(state.sky.id, { from, kind, color, text, av: myAv() });
+      await api.saveStar(state.sky.id, { from, kind, color, text, av: myAv(), sky: mySky || undefined });
       ls.set("nujoum_from", from);
       state.myMsg = { from, kind, text };
       closeSheet(); renderSky(); toast(t("sent", { n: state.sky.name }));
       if (before) { const after = { r: before.r, g: before.g + 1 }; setTimeout(() => celebrate(newlyUnlocked(pts(before), pts(after))), 900); }
-    } catch (e2) { console.error(e2); err.textContent = isOpen() ? t("closed") : t("errGeneric"); btn.disabled = false; }
+    } catch (e2) { console.error(e2); err.textContent = isOpen() ? t("closed") : errMsg(e2); btn.disabled = false; }
   } },
     h("label", { class: "l" }, t("from")), fromIn,
     h("label", { class: "l" }, t("kindQ")), kindBox,
@@ -1201,6 +1342,7 @@ $("#view").replaceChildren(h("div", { class: "spin" }), h("p", { class: "center 
   state.id = validId(new URLSearchParams(location.search).get("c"));
   mount();
   setInterval(tick, 1000);
+  startHeartbeat();
 })();
 </script>
 </body>
