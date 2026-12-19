@@ -390,6 +390,7 @@ async function makeFirebase(cfg) {
   const app = appM.initializeApp(cfg);
   const auth = authM.getAuth(app);
   const db = fs.getFirestore(app);
+  if (location.hash === "#essai") await authM.setPersistence(auth, authM.inMemoryPersistence);   // essai : nouveau visiteur à chaque chargement
   await auth.authStateReady();
   if (!auth.currentUser) await authM.signInAnonymously(auth);
   const uid = auth.currentUser.uid;
@@ -751,7 +752,7 @@ async function mount() {
     state.sky = sky;
     state.owner = await api.isOwner(sky);
     const saved = mine().find((m) => m.id === sky.id);
-    if (!state.owner && saved?.code) {          // autre navigateur du même téléphone : on se reconnaît avec le code
+    if (!state.owner && saved?.code && location.hash !== "#essai") {          // autre navigateur du même téléphone : on se reconnaît avec le code
       try { await api.claim(sky.id, saved.code); state.owner = true; } catch {}
     }
     state.myMsg = await api.myMessage(sky.id);
