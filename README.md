@@ -2,13 +2,13 @@
 
 Nujoum est un ciel de nuit à partager entre amis. Chacun crée son ciel avec son prénom et partage son code (ABC-DEF) avec ses amis. Ses amis y déposent une étoile accompagnée d'un vœu, d'une dou'a, d'un souvenir ou d'un merci. Les messages restent scellés jusqu'au **31 décembre à minuit, heure du Maroc**. Seule la personne à qui appartient le ciel peut alors les lire.
 
-**Site :** https://pipfisher.github.io/nujoum
+**Site :** https://nujoum-2027.vercel.app
 
 ## Le projet
 
 - Une seule page web, pensée pour le téléphone, en français et en arabe
 - Connexion avec un compte Google : un compte = un seul ciel, retrouvable sur n'importe quel téléphone ; l'adresse e-mail n'est jamais montrée aux amis
-- Une étoile par compte et par ciel, modifiable jusqu'à l'ouverture ; un compte ne peut pas écrire dans son propre ciel, ni un autre compte du même téléphone
+- Une étoile par compte et par ciel, modifiable pendant 15 minutes après l'envoi ; un compte ne peut pas écrire dans son propre ciel, ni un autre compte du même téléphone
 - Ouverture contrôlée par le serveur : aucun message ne peut être lu avant l'heure, même en modifiant la page
 - Modération par la personne à qui appartient le ciel (une étoile supprimée ne peut pas être remise), et filtre contre les insultes courantes (français, darija, arabe)
 - Liste d'amis avec présence en ligne, et bouton pour rendre une étoile

@@ -2,6 +2,16 @@
 <html lang="fr" dir="ltr">
 <head>
 <meta charset="utf-8">
+<script>
+/* Ancienne adresse (github.io) ou autre adresse Vercel : on renvoie vers l'adresse officielle */
+(function () {
+  var H = "nujoum-2027.vercel.app", l = location, host = l.hostname;
+  if (host === H || !(host === "pipfisher.github.io" || /\.vercel\.app$/.test(host))) return;
+  if (l.hash === "#essai-n7q2" || /^#(.*&)?(id_token|error|state)=/.test(l.hash)) return;
+  var path = l.pathname.replace(/^\/nujoum(\/|$)/, "/");
+  l.replace("https://" + H + path + l.search + l.hash);
+})();
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
 <meta name="theme-color" content="#070b1f">
 <meta name="robots" content="noindex, nofollow">
@@ -11,8 +21,15 @@
 <!-- Aperçu WhatsApp : remplace SITE_URL par l'adresse du site (voir README) -->
 <meta property="og:title" content="Nujoum · Dépose une étoile dans mon ciel ✨">
 <meta property="og:description" content="Laisse-moi un vœu, une dou'a ou un souvenir. Les étoiles s'ouvrent le 31 décembre à minuit 🌙">
-<meta property="og:image" content="https://pipfisher.github.io/nujoum/og-image.png">
+<meta property="og:image" content="https://nujoum-2027.vercel.app/og-image.png">
+<meta property="og:url" content="https://nujoum-2027.vercel.app/">
+<link rel="canonical" href="https://nujoum-2027.vercel.app/">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Un ciel de nuit marocain rempli d'étoiles">
 <meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-512.png">
@@ -55,7 +72,7 @@ header.top{display:flex;justify-content:space-between;align-items:center;padding
 .stars{position:absolute;top:0;right:0;bottom:0;left:0;inset:0}
 .star{position:absolute;width:46px;height:46px;margin:-23px 0 0 -23px;border:0;background:none;padding:0;cursor:pointer;display:grid;place-items:center}
 .sky-empty{position:absolute;left:50%;top:45%;transform:translate(-50%,-50%);width:78%;text-align:center;color:var(--muted);font-size:15px}
-.sky-label{position:absolute;left:16px;top:16px;font-size:13px;color:#d9dcff;background:rgba(0,0,0,.28);border:1px solid var(--line);padding:5px 10px;border-radius:999px}
+.sky-label{position:absolute;left:16px;top:16px;pointer-events:none;z-index:2;font-size:13px;color:#d9dcff;background:rgba(0,0,0,.28);border:1px solid var(--line);padding:5px 10px;border-radius:999px}
 @keyframes tw{0%,100%{opacity:.25}50%{opacity:.9}}
 @keyframes shoot{0%,84%{opacity:0;transform:translate(0,0) rotate(20deg)}86%{opacity:1}100%{opacity:0;transform:translate(560px,200px) rotate(20deg)}}
 
@@ -480,7 +497,7 @@ const CONFIG = {
     messagingSenderId: "692049513746",
     appId: "1:692049513746:web:e1b3838eb0e85e84fff7cb",
   },
-  siteUrl: "https://pipfisher.github.io/nujoum",                          // ex. "https://nujoum.github.io" (sinon l'adresse actuelle)
+  siteUrl: "https://nujoum-2027.vercel.app",                          // adresse officielle à partager
   revealISO: "2027-01-01T00:00:00Z",    // minuit à l'heure du Maroc (GMT)
 };
 const REVEAL = Date.parse(CONFIG.revealISO);
@@ -649,7 +666,7 @@ const T = {
     almostTime: "Encore quelques secondes… 🌙 Réessaie dans un instant.",
     deleteStar: "🗑️ Supprimer cette étoile",
     starDeleted: "Étoile supprimée",
-    openedStar: "Étoile de {f}. Seul·e {n} peut la lire.",
+    openedStar: "Étoile de {f}. Son message est réservé à {n} 🔒",
     creating: "Création…",
     slowNet: "Connexion lente… on réessaie 🌙",
     errCode: "Code : {c}",
@@ -889,7 +906,7 @@ T.fr.chatLocked = "Pour discuter, il faut que chacun ait écrit une étoile à l
 T.ar.chatLocked = "للدردشة، يجب أن يكتب كل واحد منكما نجمة للآخر. ردّ له نجمته ✨";
 Object.assign(T.fr, {
   mystery: "Étoile mystère", mysteryBtn: "✨ Envoyer une étoile mystère", mysteryTitle: "✨ Étoile mystère",
-  mysteryInfo: "Ton prénom restera secret, même après minuit. Tu as droit à une seule étoile mystère, et elle coûte 5 ⭐ de ta collection (un objet peut se re-verrouiller).",
+  mysteryInfo: "Ton prénom restera secret, même après minuit. Tu as droit à une seule étoile mystère, et elle coûte 5 ⭐ de tes points.",
   mysteryRule: "Le filtre anti-insultes s'applique, et ton ami peut la supprimer.",
   mysterySend: "Envoyer en mystère (−5 ⭐)", mysteryUsed: "Tu as déjà utilisé ton étoile mystère.",
   mysteryNeed: "Il te faut 5 ⭐ pour envoyer une étoile mystère (tu en as {p}).", mysterySent: "Ton étoile mystère brille dans le ciel de {n} ✨",
@@ -898,7 +915,7 @@ Object.assign(T.fr, {
 });
 Object.assign(T.ar, {
   mystery: "نجمة غامضة", mysteryBtn: "✨ أرسل نجمة غامضة", mysteryTitle: "✨ نجمة غامضة",
-  mysteryInfo: "سيبقى اسمك سراً حتى بعد منتصف الليل. لديك نجمة غامضة واحدة فقط، وتكلّف 5 ⭐ من مجموعتك (قد يُقفل أحد الأغراض من جديد).",
+  mysteryInfo: "سيبقى اسمك سراً حتى بعد منتصف الليل. لديك نجمة غامضة واحدة فقط، وتكلّف 5 ⭐ من نقاطك.",
   mysteryRule: "مرشّح الكلمات المسيئة يعمل، ويمكن لصديقك حذفها.",
   mysterySend: "أرسلها سراً (−5 ⭐)", mysteryUsed: "لقد استعملت نجمتك الغامضة من قبل.",
   mysteryNeed: "تحتاج إلى 5 ⭐ لإرسال نجمة غامضة (لديك {p}).", mysterySent: "نجمتك الغامضة تلمع في سماء {n} ✨",
@@ -969,9 +986,10 @@ const errMsg = (e) => t("errGeneric") + (e && (e.code || e.message) ? " (" + t("
 let lang = ls.get("nujoum_lang", null) || ((navigator.language || "").toLowerCase().startsWith("ar") ? "ar" : "fr");
 const t = (k, v = {}) => {
   if (lang === "ar" && USER_F.has(k) && T.ar[k + "_f"] && (() => { try { return parseAv(myAv()).g === 1; } catch { return false; } })()) k = k + "_f";
-  let out = (T[lang][k] ?? T.fr[k] ?? k).replace(/\{(\w+)\}/g, (_, x) => v[x] ?? "");
-  if (lang === "fr" && v.n && /^[aeiouâàéèêëîïôöûü]/i.test(String(v.n))) out = out.replace(/\bde (?=[aeiouâàéèêëîïôöûü])/gi, "d'");   // « le ciel d'Amina », mais « de Yanis », « de Hamza »
-  return out;
+  let out = T[lang][k] ?? T.fr[k] ?? k;
+  if (lang === "fr") out = out.replace(/\bde \{(\w+)\}/g, (m, x) => (/^[aeiouâàéèêëîïôöûü]/i.test(String(v[x] ?? "")) ? "d'{" + x + "}" : m))   // « le ciel d'Amina », « de la part d'Ayoub », mais « de Yanis », « de Hamza »
+    .replace(/ ([!?:;])/g, "\u00a0$1");                                                                  // pas de « ! » seul en début de ligne
+  return out.replace(/\{(\w+)\}/g, (_, x) => v[x] ?? "");
 };
 const $ = (s) => document.querySelector(s);
 function h(tag, props, ...kids) {
@@ -1282,7 +1300,7 @@ const LEET = { "0": "o", "1": "i", "3": "e", "4": "a", "@": "a", "$": "s", "5": 
 function isRude(text) {
   const norm = String(text).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[\u064B-\u0652\u0640]/g, "");
   const words = norm.split(/[^\p{L}\p{N}@$€]+/u).filter(Boolean);
-  const bad = (w) => BAD_EXACT.has(w) || BAD_PREFIX.some((p) => w.startsWith(p));
+  const bad = (w) => BAD_EXACT.has(w) || (BAD_PREFIX.some((p) => w.startsWith(p)) && !w.startsWith("niquel"));   // « niquel » = parfait
   const squeeze = (w) => w.replace(/(.)\1+/g, "$1");                       // coonnnard -> conard
   return words.some((w) => {
     const leet = w.replace(/[0134@$5€]/g, (c) => LEET[c]);
@@ -2233,8 +2251,11 @@ async function mount() {
       if (seq !== mountSeq || !stars) return;
       const before = state.stars.length;
       state.stars = stars; state.starsLoaded = true;
+      const wasFirst = first;
       if (first) { stars.forEach((s) => state.seen.add(s.uid)); first = false; }
-      paintStars(); paintCount();
+      // la carte a été dessinée avant l'arrivée des étoiles : on réaffiche « Modifier mon étoile » si les 15 min ne sont pas finies
+      if (wasFirst && !state.owner && state.myMsg && !isOpen() && editLeft(stars.find((s) => s.uid === api.uid)) > 0 && !$("#sheetWrap.on")) renderSky();
+      else { paintStars(); paintCount(); }
       if (state.owner) {
         const prev = state.stats;
         state.stats = await api.counts(sky.id);
@@ -2286,7 +2307,7 @@ function skyEl({ small = false, withStars = false, theme = "night", host = null,
     h("div", { html: '<svg class="moon" viewBox="0 0 100 100" aria-hidden="true"><use href="#moon"/></svg>' }),
     h("div", { html: skylineFor(theme) }),
     host && onHost ? h("button", { class: "host-btn", type: "button", "aria-label": t("editAvatar"), onclick: onHost },
-      h("div", { html: avatarSvg(host, "av host") }), h("span", { class: "edit-badge", "aria-hidden": "true" }, "✏️"))
+      h("div", { html: avatarSvg(host, "av host") }))
       : host ? h("div", { html: avatarSvg(host, "av host") }) : null,
     withStars ? h("div", { class: "stars", id: "stars" }) : null);
 }
@@ -2533,7 +2554,7 @@ function renderHome() {
     const statBox = h("div", { id: "progress" });
     parts.push(h("div", { class: "card" },
       h("div", { class: "me" }, h("button", { class: "me-av", type: "button", "aria-label": t("editAvatar"), onclick: () => openCollection(my.id) },
-        h("div", { html: avatarSvg(myAv()) }), h("span", { class: "edit-badge", "aria-hidden": "true" }, "✏️")),
+        h("div", { html: avatarSvg(myAv()) })),
         h("div", {}, h("h1", { class: "title", style: "font-size:26px" }, t("skyOf", { n: my.name })), titleEl({ title: my.title, avatar: myAv() }), h("div", { class: "muted small-t" }, t("writeFriends")))),
       statBox,
       h("button", { class: "btn primary", type: "button", onclick: () => go(my.id) }, "🌙 ", t("goMySky")),
@@ -2826,7 +2847,11 @@ function renderChat(cid) {
   const note = h("div", { class: "chat-note", hidden: true });
   const composer = h("div", { class: "composer" }, ta, sendB);
   const grow = () => { ta.style.height = "auto"; ta.style.height = Math.min(120, ta.scrollHeight) + "px"; box.style.paddingBottom = (composer.offsetHeight + 20) + "px"; };
-  if (window.visualViewport) { const vv = () => { if (state.chatView === cid && nearBottom()) toBottom(); }; visualViewport.addEventListener("resize", vv); state.vvOff = () => visualViewport.removeEventListener("resize", vv); }
+  if (window.visualViewport) {                   // clavier ouvert : on garde les derniers messages visibles
+    let vvH = visualViewport.height;
+    const vv = () => { const dh = vvH - visualViewport.height; vvH = visualViewport.height;
+      if (state.chatView === cid && (nearBottom() || (dh > 0 && window.innerHeight + dh + window.scrollY >= document.body.scrollHeight - 160))) toBottom(); };
+    visualViewport.addEventListener("resize", vv); state.vvOff = () => visualViewport.removeEventListener("resize", vv); }
   ta.addEventListener("input", () => grow());
   show(demoBar(), head, h("div", { class: "safety" }, "🛡️ ", t("safetyNote")), box, note, composer);
   const nearBottom = () => window.innerHeight + window.scrollY >= document.body.scrollHeight - 160;
