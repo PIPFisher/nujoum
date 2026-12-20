@@ -54,17 +54,9 @@ header.top{display:flex;justify-content:space-between;align-items:center;padding
 .shoot.s2{top:30%;animation-delay:5.5s;animation-duration:13s}
 .stars{position:absolute;top:0;right:0;bottom:0;left:0;inset:0}
 .star{position:absolute;width:46px;height:46px;margin:-23px 0 0 -23px;border:0;background:none;padding:0;cursor:pointer;display:grid;place-items:center}
-.star svg{width:var(--s,26px);height:var(--s,26px);fill:var(--c);overflow:visible;
-  filter:drop-shadow(0 0 5px var(--c)) drop-shadow(0 0 13px var(--c));animation:tw2 3.4s infinite ease-in-out;animation-delay:var(--dl,0s)}
-.star.mine::after{content:'';position:absolute;top:3px;right:3px;bottom:3px;left:3px;inset:3px;border-radius:50%;border:1.5px dashed rgba(255,255,255,.7)}
-.star.open svg{animation:pulse 1.8s infinite ease-in-out;animation-delay:var(--dl,0s)}
-.star.fresh svg{animation:arrive 1.1s ease-out}
 .sky-empty{position:absolute;left:50%;top:45%;transform:translate(-50%,-50%);width:78%;text-align:center;color:var(--muted);font-size:15px}
 .sky-label{position:absolute;left:16px;top:16px;font-size:13px;color:#d9dcff;background:rgba(0,0,0,.28);border:1px solid var(--line);padding:5px 10px;border-radius:999px}
 @keyframes tw{0%,100%{opacity:.25}50%{opacity:.9}}
-@keyframes tw2{0%,100%{transform:scale(1);opacity:.95}50%{transform:scale(.86);opacity:.75}}
-@keyframes pulse{0%,100%{transform:scale(1) rotate(0)}50%{transform:scale(1.2) rotate(22deg)}}
-@keyframes arrive{0%{transform:translateY(-140px) scale(.2);opacity:0}70%{transform:translateY(6px) scale(1.25);opacity:1}100%{transform:none}}
 @keyframes shoot{0%,84%{opacity:0;transform:translate(0,0) rotate(20deg)}86%{opacity:1}100%{opacity:0;transform:translate(560px,200px) rotate(20deg)}}
 
 /* ---------- Cartes & boutons ---------- */
@@ -171,7 +163,19 @@ footer{text-align:center;color:var(--muted);font-size:13px;margin-top:24px}
 .opt .av{width:70px}
 .opt[aria-pressed="true"]{border-color:var(--gold);background:rgba(246,196,83,.1)}
 .opt.locked .av,.opt.locked .sky-opt{filter:saturate(.35) brightness(.8)}
-.opt.locked::after{content:'🔒 ' attr(data-need);display:block;font-size:11px;color:var(--gold);margin-top:1px}
+.opt.locked::after{content:attr(data-need);display:block;font-size:11px;color:var(--gold);margin-top:1px;font-weight:700}
+.basket{background:rgba(246,196,83,.08);border:1px solid rgba(246,196,83,.35);border-radius:14px;padding:10px 12px;margin-bottom:10px;font-size:14px}
+.basket .bhead{font-weight:800;margin-bottom:4px}.basket .bline{display:flex;justify-content:space-between;gap:10px;padding:2px 0}
+.basket .bline b{color:var(--gold);white-space:nowrap}.basket .bmiss{color:#ff9c9c;font-weight:700;margin-top:4px}
+.styles{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px}
+.sopt{background:rgba(0,0,0,.25);border:2px solid var(--line);border-radius:14px;padding:8px 4px;color:var(--ink);font:inherit;display:grid;justify-items:center;gap:2px;cursor:pointer}
+.sopt[aria-pressed=true]{border-color:var(--gold);background:rgba(246,196,83,.12)}.sopt.short{opacity:.5}
+.sopt b{font-size:12px}.sopt small{font-size:11px;color:var(--gold);font-weight:700}
+.sprev{display:grid;place-items:center;width:40px;height:40px;--s:30px}.sprev svg{width:var(--s);height:var(--s);overflow:visible}.sprev .st-core{width:34px;height:34px}
+.sprev.big{width:56px;height:56px;--s:44px;font-size:34px}
+.shopstars{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:12px}
+.sstile{background:rgba(0,0,0,.25);border:1px solid var(--line);border-radius:16px;padding:12px 8px;display:grid;justify-items:center;gap:3px;text-align:center}
+.sstile small{font-size:11px;line-height:1.3}.sstile .price{color:var(--gold);font-weight:800;font-size:14px}
 .swatch-row{display:flex;flex-wrap:wrap;gap:12px}
 .swatch-row .opt{width:52px;height:52px;padding:0;border-radius:50%}
 .sky-opt{height:72px;border-radius:14px;width:100%;display:block}
@@ -278,7 +282,6 @@ body.in-chat footer{display:none}
 .fmeta .tags{display:flex;flex-wrap:wrap;gap:4px 8px;margin-top:2px}.fmeta{min-width:0;flex:1}
 .mystery-av{width:84px;height:84px;border-radius:50%;display:grid;place-items:center;font-size:44px;background:radial-gradient(circle at 50% 40%,#5b3fa8,#24164f);box-shadow:0 0 24px rgba(160,120,255,.55)}
 .mystery-mini{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#3b2a78;font-size:16px}
-.star.mystery svg{filter:drop-shadow(0 0 6px rgba(170,130,255,.95)) hue-rotate(40deg)}
 .mystery-btn{border-color:rgba(170,130,255,.45)!important;color:#e3d6ff!important}
 .dotbadge{width:12px;height:12px;border-radius:50%;background:#e5484d;display:inline-block}
 .chat-head .who span:not(.ttl){display:block}
@@ -287,6 +290,145 @@ body.in-chat .toast{bottom:auto;top:calc(14px + env(safe-area-inset-top))}
 .spin{width:28px;height:28px;border-radius:50%;border:3px solid var(--line);border-top-color:var(--gold);animation:sp 1s linear infinite;margin:40px auto 12px}
 @keyframes sp{to{transform:rotate(360deg)}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* ---------- Ciel (module du designer) ---------- */
+/* ==========================================================================
+   Nujoum · module « ciel » — styles (à coller à la place des règles .star*)
+   Aucune animation autre que transform / opacity. Aucun filter sur les étoiles.
+   ========================================================================== */
+
+/* ---------- Étoile (bouton 46×46 inchangé) ---------- */
+.sky .star{position:absolute;width:46px;height:46px;margin:-23px 0 0 -23px;border:0;background:none;padding:0;cursor:pointer;display:grid;place-items:center;-webkit-tap-highlight-color:transparent}
+.sky .star .st-wrap svg{filter:none}                        /* neutralise l'ancien drop-shadow */
+.sky .star .sstar{animation:none}
+.st-wrap{position:relative;display:grid;place-items:center;width:46px;height:46px;pointer-events:none}
+.st-wrap > *{position:absolute;left:50%;top:50%}
+.st-halo{width:calc(var(--s,26px) * 2.7);height:calc(var(--s,26px) * 2.7);margin:calc(var(--s,26px) * -1.35) 0 0 calc(var(--s,26px) * -1.35);border-radius:50%;
+  background:radial-gradient(circle,rgba(255,255,255,.55) 0,var(--c) 15%,transparent 64%);opacity:.42;
+  animation:nj-halo 4.6s ease-in-out infinite;animation-delay:var(--fl,0s)}
+.sky .star .st-core{width:calc(var(--s,26px) * 1.3);height:calc(var(--s,26px) * 1.3);margin:calc(var(--s,26px) * -.65) 0 0 calc(var(--s,26px) * -.65);overflow:visible;
+  animation:nj-tw 3.4s ease-in-out infinite;animation-delay:var(--fl,0s)}
+.st-flare{width:calc(var(--s,26px) * 2.6);height:calc(var(--s,26px) * 2.6);margin:calc(var(--s,26px) * -1.3) 0 0 calc(var(--s,26px) * -1.3);opacity:0;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.95) 50%,transparent) center/100% 1.5px no-repeat,
+             linear-gradient(180deg,transparent,rgba(255,255,255,.95) 50%,transparent) center/1.5px 100% no-repeat;
+  animation:nj-flare var(--fd,8s) ease-out infinite;animation-delay:var(--fl,0s)}
+
+/* Paliers : 5, 10, 20 étoiles → plus de lumière */
+.star.tier-1 .st-halo{opacity:.46}
+.star.tier-2 .st-halo{opacity:.4;--hs:.86;transform:scale(.86)}
+.star.tier-2 .st-flare{animation-duration:calc(var(--fd,8s) * .7)}
+.star.tier-3 .st-halo{opacity:.36;--hs:.72;transform:scale(.72)}
+.star.tier-3 .st-core{width:calc(var(--s,26px) * 1.4);height:calc(var(--s,26px) * 1.4);margin:calc(var(--s,26px) * -.7) 0 0 calc(var(--s,26px) * -.7)}
+.star.tier-3 .st-flare{animation-duration:calc(var(--fd,8s) * .5)}
+
+/* Mon étoile : anneau pointillé qui tourne lentement */
+.sky .star.mine::after{content:'';position:absolute;top:2px;right:2px;bottom:2px;left:2px;border-radius:50%;
+  border:1.5px dashed rgba(255,255,255,.75);animation:nj-spin 18s linear infinite;pointer-events:none}
+
+/* Étoile mystère : halo violet + anneau iridescent */
+.star.mystery .st-halo{background:radial-gradient(circle,rgba(255,255,255,.5) 0,#a77dff 16%,rgba(120,80,255,.5) 36%,transparent 66%);opacity:.7}
+.star.mystery .st-wrap::after{content:'';position:absolute;left:50%;top:50%;width:40px;height:40px;margin:-20px 0 0 -20px;border-radius:50%;
+  background:conic-gradient(from 0deg,transparent 0,rgba(190,150,255,.95) 12%,transparent 30%,rgba(120,210,255,.8) 52%,transparent 70%,rgba(255,150,230,.8) 86%,transparent 100%);
+  -webkit-mask:radial-gradient(circle,transparent 58%,#000 61%,#000 68%,transparent 72%);mask:radial-gradient(circle,transparent 58%,#000 61%,#000 68%,transparent 72%);
+  animation:nj-spin 7s linear infinite}
+
+/* Ouverte (après minuit, propriétaire) */
+.sky .star.open .st-core,.sky .star.open .sstar{animation:nj-pulse 1.8s ease-in-out infinite;animation-delay:var(--fl,0s)}
+.star.open .st-halo{opacity:.75}
+
+/* Arrivée : étoile filante qui se pose + onde */
+.st-trail,.st-burst{opacity:0}
+.st-trail{width:170px;height:3px;margin-top:-1.5px;border-radius:3px;transform-origin:0 50%;transform:rotate(-126deg) scaleX(0);
+  background:linear-gradient(90deg,#fff 0,var(--c) 14%,transparent 100%)}
+.st-burst{width:calc(var(--s,26px) * 2.2);height:calc(var(--s,26px) * 2.2);margin:calc(var(--s,26px) * -1.1) 0 0 calc(var(--s,26px) * -1.1);border-radius:50%;
+  border:2px solid var(--c);box-shadow:0 0 12px var(--c)}
+.star.fresh .st-wrap{animation:nj-fall 1.15s cubic-bezier(.25,.6,.3,1) both}
+.star.fresh .st-trail{animation:nj-trail 1.15s ease-out both}
+.star.fresh .st-burst{animation:nj-burst .8s ease-out 1.02s}
+
+/* ---------- Étoiles spéciales ---------- */
+.sstar{width:var(--s,36px);height:var(--s,36px);overflow:visible;display:block}
+.st-wrap > .sstar{margin:calc(var(--s,36px) * -.5) 0 0 calc(var(--s,36px) * -.5)}
+.star.special .st-halo{opacity:.55;width:calc(var(--s) * 2.5);height:calc(var(--s) * 2.5);margin:calc(var(--s) * -1.25) 0 0 calc(var(--s) * -1.25)}
+.sstar-beat,.sstar-glint,.sstar-flicker,.sstar-spin{transform-box:fill-box;transform-origin:center}
+.sstar-beat{animation:nj-beat 2.4s ease-in-out infinite}
+.sstar-glint{animation:nj-glint 2.8s ease-in-out infinite}
+.sstar-flicker{animation:nj-flicker 2.2s ease-in-out infinite}
+.sstar-spin{animation:nj-spin 40s linear infinite}
+.sstar-galaxy .sstar-spin{animation-duration:16s}
+.sstar-comet .sstar-tail{transform-box:view-box;transform-origin:12px 12px;animation:nj-tail 2.6s ease-in-out infinite}
+.sstar-lantern,.sky .star .sstar-lantern{transform-origin:50% 0;animation:nj-sway 4.2s ease-in-out infinite}
+.star.sstar-in-galaxy .st-halo{background:radial-gradient(circle,rgba(255,255,255,.5) 0,var(--c) 14%,rgba(160,120,255,.45) 34%,transparent 66%)}
+.star.sstar-in-comet .st-halo{opacity:.4}
+
+/* Tuile de boutique */
+.sstar-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.sstar-tile{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;gap:3px;padding:12px 10px 12px;border-radius:18px;cursor:pointer;
+  background:radial-gradient(120% 80% at 50% 0%,#1b2466 0%,#0b1030 70%);border:1px solid var(--line,rgba(255,255,255,.13));overflow:hidden}
+.sstar-tile.sel{border-color:var(--gold,#f6c453);box-shadow:0 0 0 1px var(--gold,#f6c453) inset}
+.sstar-tile.rare{border-color:rgba(190,150,255,.55);background:radial-gradient(120% 80% at 50% 0%,#2a1d6e 0%,#0d0b30 70%)}
+.sstar-prev{position:relative;width:84px;height:76px;display:grid;place-items:center;--s:46px}
+.sstar-prev > *{position:absolute;left:50%;top:50%}
+.sstar-prev .st-halo{opacity:.5}
+.sstar-prev .sstar{margin:-23px 0 0 -23px}
+.sstar-prev .sstar-comet{margin:-18px 0 0 -14px}
+.sstar-name{font-size:15px;line-height:1.2;margin-top:2px}
+.sstar-desc{font-size:12px;line-height:1.35;color:var(--muted,#a9afd6);min-height:3em}
+.sstar-price{margin-top:6px;font-weight:700;font-size:14px;color:#2a1a00;background:linear-gradient(135deg,#fbe08f,#efb13a);border-radius:999px;padding:3px 12px;direction:ltr}
+
+/* ---------- Décor derrière les étoiles ---------- */
+.sky-decor{position:absolute;top:0;right:0;bottom:0;left:0;pointer-events:none;overflow:hidden;border-radius:inherit}
+.sd-svg{position:absolute;top:0;left:0;width:100%;height:100%;overflow:visible}
+.sd-lines{animation:nj-lines 7s ease-in-out infinite}
+.sd-lines line{stroke:#e4e7ff;stroke-width:1px;stroke-linecap:round;vector-effect:non-scaling-stroke;stroke-dasharray:none}
+.sd-tw i{position:absolute;width:11px;height:11px;margin:-5.5px 0 0 -5.5px;opacity:0;
+  background:radial-gradient(circle,#fff 0 1.3px,transparent 2px),
+             linear-gradient(90deg,transparent,rgba(255,255,255,.9),transparent) center/100% 1px no-repeat,
+             linear-gradient(180deg,transparent,rgba(255,255,255,.9),transparent) center/1px 100% no-repeat;
+  animation:nj-spark 5.5s ease-in-out infinite;animation-delay:var(--d,0s)}
+.sd-horizon{position:absolute;left:-10%;right:-10%;bottom:0;height:46%;opacity:.16;
+  background:radial-gradient(ellipse 60% 70% at 50% 100%,var(--h) 0,transparent 70%);animation:nj-breathe 6s ease-in-out infinite}
+.tier-2 > .sd-horizon{opacity:.22}
+.tier-3 > .sd-horizon{opacity:.3}
+.sd-aurora{position:absolute;left:-20%;right:-20%;top:-6%;height:56%;opacity:.6}
+.sd-aurora.big{opacity:1}
+.sd-aurora i{position:absolute;left:0;right:0;top:10%;height:60%;border-radius:50%;
+  background:repeating-linear-gradient(90deg,rgba(255,255,255,0) 0 7px,rgba(255,255,255,.12) 7px 9px),
+             linear-gradient(180deg,transparent 0,var(--a1) 55%,transparent 100%);
+  -webkit-mask:radial-gradient(ellipse 50% 50% at 50% 50%,#000 30%,transparent 72%);mask:radial-gradient(ellipse 50% 50% at 50% 50%,#000 30%,transparent 72%);
+  opacity:.32;transform:rotate(-10deg) skewX(-18deg);animation:nj-aurora 16s ease-in-out infinite}
+.sd-aurora i + i{top:0;left:22%;right:-12%;height:55%;background:repeating-linear-gradient(90deg,rgba(255,255,255,0) 0 6px,rgba(255,255,255,.1) 6px 8px),
+             linear-gradient(180deg,transparent 0,var(--a2) 60%,transparent 100%);opacity:.26;animation-duration:21s;animation-direction:reverse}
+
+/* Lueur du cadre aux paliers 10 et 20 */
+.sky.tier-2{box-shadow:0 20px 60px rgba(0,0,0,.45),0 0 26px rgba(170,180,255,.16),inset 0 0 80px rgba(0,0,0,.35)}
+.sky.tier-3{border-color:rgba(246,196,83,.42);box-shadow:0 20px 60px rgba(0,0,0,.45),0 0 34px rgba(246,196,83,.22),inset 0 0 80px rgba(0,0,0,.35)}
+
+/* ---------- Animations ---------- */
+@keyframes nj-tw{0%,100%{transform:scale(1)}50%{transform:scale(.88)}}
+@keyframes nj-halo{0%,100%{transform:scale(var(--hs,1))}50%{transform:scale(calc(var(--hs,1) * .82))}}
+@keyframes nj-flare{0%,84%{opacity:0;transform:scale(.2) rotate(0)}90%{opacity:1;transform:scale(1) rotate(10deg)}100%{opacity:0;transform:scale(.35) rotate(40deg)}}
+@keyframes nj-spin{to{transform:rotate(360deg)}}
+@keyframes nj-pulse{0%,100%{transform:scale(1) rotate(0)}50%{transform:scale(1.18) rotate(16deg)}}
+@keyframes nj-fall{0%{transform:translate(-100px,-137px) scale(.45);opacity:0}12%{opacity:1}78%{transform:translate(0,0) scale(1.22)}100%{transform:none}}
+@keyframes nj-trail{0%{opacity:0;transform:rotate(-126deg) scaleX(.2)}15%{opacity:1;transform:rotate(-126deg) scaleX(.8)}60%{opacity:.9;transform:rotate(-126deg) scaleX(.75)}90%,100%{opacity:0;transform:rotate(-126deg) scaleX(0)}}
+@keyframes nj-burst{0%{opacity:.9;transform:scale(.3)}100%{opacity:0;transform:scale(1.5)}}
+@keyframes nj-beat{0%,100%{transform:scale(1)}12%{transform:scale(1.13)}24%{transform:scale(.98)}36%{transform:scale(1.08)}52%{transform:scale(1)}}
+@keyframes nj-glint{0%,100%{opacity:.35;transform:scale(.55) rotate(0)}50%{opacity:1;transform:scale(1.1) rotate(25deg)}}
+@keyframes nj-flicker{0%,100%{opacity:1}30%{opacity:.82}45%{opacity:.96}70%{opacity:.86}}
+@keyframes nj-tail{0%,100%{opacity:.85;transform:scale(1)}50%{opacity:1;transform:scale(1.08)}}
+@keyframes nj-sway{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(6deg)}}
+@keyframes nj-spark{0%,70%,100%{opacity:0;transform:scale(.2)}82%{opacity:.95;transform:scale(var(--z,1))}}
+@keyframes nj-lines{0%,100%{opacity:.34}50%{opacity:.5}}
+@keyframes nj-breathe{0%,100%{transform:scaleY(1)}50%{transform:scaleY(1.12)}}
+@keyframes nj-aurora{0%,100%{transform:translateX(-4%) rotate(-10deg) skewX(-18deg) scaleY(1)}50%{transform:translateX(5%) rotate(-7deg) skewX(-12deg) scaleY(1.15)}}
+
+@media (prefers-reduced-motion:reduce){
+  .sky .star *,.sky .star::after,.sky-decor *,.sstar,.sstar *,.st-wrap::after{animation:none!important}
+  .sd-tw i{opacity:.45;transform:scale(var(--z,1))}
+  .sd-lines{opacity:.42}
+}
+
 </style>
 </head>
 <body>
@@ -749,9 +891,41 @@ Object.assign(T.ar, {
 T.fr.chatEmpty = "Pas encore de discussion. Quand un ami et toi vous êtes écrit une étoile chacun, appuie sur 💬 à côté de son nom.";
 T.ar.chatEmpty = "لا توجد محادثات بعد. عندما يكتب كل واحد منكما نجمة للآخر، اضغط على 💬 بجانب اسم صديقك.";
 T.fr.nextReward = "Prochaine récompense : {item} à {n} ⭐";
+// Boutique, étoiles spéciales, modification pendant 15 minutes
+Object.assign(T.fr, {
+  collection: "Boutique & collection", tab_shop: "Étoiles spéciales",
+  shopHint: "🛍️ Tes points sont ta monnaie : achète ce que tu veux dans la boutique.",
+  howPoints: "1 étoile reçue ou envoyée = 1 point ⭐ à dépenser dans la boutique",
+  basket: "Ton panier", missing: "Il te manque {k} ⭐", buySave: "Acheter ({n} ⭐) et enregistrer", bought: "Achat réussi ✨",
+  loginToBuy: "Connecte-toi pour acheter", balance: "Tu as {p} à dépenser 🛍️", goShop: "🛍️ Aller à la boutique",
+  gained: "+{n} ⭐ : de nouvelles étoiles sont arrivées !", afterSendSpecial: "Étoile spéciale envoyée 🌟",
+  canEdit: "Ton étoile est déposée ✨ Tu peux encore la modifier pendant {m} min.",
+  sentLocked: "Ton étoile est bien déposée ✨ Elle s'ouvrira le 31 décembre à minuit.",
+  editClosed: "Les 15 minutes sont passées : ton étoile ne peut plus être modifiée.",
+  editRule: "Tu pourras la modifier pendant 15 minutes après l'envoi.", edited: "Étoile modifiée ✨",
+  starStyle: "Type d'étoile", classicStar: "Classique", free: "Gratuite", styleNeed: "Il te manque {k} ⭐ pour cette étoile",
+  shopStarsInfo: "Les étoiles spéciales s'achètent à l'unité, au moment d'écrire à un ami : choisis-la dans « Type d'étoile ».",
+  mysteryShop: "Une seule par compte, ton nom reste caché",
+});
+Object.assign(T.ar, {
+  collection: "المتجر والمجموعة", tab_shop: "نجوم خاصة",
+  shopHint: "🛍️ نقاطك هي عملتك: اشترِ ما تريد من المتجر.", shopHint_f: "🛍️ نقاطك هي عملتك: اشتري ما تريدين من المتجر.",
+  howPoints: "كل نجمة تصلك أو ترسلها = نقطة ⭐ تنفقها في المتجر",
+  basket: "سلّتك", missing: "ينقصك {k} ⭐", buySave: "شراء ({n} ⭐) وحفظ", bought: "تمّ الشراء ✨",
+  loginToBuy: "سجّل الدخول للشراء", loginToBuy_f: "سجّلي الدخول للشراء", balance: "لديك {p} للإنفاق 🛍️", goShop: "🛍️ إلى المتجر",
+  gained: "+{n} ⭐: وصلتك نجوم جديدة!", afterSendSpecial: "أُرسلت النجمة الخاصة 🌟",
+  canEdit: "تمّ إرسال نجمتك ✨ الوقت المتبقي لتعديلها: {m} د.",
+  sentLocked: "نجمتك في مكانها ✨ ستُفتح ليلة 31 ديسمبر عند منتصف الليل.",
+  editClosed: "مرّت الـ15 دقيقة: لم يعد بالإمكان تعديل نجمتك.",
+  editRule: "يمكن تعديل النجمة خلال 15 دقيقة بعد الإرسال.", edited: "تمّ تعديل النجمة ✨",
+  starStyle: "نوع النجمة", classicStar: "عادية", free: "مجانية", styleNeed: "ينقصك {k} ⭐ لهذه النجمة",
+  shopStarsInfo: "تُشترى النجوم الخاصة واحدة واحدة عند الكتابة لصديق: اخترها في «نوع النجمة».",
+  shopStarsInfo_f: "تُشترى النجوم الخاصة واحدة واحدة عند الكتابة لصديق: اختاريها في «نوع النجمة».",
+  mysteryShop: "واحدة فقط لكل حساب، ويبقى اسمك مخفيًا",
+});
 T.fr.chatHint = "💬 La discussion s'ouvre quand vous vous êtes écrit une étoile chacun.";
 T.ar.chatHint = "💬 تُفتح الدردشة عندما يكتب كل واحد منكما نجمة للآخر.";
-const USER_F = new Set(["storageBlocked", "netFailed", "popupBlocked", "authFailed", "typeMsg", "needSky", "msgFiltered", "blockConfirm", "tooFast", "safetyNote", "titlePick"]);   // accord avec l'utilisateur (arabe)
+const USER_F = new Set(["shopHint", "loginToBuy", "shopStarsInfo", "storageBlocked", "netFailed", "popupBlocked", "authFailed", "typeMsg", "needSky", "msgFiltered", "blockConfirm", "tooFast", "safetyNote", "titlePick"]);   // accord avec l'utilisateur (arabe)
 const KINDS = { wish: "✨", doua: "🤲", memory: "📸", thanks: "💛" };
 const COLORS = { gold: "#f6c453", silver: "#dfe6f5", rose: "#f39ac0", turquoise: "#46d1c9", mint: "#9be7a5" };
 const MAX_NAME = 24, MAX_TEXT = 400;
@@ -800,6 +974,257 @@ const starSvg = (color) => {
   const c = COLORS[color] || COLORS.gold;
   return `<svg viewBox="-1 -1 2 2" style="--c:${c}" aria-hidden="true"><use href="#s8" x="-1" y="-1" width="2" height="2"/></svg>`;
 };
+/* ==========================================================================
+   Nujoum · module « ciel »  (ES2019, aucune dépendance, à coller dans le script)
+   - SPECIAL_STARS, specialStarSvg(), specialTile()
+   - skyDecor(), mountSkyDecor()
+   - starClass(), starInner()
+   ========================================================================== */
+
+const SKY_COLORS = { gold: "#f6c453", silver: "#dfe6f5", rose: "#f39ac0", turquoise: "#46d1c9", mint: "#9be7a5" };
+const SKY_TIERS = [5, 10, 20];                       // paliers « le ciel se remplit »
+const skyTier = (n) => (n >= SKY_TIERS[2] ? 3 : n >= SKY_TIERS[1] ? 2 : n >= SKY_TIERS[0] ? 1 : 0);
+
+/* ---------- Étoiles spéciales (boutique) ---------- */
+const SPECIAL_STARS = [
+  { k: "heart", fr: "Cœur lumineux", ar: "قلب مضيء", price: 2, size: 34,
+    desc_fr: "Un cœur qui bat doucement, pour ceux qu'on aime.", desc_ar: "قلب ينبض بهدوء، لمن نحبّهم." },
+  { k: "crescent", fr: "Croissant étoilé", ar: "هلال ونجمة", price: 3, size: 36,
+    desc_fr: "Un fin croissant de lune qui veille sur une petite étoile.", desc_ar: "هلال رقيق يحرس نجمة صغيرة." },
+  { k: "lantern", fr: "Fanous", ar: "فانوس", price: 3, size: 36,
+    desc_fr: "Une petite lanterne de la médina qui se balance et scintille.", desc_ar: "فانوس صغير من المدينة القديمة يتمايل ويتلألأ." },
+  { k: "comet", fr: "Comète", ar: "مُذنَّب", price: 4, size: 32,
+    desc_fr: "Une étoile filante qui file dans ton ciel avec sa longue traîne.", desc_ar: "نجمة مذنّبة تعبر السماء بذيلها الطويل." },
+  { k: "khatam", fr: "Étoile zellige", ar: "نجمة الزليج", price: 5, size: 38,
+    desc_fr: "L'étoile à 8 branches des zelliges marocains, finement ciselée.", desc_ar: "نجمة الزليج المغربي ذات الثمانية رؤوس، بنقوش دقيقة." },
+  { k: "galaxy", fr: "Galaxie", ar: "مجرّة", price: 6, size: 40,
+    desc_fr: "Une mini-galaxie qui tourbillonne : la plus rare du ciel.", desc_ar: "مجرّة صغيرة تدور: الأندر في السماء." },
+];
+const SPECIAL_BY_KEY = SPECIAL_STARS.reduce((m, x) => { m[x.k] = x; return m; }, {});
+
+let _skyUid = 0;                                       // identifiants uniques des dégradés
+const _f = (n) => Math.round(n * 100) / 100;
+const _hex = (c) => (/^#[0-9a-f]{6}$/i.test(c || "") ? c : SKY_COLORS[c] || SKY_COLORS.gold);
+function _mix(hex, to, t) {                            // mélange deux couleurs #rrggbb
+  const a = parseInt(hex.slice(1), 16), b = parseInt(to.slice(1), 16);
+  const ch = (s) => Math.round(((a >> s) & 255) * (1 - t) + ((b >> s) & 255) * t);
+  return "#" + ((1 << 24) | (ch(16) << 16) | (ch(8) << 8) | ch(0)).toString(16).slice(1);
+}
+function _rng(seed) {                                  // même générateur que seeded()
+  let h = 1779033703 ^ seed.length;
+  for (let i = 0; i < seed.length; i++) { h = Math.imul(h ^ seed.charCodeAt(i), 3432918353); h = (h << 13) | (h >>> 19); }
+  return () => { h = Math.imul(h ^ (h >>> 16), 2246822507); h = Math.imul(h ^ (h >>> 13), 3266489909); return ((h ^= h >>> 16) >>> 0) / 4294967296; };
+}
+function _starPts(n, rOut, rIn, rOut2, rot) {          // étoile à n branches (rOut2 : branches secondaires)
+  let d = "";
+  for (let i = 0; i < n * 2; i++) {
+    const a = (Math.PI / n) * i + (rot || -Math.PI / 2);
+    const r = i % 2 ? rIn : rOut2 && i % 4 === 2 ? rOut2 : rOut;
+    d += (i ? "L" : "M") + _f(Math.cos(a) * r) + " " + _f(Math.sin(a) * r);
+  }
+  return d + "Z";
+}
+
+/* Étoile normale : 8 branches effilées (4 longues, 4 courtes), cœur blanc. */
+const _NORMAL_PATH = _starPts(8, 50, 10, 30);
+function normalStarSvg(hex) {
+  return `<svg class="st-core" viewBox="-50 -50 100 100" aria-hidden="true">` +
+    `<path d="${_NORMAL_PATH}" fill="${hex}"/>` +
+    `<path d="${_starPts(8, 30, 7, 17)}" fill="${_mix(hex, "#ffffff", 0.55)}"/>` +
+    `<circle r="9" fill="#fff"/></svg>`;
+}
+
+/* ---------- Dessins des étoiles spéciales (viewBox -50..50) ---------- */
+const SPECIAL_DRAW = {
+  heart(c, id) {
+    const hp = "M0 34C-6 28-40 8-40-14C-40-30-28-40-16-40C-8-40-3-35 0-29C3-35 8-40 16-40C28-40 40-30 40-14C40 8 6 28 0 34Z";
+    return `<defs><radialGradient id="${id}h" cx="38%" cy="30%" r="75%"><stop offset="0" stop-color="#fff"/><stop offset=".28" stop-color="${_mix(c, "#ffffff", 0.45)}"/><stop offset="1" stop-color="${c}"/></radialGradient></defs>` +
+      `<g class="sstar-beat"><path d="${hp}" fill="url(#${id}h)" stroke="${_mix(c, "#ffffff", 0.6)}" stroke-width="2.5"/>` +
+      `<path d="M-26-24C-22-31-14-32-9-28" fill="none" stroke="#fff" stroke-width="4.5" stroke-linecap="round" opacity=".85"/></g>` +
+      `<g class="sstar-glint" transform="translate(32 -34)"><path d="${_starPts(4, 13, 2.6)}" fill="#fff"/></g>`;
+  },
+  crescent(c, id) {
+    return `<defs><mask id="${id}m"><rect x="-60" y="-60" width="120" height="120" fill="#fff"/><circle cx="18" cy="-10" r="38" fill="#000"/></mask>` +
+      `<linearGradient id="${id}g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".5" stop-color="${_mix(c, "#ffffff", 0.35)}"/><stop offset="1" stop-color="${c}"/></linearGradient></defs>` +
+      `<circle cx="-6" cy="4" r="46" fill="url(#${id}g)" mask="url(#${id}m)"/>` +
+      `<circle cx="-6" cy="4" r="46" fill="none" stroke="#fff" stroke-width="1.6" opacity=".55" mask="url(#${id}m)"/>` +
+      `<g transform="translate(22 -8)"><path d="${_starPts(5, 19, 8)}" fill="#fff"/><path d="${_starPts(5, 11, 4.6)}" fill="${_mix(c, "#ffffff", 0.25)}"/>` +
+      `<g class="sstar-glint"><path d="${_starPts(4, 30, 2)}" fill="#fff" opacity=".9"/></g></g>`;
+  },
+  lantern(c, id) {
+    const glow = _mix(c, "#fff3c4", 0.35), metal = "#d9a441", dark = "#7a4a12";
+    return `<defs><radialGradient id="${id}l" cx="50%" cy="55%" r="60%"><stop offset="0" stop-color="#fff"/><stop offset=".45" stop-color="${glow}"/><stop offset="1" stop-color="${c}"/></radialGradient></defs>` +
+      `<g class="sstar-sway">` +
+      `<circle cy="-49" r="4.5" fill="none" stroke="${metal}" stroke-width="2.6"/>` +
+      `<path d="M-13-40H13L20-29H-20Z" fill="${metal}"/><path d="M-6-44H6L13-40H-13Z" fill="${metal}"/>` +
+      `<path d="M-20-29H20L31-3L20 24H-20L-31-3Z" fill="url(#${id}l)" class="sstar-flicker"/>` +
+      `<path d="M-20-29L-31-3L-20 24M20-29L31-3L20 24M-10-29L-15-3L-10 24M10-29L15-3L10 24M0-29V24M-31-3H31" fill="none" stroke="${dark}" stroke-width="2.4" stroke-linejoin="round"/>` +
+      `<path d="M-20-29H20L31-3L20 24H-20L-31-3Z" fill="none" stroke="${metal}" stroke-width="3.6" stroke-linejoin="round"/>` +
+      `<g fill="#fff" opacity=".9"><path d="${_starPts(4, 5, 2)}" transform="translate(-5 -16)"/><path d="${_starPts(4, 5, 2)}" transform="translate(5 10)"/><path d="${_starPts(4, 4, 1.6)}" transform="translate(-22 -3)"/><path d="${_starPts(4, 4, 1.6)}" transform="translate(22 -3)"/></g>` +
+      `<path d="M-20 24H20L13 33H-13Z" fill="${metal}"/><path d="M-6 33H6L0 46Z" fill="${metal}"/>` +
+      `</g>`;
+  },
+  comet(c, id) {
+    return `<defs><linearGradient id="${id}t" x1="1" y1="1" x2="0" y2="0"><stop offset="0" stop-color="${_mix(c, "#ffffff", 0.3)}" stop-opacity=".95"/><stop offset=".35" stop-color="${c}" stop-opacity=".55"/><stop offset="1" stop-color="${c}" stop-opacity="0"/></linearGradient>` +
+      `<linearGradient id="${id}u" x1="1" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>` +
+      `<g class="sstar-tail">` +
+      `<path d="M14 -4C-20-34-70-82-120-118C-80-74-40-28 4 14C-26-4-56-26-88-44C-58-18-30 4 2 18Z" fill="url(#${id}t)"/>` +
+      `<path d="M10 2L-100-102" stroke="url(#${id}u)" stroke-width="2.4" stroke-linecap="round" opacity=".8"/>` +
+      `<path d="M2 10L-70-50" stroke="url(#${id}u)" stroke-width="1.6" stroke-linecap="round" opacity=".55"/>` +
+      `</g>` +
+      `<circle cx="12" cy="12" r="20" fill="${c}" opacity=".35"/>` +
+      `<path d="${_starPts(4, 26, 5)}" transform="translate(12 12)" fill="#fff" class="sstar-glint"/>` +
+      `<circle cx="12" cy="12" r="11" fill="${_mix(c, "#ffffff", 0.55)}"/><circle cx="12" cy="12" r="6" fill="#fff"/>`;
+  },
+  khatam(c, id) {
+    const navy = "#123a7a", green = "#1d8a68", light = _mix(c, "#ffffff", 0.5);
+    const sq = (s, r) => `<rect x="${-s}" y="${-s}" width="${2 * s}" height="${2 * s}" transform="rotate(${r})"/>`;
+    let kites = "";                                   // 8 petites tesselles entre les branches
+    for (let i = 0; i < 8; i++) kites += `<path d="M0-22L5-15L0-8L-5-15Z" transform="rotate(${i * 45 + 22.5})"/>`;
+    return `<defs><radialGradient id="${id}k" cx="50%" cy="45%" r="60%"><stop offset="0" stop-color="${light}"/><stop offset="1" stop-color="${c}"/></radialGradient></defs>` +
+      `<g class="sstar-spin">` +
+      `<g fill="url(#${id}k)" stroke="#fff" stroke-width="2.2" stroke-linejoin="round">${sq(34, 0)}${sq(34, 45)}</g>` +
+      `<g fill="${c}">${sq(34, 0)}${sq(34, 45)}</g>` +
+      `<path d="${_starPts(8, 31, 23)}" fill="url(#${id}k)"/>` +
+      `<path d="${_starPts(8, 28, 15)}" fill="${navy}" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/>` +
+      `<g fill="${green}" stroke="#fff" stroke-width=".9">${kites}</g>` +
+      `<path d="${_starPts(8, 12, 7)}" fill="#fff"/><circle r="4" fill="${c}"/>` +
+      `</g>`;
+  },
+  galaxy(c, id) {
+    const r = _rng("galaxy"), c2 = "#b48cff", c3 = "#7fe3ff";
+    let dots = "";
+    for (let arm = 0; arm < 2; arm++) for (let i = 0; i < 26; i++) {
+      const t = i / 26, a = arm * Math.PI + t * 4.4, rad = 6 + t * 40;
+      const x = Math.cos(a) * rad + (r() - 0.5) * 6, y = Math.sin(a) * rad * 0.82 + (r() - 0.5) * 6;
+      const col = i % 3 === 0 ? "#fff" : i % 3 === 1 ? c : arm ? c2 : c3;
+      dots += `<circle cx="${_f(x)}" cy="${_f(y)}" r="${_f(0.8 + (1 - t) * 1.9 + r())}" fill="${col}" opacity="${_f(0.55 + r() * 0.45)}"/>`;
+    }
+    let arms = "";
+    for (let arm = 0; arm < 2; arm++) {
+      let d = "";
+      for (let i = 0; i <= 20; i++) { const t = i / 20, a = arm * Math.PI + t * 4.4, rad = 5 + t * 40; d += (i ? "L" : "M") + _f(Math.cos(a) * rad) + " " + _f(Math.sin(a) * rad * 0.82); }
+      arms += `<path d="${d}" fill="none" stroke="${arm ? c2 : c}" stroke-width="${arm ? 11 : 13}" stroke-linecap="round" opacity=".42"/>`;
+    }
+    return `<defs><radialGradient id="${id}n"><stop offset="0" stop-color="#fff"/><stop offset=".18" stop-color="${_mix(c, "#ffffff", 0.5)}" stop-opacity=".95"/><stop offset=".55" stop-color="${c2}" stop-opacity=".35"/><stop offset="1" stop-color="${c2}" stop-opacity="0"/></radialGradient></defs>` +
+      `<g class="sstar-spin"><circle r="50" fill="url(#${id}n)"/>${arms}${dots}</g>` +
+      `<circle r="9" fill="#fff"/><path d="${_starPts(4, 22, 3)}" fill="#fff" class="sstar-glint"/>`;
+  },
+};
+
+/* SVG d'une étoile spéciale, dimensionnée par la CSS (var(--s)). */
+function specialStarSvg(style, colorHex) {
+  const k = SPECIAL_DRAW[style] ? style : "khatam", c = _hex(colorHex), id = "ss" + ++_skyUid;
+  return `<svg class="sstar sstar-${k}" viewBox="-50 -50 100 100" style="--c:${c}" aria-hidden="true">${SPECIAL_DRAW[k](c, id)}</svg>`;
+}
+
+/* Tuile de boutique (aperçu). lang = "fr" | "ar". owned/selected optionnels. */
+function specialTile(style, colorHex, lang, opts) {
+  const it = SPECIAL_BY_KEY[style]; if (!it) return "";
+  const o = opts || {}, c = _hex(colorHex || (style === "heart" ? "rose" : "gold"));
+  const name = lang === "ar" ? it.ar : it.fr, desc = lang === "ar" ? it.desc_ar : it.desc_fr;
+  return `<div class="sstar-tile${it.price >= 6 ? " rare" : ""}${o.selected ? " sel" : ""}" data-style="${it.k}">` +
+    `<div class="sstar-prev" style="--c:${c}"><i class="st-halo"></i>${specialStarSvg(it.k, c)}</div>` +
+    `<b class="sstar-name">${name}</b><span class="sstar-desc">${desc}</span>` +
+    `<span class="sstar-price">${o.owned ? "✓" : it.price + " ⭐"}</span></div>`;
+}
+
+/* ---------- Étoile dans le ciel ---------- */
+function starClass(s, count) {
+  const t = skyTier(count || 0), sp = s && s.style && SPECIAL_BY_KEY[s.style];
+  return (t ? " tier-" + t : "") + (sp ? " special sstar-in-" + sp.k : "");
+}
+function starInner(s, colors) {
+  const pal = colors || (typeof COLORS !== "undefined" ? COLORS : SKY_COLORS);
+  const hex = /^#/.test(s && s.color || "") ? s.color : pal[s && s.color] || pal.gold || SKY_COLORS.gold;
+  const sp = s && s.style && SPECIAL_BY_KEY[s.style];
+  const r = _rng(String((s && (s.uid || s.id)) || "x"));
+  const fl = `--fl:${_f(r() * 9)}s;--fd:${_f(6 + r() * 5)}s`;          // reflet décalé, à intervalle aléatoire
+  if (sp) return `<span class="st-wrap" style="--c:${hex};--s:${sp.size}px;${fl}"><i class="st-halo"></i>${specialStarSvg(sp.k, hex)}<i class="st-trail"></i><i class="st-burst"></i></span>`;
+  return `<span class="st-wrap" style="--c:${hex};${fl}"><i class="st-halo"></i>${normalStarSvg(hex)}<i class="st-flare"></i><i class="st-trail"></i><i class="st-burst"></i></span>`;
+}
+
+/* ---------- Décor derrière les étoiles ---------- */
+const DECOR_TINTS = {                                  // [voie lactée, aurore 1, aurore 2, horizon]
+  night: ["#c9c4ff", "#4fe3c1", "#9b7bff", "#ffcf6b"],
+  aurora: ["#ffd6e8", "#5ff0d0", "#ff8fc6", "#ffb37a"],
+  desert: ["#ffe2c4", "#ffcf6b", "#ff8f7a", "#ffb35c"],
+  ocean: ["#c4f2ff", "#46d1c9", "#6fa8ff", "#7fe3ff"],
+  lanterns: ["#ffd9b0", "#ffc25c", "#ff7a9a", "#ffcf6b"],
+};
+function skyDecor(placed, count, themeKey) {
+  const pts = (placed || []).map((p) => ({ x: +p.x, y: +p.y }));
+  const n = count == null ? pts.length : count, tier = skyTier(n), T = DECOR_TINTS[themeKey] || DECOR_TINTS.night;
+  if (!n) return `<div class="sky-decor tier-0" aria-hidden="true"></div>`;
+  const id = "sd" + ++_skyUid, AX = 0.9;               // largeur/hauteur du ciel ≈ 0,9
+  const mw = Math.min(1, Math.max(0, (n - 2) / 18));    // voie lactée : 3 → 20 étoiles
+  const r = _rng("decor" + pts.map((p) => p.x.toFixed(0) + p.y.toFixed(0)).join(""));
+
+  /* Constellations : arbre couvrant minimal, arêtes courtes seulement */
+  let lines = "";
+  if (pts.length > 1) {
+    const inT = [0], best = pts.map((p) => ({ d: 1e9, j: 0 })), maxL = n > 18 ? 21 : 27, trim = 4.6;
+    const dist = (a, b) => Math.hypot((a.x - b.x) * AX, a.y - b.y);
+    for (let i = 1; i < pts.length; i++) best[i] = { d: dist(pts[0], pts[i]), j: 0 };
+    const used = { 0: 1 };
+    for (let k = 1; k < pts.length; k++) {
+      let m = -1;
+      for (let i = 0; i < pts.length; i++) if (!used[i] && (m < 0 || best[i].d < best[m].d)) m = i;
+      used[m] = 1; inT.push(m);
+      const a = pts[best[m].j], b = pts[m], L = best[m].d;
+      if (L < maxL && L > trim * 2 + 1.5) {
+        const ux = ((b.x - a.x) * AX) / L, uy = (b.y - a.y) / L;
+        const x1 = a.x + (ux * trim) / AX, y1 = a.y + uy * trim, x2 = b.x - (ux * trim) / AX, y2 = b.y - uy * trim;
+        lines += `<line x1="${_f(x1)}" y1="${_f(y1)}" x2="${_f(x2)}" y2="${_f(y2)}" opacity="${_f(0.95 - L / maxL / 2)}"/>`;
+      }
+      for (let i = 0; i < pts.length; i++) if (!used[i]) { const d = dist(b, pts[i]); if (d < best[i].d) best[i] = { d, j: m }; }
+    }
+  }
+
+  /* Voie lactée : bande diagonale (haut-gauche → bas-droite) + poussière fixe */
+  let milky = "";
+  if (mw > 0) {
+    let dust = "";
+    const nd = Math.round(15 + mw * 110);
+    for (let i = 0; i < nd; i++) {
+      const t = r(), off = (r() + r() + r() - 1.5) * 9;
+      const x = -4 + t * 108 + off * 0.45, y = 8 + t * 60 + off;
+      dust += `<circle cx="${_f(x)}" cy="${_f(y)}" r="${_f(0.12 + r() * 0.22)}" opacity="${_f(0.25 + r() * 0.6)}"/>`;
+    }
+    milky = `<g class="sd-milky" opacity="${_f(0.14 + mw * 0.86)}">` +
+      `<g transform="translate(50 38) rotate(29) scale(1 .3)"><ellipse rx="70" ry="30" fill="url(#${id}a)"/><ellipse cx="-12" cy="4" rx="46" ry="16" fill="url(#${id}b)"/><ellipse cx="18" cy="-3" rx="30" ry="10" fill="url(#${id}b)"/></g>` +
+      `<g fill="#fff">${dust}</g></g>`;
+  }
+  const svg = `<svg class="sd-svg" viewBox="0 0 100 100" preserveAspectRatio="none">` +
+    `<defs><radialGradient id="${id}a"><stop offset="0" stop-color="${T[0]}" stop-opacity=".34"/><stop offset=".55" stop-color="${T[0]}" stop-opacity=".12"/><stop offset="1" stop-color="${T[0]}" stop-opacity="0"/></radialGradient>` +
+    `<radialGradient id="${id}b"><stop offset="0" stop-color="#fff" stop-opacity=".3"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs>` +
+    milky + `</svg>` +
+    (lines ? `<svg class="sd-svg sd-lines" viewBox="0 0 100 100" preserveAspectRatio="none">${lines}</svg>` : "");
+
+  /* Aurore (10+), scintillements supplémentaires, lueur d'horizon (5+) */
+  const aur = tier >= 2 ? `<div class="sd-aurora${tier >= 3 ? " big" : ""}" style="--a1:${T[1]};--a2:${T[2]}"><i></i><i></i></div>` : "";
+  let tw = "";
+  const nt = Math.min(26, Math.round(n * 0.9));
+  for (let i = 0; i < nt; i++) {
+    const x = 4 + r() * 92, y = 4 + r() * 66;
+    if (x > 70 && y < 26) continue;                    // pas sur la lune
+    tw += `<i style="left:${_f(x)}%;top:${_f(y)}%;--d:${_f(r() * 6)}s;--z:${_f(0.5 + r() * 0.7)}"></i>`;
+  }
+  const hz = tier ? `<div class="sd-horizon" style="--h:${T[3]}"></div>` : "";
+  return `<div class="sky-decor tier-${tier}" aria-hidden="true">${aur}${svg}<div class="sd-tw">${tw}</div>${hz}</div>`;
+}
+
+/* Insère / remplace le décor dans .sky (seulement si les étoiles ont changé). */
+function mountSkyDecor(skyEl, placed, themeKey) {
+  if (!skyEl) return;
+  const key = placed.length + ":" + placed.map((p) => Math.round(p.x) + "," + Math.round(p.y)).join(";") + ":" + (themeKey || "");
+  if (skyEl.dataset.decor === key) return;
+  skyEl.dataset.decor = key;
+  const old = skyEl.querySelector(":scope > .sky-decor"); if (old) old.remove();
+  skyEl.insertAdjacentHTML("afterbegin", skyDecor(placed, placed.length, themeKey));
+  skyEl.classList.remove("tier-1", "tier-2", "tier-3");
+  const t = skyTier(placed.length); if (t) skyEl.classList.add("tier-" + t);
+}
 const ALPHA = "abcdefghjkmnpqrstuvwxyz23456789", UPPER = "ABCDEFGHJKMNPQRSTUVWXYZ23456789";
 function rid(n, chars = ALPHA) {
   const a = new Uint32Array(n); crypto.getRandomValues(a);
@@ -956,18 +1381,33 @@ async function makeFirebase(cfg) {
     async saveStar(id, m) {
       const uid = need();
       const b = fs.writeBatch(db), ts = fs.serverTimestamp();
-      b.set(d("skies", id, "stars", uid), { from: m.from, kind: m.kind, color: m.color, av: m.av || DEFAULT_AV, createdAt: ts, ...(m.sky ? { sky: m.sky } : {}) });
+      if (m.edit) {                                               // modification (15 min) : la date d'envoi ne change pas
+        b.update(d("skies", id, "stars", uid), { from: m.from, kind: m.kind, color: m.color, av: m.av || DEFAULT_AV, ...(m.sky ? { sky: m.sky } : {}) });
+        b.update(d("skies", id, "messages", uid), { from: m.from, kind: m.kind, text: m.text });
+        await withTimeout(b.commit(), 45000); return;
+      }
+      b.set(d("skies", id, "stars", uid), { from: m.from, kind: m.kind, color: m.color, av: m.av || DEFAULT_AV, createdAt: ts, ...(m.sky ? { sky: m.sky } : {}), ...(m.style ? { style: m.style } : {}) });
       b.set(d("skies", id, "messages", uid), { from: m.from, kind: m.kind, text: m.text, createdAt: ts });
       b.set(d("users", uid, "given", id), { at: ts });
+      if (m.style && m.price) b.set(d("users", uid, "private", "wallet"), { owned: m.wallet?.owned || [], spent: (m.wallet?.wSpent | 0) + m.price, at: ts });
       await withTimeout(b.commit(), 45000);
       if (state.givenCache?.uid === uid && !state.givenCache.ids.includes(id)) state.givenCache.ids.push(id);
     },
     async counts(skyId) {
       const n = async (q) => { try { return (await fs.getCountFromServer(q)).data().count; } catch { return 0; } };
       const uid = user()?.uid;
-      const [r, g, an] = await Promise.all([skyId ? n(fs.collection(db, "skies", skyId, "stars")) : 0, uid ? n(fs.collection(db, "users", uid, "given")) : 0,
-        uid ? fs.getDoc(d("users", uid, "private", "anon")).then((x) => x.exists()).catch(() => false) : false]);
-      return { r, g, spent: an ? ANON_COST : 0, anonUsed: an };
+      const [r, g, an, w] = await Promise.all([skyId ? n(fs.collection(db, "skies", skyId, "stars")) : 0, uid ? n(fs.collection(db, "users", uid, "given")) : 0,
+        uid ? fs.getDoc(d("users", uid, "private", "anon")).then((x) => x.exists()).catch(() => false) : false,
+        uid ? fs.getDoc(d("users", uid, "private", "wallet")).then((x) => (x.exists() ? x.data() : null)).catch(() => null) : null]);
+      const ws = w?.spent | 0;
+      return { r, g, spent: (an ? ANON_COST : 0) + ws, wSpent: ws, owned: Array.isArray(w?.owned) ? w.owned : [], anonUsed: an };
+    },
+    async buy(keys, cost) {                                       // achat : ajoute les objets et retire les points
+      const uid = need(), ref = d("users", uid, "private", "wallet");
+      await withTimeout(fs.runTransaction(db, async (tx) => {
+        const cur = await tx.get(ref), w = cur.exists() ? cur.data() : {};
+        tx.set(ref, { owned: [...new Set([...(w.owned || []), ...keys])], spent: (w.spent | 0) + cost, at: fs.serverTimestamp() });
+      }), 30000);
     },
     async updateSky(id, patch) { await fs.updateDoc(d("skies", id), patch); },
     async anonUsed() { const uid = user()?.uid; if (!uid) return false; return (await fs.getDoc(d("users", uid, "private", "anon")).catch(() => null))?.exists() || false; },
@@ -1146,14 +1586,27 @@ function makeDemo() {
       if (!s) throw new Error("nf");
       if (s.ownerUid === uid || s.blocked?.[uid]) throw Object.assign(new Error("own"), { code: "permission-denied" });
       if (m.sky && db.skies[m.sky]?.ownerUid !== uid) throw Object.assign(new Error("sky"), { code: "permission-denied" });
-      s.stars[uid] = { from: m.from, kind: m.kind, color: m.color, av: m.av, sky: m.sky, createdAt: at };
+      const old = s.stars[uid];
+      if (m.edit) {
+        if (!old || at > old.createdAt + EDIT_MS) throw Object.assign(new Error("late"), { code: "permission-denied" });
+        Object.assign(s.stars[uid], { from: m.from, kind: m.kind, color: m.color, av: m.av, sky: m.sky });
+        Object.assign(s.messages[uid], { from: m.from, kind: m.kind, text: m.text }); save(); return;
+      }
+      s.stars[uid] = { from: m.from, kind: m.kind, color: m.color, av: m.av, sky: m.sky, createdAt: at, ...(m.style ? { style: m.style } : {}) };
       s.messages[uid] = { from: m.from, kind: m.kind, text: m.text, createdAt: at };
       (db.given[uid] = db.given[uid] || {})[id] = at;
+      if (m.style && m.price) { db.wallet = db.wallet || {}; const w = db.wallet[uid] || { owned: [], spent: 0 }; w.spent += m.price; db.wallet[uid] = w; }
       save();
     },
     async counts(skyId) {
-      const an = !!(uid && db.anon?.[uid]);
-      return { r: skyId && db.skies[skyId] ? Object.keys(db.skies[skyId].stars).length : 0, g: uid ? Object.keys(db.given[uid] || {}).length : 0, spent: an ? ANON_COST : 0, anonUsed: an };
+      const an = !!(uid && db.anon?.[uid]), w = (uid && db.wallet?.[uid]) || { owned: [], spent: 0 };
+      return { r: skyId && db.skies[skyId] ? Object.keys(db.skies[skyId].stars).length : 0, g: uid ? Object.keys(db.given[uid] || {}).length : 0,
+        spent: (an ? ANON_COST : 0) + w.spent, wSpent: w.spent, owned: [...w.owned], anonUsed: an };
+    },
+    async buy(keys, cost) {
+      need(); db.wallet = db.wallet || {};
+      const w = db.wallet[uid] || { owned: [], spent: 0 };
+      db.wallet[uid] = { owned: [...new Set([...w.owned, ...keys])], spent: w.spent + cost }; save();
     },
     async anonUsed() { return !!(uid && db.anon?.[uid]); },
     async saveAnon(id, m) {
@@ -1242,7 +1695,7 @@ const CAT = {
   ],
   eyes: [
     { k: "round", fr: "Ronds", ar: "مستديرة" }, { k: "soft", fr: "Doux", ar: "هادئة" }, { k: "happy", fr: "Joyeux", ar: "سعيدة" },
-    { k: "wink", fr: "Clin d'œil", ar: "غمزة" }, { k: "stars", fr: "Yeux étoilés", ar: "عيون نجمية", need: 9 },
+    { k: "wink", fr: "Clin d'œil", ar: "غمزة" }, { k: "stars", fr: "Yeux étoilés", ar: "عيون نجمية", need: 4 },
     { k: "shine", fr: "Yeux brillants", ar: "عيون لامعة" },
     { k: "dark", fr: "Regard ténébreux", ar: "نظرة غامضة" }, { k: "sharp", fr: "Regard perçant", ar: "نظرة ثاقبة" },
     { k: "side", fr: "Regard en coin", ar: "نظرة جانبية" }, { k: "raised", fr: "Sourcil levé", ar: "حاجب مرفوع" },
@@ -1254,23 +1707,23 @@ const CAT = {
   outfit: [
     { k: "tshirt", fr: "T-shirt", ar: "تيشيرت" }, { k: "hoodie", fr: "Sweat à capuche", ar: "هودي" }, { k: "track", fr: "Survêtement", ar: "بدلة رياضية" },
     { k: "shirt", fr: "Chemise", ar: "قميص" }, { k: "sweater", fr: "Pull", ar: "كنزة" },
-    { k: "djellaba", fr: "Djellaba", ar: "جلابة", need: 5 }, { k: "jersey", fr: "Maillot rouge et vert", ar: "قميص أحمر وأخضر", need: 7 },
-    { k: "festive", fr: "Caftan", frB: "Jabador", ar: "قفطان", arB: "جابادور", need: 12 },
-    { k: "teddy", fr: "Veste teddy", ar: "سترة جامعية", need: 14 }, { k: "puffer", fr: "Doudoune", ar: "سترة منفوخة", need: 18 },
+    { k: "djellaba", fr: "Djellaba", ar: "جلابة", need: 3 }, { k: "jersey", fr: "Maillot rouge et vert", ar: "قميص أحمر وأخضر", need: 4 },
+    { k: "festive", fr: "Caftan", frB: "Jabador", ar: "قفطان", arB: "جابادور", need: 6 },
+    { k: "teddy", fr: "Veste teddy", ar: "سترة جامعية", need: 5 }, { k: "puffer", fr: "Doudoune", ar: "سترة منفوخة", need: 6 },
   ],
   acc: [
-    { k: "none", fr: "Rien", ar: "بدون" }, { k: "glasses", fr: "Lunettes", ar: "نظارات", need: 1 }, { k: "scarf", fr: "Écharpe", ar: "وشاح", need: 2 },
-    { k: "cap", fr: "Casquette", ar: "قبعة رياضية", need: 3 }, { k: "beanie", fr: "Bonnet", ar: "طاقية صوف", need: 4 },
-    { k: "headphones", fr: "Casque audio", ar: "سماعات", need: 6 }, { k: "sunglasses", fr: "Lunettes de soleil", ar: "نظارات شمسية", need: 8 },
-    { k: "fez", fr: "Tarbouch", ar: "طربوش", need: 10 }, { k: "crown", fr: "Couronne de lune", ar: "تاج الهلال", need: 15 },
-    { k: "wings", fr: "Ailes d'étoiles", ar: "أجنحة النجوم", need: 20 },
-    { k: "orbit", fr: "Anneau d'étoiles", ar: "حلقة النجوم", need: 25 }, { k: "lantern", fr: "Lanterne magique", ar: "فانوس سحري", need: 30 },
-    { k: "buddy", fr: "Étoile compagnon", ar: "نجمة رفيقة", need: 40 }, { k: "aura", fr: "Aura de légende", ar: "هالة الأسطورة", need: 50 },
+    { k: "none", fr: "Rien", ar: "بدون" }, { k: "glasses", fr: "Lunettes", ar: "نظارات", need: 2 }, { k: "scarf", fr: "Écharpe", ar: "وشاح", need: 2 },
+    { k: "cap", fr: "Casquette", ar: "قبعة رياضية", need: 3 }, { k: "beanie", fr: "Bonnet", ar: "طاقية صوف", need: 3 },
+    { k: "headphones", fr: "Casque audio", ar: "سماعات", need: 4 }, { k: "sunglasses", fr: "Lunettes de soleil", ar: "نظارات شمسية", need: 4 },
+    { k: "fez", fr: "Tarbouch", ar: "طربوش", need: 5 }, { k: "crown", fr: "Couronne de lune", ar: "تاج الهلال", need: 8 },
+    { k: "wings", fr: "Ailes d'étoiles", ar: "أجنحة النجوم", need: 10 },
+    { k: "orbit", fr: "Anneau d'étoiles", ar: "حلقة النجوم", need: 12 }, { k: "lantern", fr: "Lanterne magique", ar: "فانوس سحري", need: 12 },
+    { k: "buddy", fr: "Étoile compagnon", ar: "نجمة رفيقة", need: 15 }, { k: "aura", fr: "Aura de légende", ar: "هالة الأسطورة", need: 20 },
   ],
   theme: [
-    { k: "night", fr: "Nuit de la médina", ar: "ليلة المدينة القديمة" }, { k: "aurora", fr: "Aurore", ar: "الفجر", need: 5 },
-    { k: "desert", fr: "Merzouga", ar: "مرزوكة", need: 8 }, { k: "ocean", fr: "Essaouira", ar: "الصويرة", need: 12 },
-    { k: "lanterns", fr: "Nuit des lanternes", ar: "ليلة الفوانيس", need: 18 },
+    { k: "night", fr: "Nuit de la médina", ar: "ليلة المدينة القديمة" }, { k: "aurora", fr: "Aurore", ar: "الفجر", need: 4 },
+    { k: "desert", fr: "Merzouga", ar: "مرزوكة", need: 5 }, { k: "ocean", fr: "Essaouira", ar: "الصويرة", need: 6 },
+    { k: "lanterns", fr: "Nuit des lanternes", ar: "ليلة الفوانيس", need: 8 },
   ],
 };
 const BADGES = [
@@ -1629,38 +2082,33 @@ ${[[60, 40], [150, 62], [250, 34], [330, 56]].map(([x, l]) => `<g class="lt"><pa
 function skylineFor(theme) { return SKYLINES[theme] || SKYLINE; }
 const validTheme = (k) => (CAT.theme.some((x) => x.k === k) ? k : "night");
 
-/* Points et déblocages */
-const ANON_COST = 5;
+/* Points et boutique : chaque étoile reçue ou envoyée = 1 point, que l'on dépense comme on veut */
+const ANON_COST = 5, EDIT_MS = 15 * 60e3;
 const pts = (s) => Math.max(0, (s?.r || 0) + (s?.g || 0) - (s?.spent || 0));
 const fromOf = (s) => (s?.anon ? t("mystery") : cleanName(s?.from));
-const isUnlocked = (it, s) => !it.need || pts(s) >= it.need;
-function nextReward(s) {
-  const all = Object.values(CAT).flat().filter((it) => it.need && it.need > pts(s)).sort((a, b) => a.need - b.need);
-  return all[0] || null;
-}
-function newlyUnlocked(before, after) {
-  return Object.values(CAT).flat().filter((it) => it.need && it.need > before && it.need <= after);
-}
+const itemKey = (cat, it) => cat + ":" + it.k;
+const owns = (st, cat, it) => !it.need || !!st?.owned?.includes(itemKey(cat, it));
+const editLeft = (s) => (s && !s.anon ? Math.max(0, (s.createdAt || 0) + EDIT_MS - Date.now()) : 0);
 const myAv = () => ls.get("nujoum_avatar", DEFAULT_AV);
 const TITLES = [
   {"k": "reveur", "e": "🌙", "fr_m": "Rêveur d'étoiles", "fr_f": "Rêveuse d'étoiles", "ar_m": "حالم بالنجوم", "ar_f": "حالمة بالنجوم", "need": 0},
   {"k": "explorateur", "e": "🔭", "fr_m": "Explorateur du ciel", "fr_f": "Exploratrice du ciel", "ar_m": "مستكشف السماء", "ar_f": "مستكشفة السماء", "need": 0},
   {"k": "ami_etoiles", "e": "💫", "fr_m": "Ami des étoiles", "fr_f": "Amie des étoiles", "ar_m": "صديق النجوم", "ar_f": "صديقة النجوم", "need": 0},
-  {"k": "montante", "e": "✨", "fr_m": "Étoile montante", "fr_f": "Étoile montante", "ar_m": "نجم صاعد", "ar_f": "نجمة صاعدة", "need": 3},
-  {"k": "chasseur", "e": "🌠", "fr_m": "Chasseur de comètes", "fr_f": "Chasseuse de comètes", "ar_m": "صياد الشهب", "ar_f": "صيادة الشهب", "need": 6},
-  {"k": "gardien", "e": "🛡️", "fr_m": "Gardien des étoiles", "fr_f": "Gardienne des étoiles", "ar_m": "حارس النجوم", "ar_f": "حارسة النجوم", "need": 9},
-  {"k": "voyageur", "e": "🐪", "fr_m": "Voyageur du désert", "fr_f": "Voyageuse du désert", "ar_m": "مسافر الصحراء", "ar_f": "مسافرة الصحراء", "need": 12},
-  {"k": "sage_atlas", "e": "🏔️", "fr_m": "Sage de l'Atlas", "fr_f": "Sage de l'Atlas", "ar_m": "حكيم الأطلس", "ar_f": "حكيمة الأطلس", "need": 16},
-  {"k": "polaire", "e": "🧭", "fr_m": "Étoile polaire", "fr_f": "Étoile polaire", "ar_m": "النجم القطبي", "ar_f": "النجمة القطبية", "need": 20},
-  {"k": "architecte", "e": "🌌", "fr_m": "Architecte du ciel", "fr_f": "Architecte du ciel", "ar_m": "مهندس السماء", "ar_f": "مهندسة السماء", "need": 25},
-  {"k": "prince_desert", "e": "👑", "fr_m": "Prince du désert", "fr_f": "Princesse du désert", "ar_m": "أمير الصحراء", "ar_f": "أميرة الصحراء", "need": 30},
-  {"k": "legendaire", "e": "🌟", "fr_m": "Astre légendaire", "fr_f": "Astre légendaire", "ar_m": "نجم أسطوري", "ar_f": "نجمة أسطورية", "need": 35},
-  {"k": "legende", "e": "🏆", "fr_m": "Légende du ciel", "fr_f": "Légende du ciel", "ar_m": "أسطورة السماء", "ar_f": "أسطورة السماء", "need": 40},
+  {"k": "montante", "e": "✨", "fr_m": "Étoile montante", "fr_f": "Étoile montante", "ar_m": "نجم صاعد", "ar_f": "نجمة صاعدة", "need": 2},
+  {"k": "chasseur", "e": "🌠", "fr_m": "Chasseur de comètes", "fr_f": "Chasseuse de comètes", "ar_m": "صياد الشهب", "ar_f": "صيادة الشهب", "need": 3},
+  {"k": "gardien", "e": "🛡️", "fr_m": "Gardien des étoiles", "fr_f": "Gardienne des étoiles", "ar_m": "حارس النجوم", "ar_f": "حارسة النجوم", "need": 4},
+  {"k": "voyageur", "e": "🐪", "fr_m": "Voyageur du désert", "fr_f": "Voyageuse du désert", "ar_m": "مسافر الصحراء", "ar_f": "مسافرة الصحراء", "need": 5},
+  {"k": "sage_atlas", "e": "🏔️", "fr_m": "Sage de l'Atlas", "fr_f": "Sage de l'Atlas", "ar_m": "حكيم الأطلس", "ar_f": "حكيمة الأطلس", "need": 6},
+  {"k": "polaire", "e": "🧭", "fr_m": "Étoile polaire", "fr_f": "Étoile polaire", "ar_m": "النجم القطبي", "ar_f": "النجمة القطبية", "need": 8},
+  {"k": "architecte", "e": "🌌", "fr_m": "Architecte du ciel", "fr_f": "Architecte du ciel", "ar_m": "مهندس السماء", "ar_f": "مهندسة السماء", "need": 10},
+  {"k": "prince_desert", "e": "👑", "fr_m": "Prince du désert", "fr_f": "Princesse du désert", "ar_m": "أمير الصحراء", "ar_f": "أميرة الصحراء", "need": 12},
+  {"k": "legendaire", "e": "🌟", "fr_m": "Astre légendaire", "fr_f": "Astre légendaire", "ar_m": "نجم أسطوري", "ar_f": "نجمة أسطورية", "need": 15},
+  {"k": "legende", "e": "🏆", "fr_m": "Légende du ciel", "fr_f": "Légende du ciel", "ar_m": "أسطورة السماء", "ar_f": "أسطورة السماء", "need": 20},
   {"k": "genereux", "e": "💛", "fr_m": "Cœur généreux", "fr_f": "Cœur généreux", "ar_m": "كريم القلب", "ar_f": "كريمة القلب", "special": true, "ok": (s)=>s.g>=10, "desc_fr": "10 étoiles envoyées", "desc_ar": "إرسال 10 نجوم"},
   {"k": "star_bande", "e": "🤩", "fr_m": "Star de la bande", "fr_f": "Star de la bande", "ar_m": "نجم الأصدقاء", "ar_f": "نجمة الأصدقاء", "special": true, "ok": (s)=>s.r>=10, "desc_fr": "10 étoiles reçues", "desc_ar": "تلقّي 10 نجوم"},
   {"k": "fidele", "e": "🤝", "fr_m": "Ami fidèle", "fr_f": "Amie fidèle", "ar_m": "صديق وفيّ", "ar_f": "صديقة وفيّة", "special": true, "ok": (s)=>s.r>=5&&s.g>=5, "desc_fr": "5 étoiles reçues et 5 envoyées", "desc_ar": "تلقّي 5 نجوم وإرسال 5"}
 ];
-const titleOk = (ti, st) => (ti.special ? !!st && ti.ok(st) : pts(st) >= (ti.need || 0));
+const titleOk = (ti, st) => (ti.special ? !!st && ti.ok(st) : !ti.need || !!st?.owned?.includes("title:" + ti.k));
 const titleText = (ti, av) => { const f = parseAv(av).g === 1; return ti.e + "\u00a0" + (lang === "ar" ? (f ? ti.ar_f : ti.ar_m) : (f ? ti.fr_f : ti.fr_m)); };
 const titleOf = (k) => TITLES.find((x) => x.k === k) || null;
 
@@ -1770,7 +2218,7 @@ async function mount() {
         state.stats = await api.counts(sky.id);
         if (seq !== mountSeq) return;
         paintProgress();
-        if (prev && stars.length > before) celebrate(newlyUnlocked(pts(prev), pts(state.stats)));
+        if (prev && stars.length > before) noteGain(state.stats);
       }
     });
   } catch (e) { console.error(e); if (seq === mountSeq) renderError(); }
@@ -1793,7 +2241,7 @@ function demoBar() {
   return h("div", { class: "demo" }, h("span", {}, t("demoBanner")),
     h("button", { type: "button", onclick: () => { ls.set("nujoum_demo_future", !future); mount(); } }, future ? t("demoNow") : t("demoFuture")),
     TEST_MODE ? h("button", { type: "button", onclick: async () => {
-      ["nujoum_dev_skies", friendsKey(), "nujoum_me", "nujoum_avatar", "nujoum_gpicked", "nujoum_from", "nujoum_pts_" + (api.uid || "x")].forEach(ls.del);
+      ["nujoum_dev_skies", friendsKey(), "nujoum_me", "nujoum_avatar", "nujoum_gpicked", "nujoum_from", "nujoum_earn_" + (api.uid || "x")].forEach(ls.del);
       await api.signOut(); location.reload();
     } }, t("newDevice")) : null,
     TEST_MODE ? h("button", { type: "button", onclick: () => {
@@ -2045,15 +2493,13 @@ function renderHome() {
         h("div", {}, h("h1", { class: "title", style: "font-size:26px" }, t("skyOf", { n: my.name })), titleEl({ title: my.title, avatar: myAv() }), h("div", { class: "muted small-t" }, t("writeFriends")))),
       statBox,
       h("button", { class: "btn primary", type: "button", onclick: () => go(my.id) }, "🌙 ", t("goMySky")),
-      h("button", { class: "btn ghost", type: "button", onclick: () => openCollection(my.id) }, "🎁 ", t("collection")),
+      h("button", { class: "btn ghost", type: "button", onclick: () => openCollection(my.id) }, "🛍️ ", t("collection")),
       h("button", { class: "btn ghost", type: "button", onclick: () => goChat("list") }, "💬 ", t("chats")),
       open ? null : [h("p", { class: "muted small-t", style: "margin:16px 0 0" }, t("shareMine")), shareButtons(my.id)]));
     api.counts(my.id).then((st) => {
       if (state.id) return;
       statBox.replaceChildren(progressEl(st));
-      const last = ls.get("nujoum_pts_" + (api.uid || "x"), null);                     // récompenses gagnées pendant l'absence
-      if (last != null && pts(st) > last) celebrate(newlyUnlocked(last, pts(st)));
-      ls.set("nujoum_pts_" + (api.uid || "x"), pts(st));
+      noteGain(st);
     }).catch(() => {});
     if (!open) parts.push(writeToCard());
   } else {
@@ -2418,15 +2864,20 @@ const plural = (n, one, many) => t(n <= 1 ? one : many);
 const arN = (n) => { const m = n % 100; return n === 1 ? "1" : n === 2 ? "2" : m >= 3 && m <= 10 ? "3" : ""; };
 const ptsLabel = (n) => (lang === "ar" ? t("needPts" + arN(n), { n }) : n === 1 ? t("needPts1", { n }) : t("needPts", { n }));
 function progressEl(st) {
-  const nx = nextReward(st), p = pts(st);
-  const pct = nx ? Math.round((p / nx.need) * 100) : 100;
+  const p = pts(st);
   return h("div", {},
     h("div", { class: "stats" },
       h("div", {}, h("b", {}, st.r), h("span", {}, "✨ " + plural(st.r, "received1", "received"))),
       h("div", {}, h("b", {}, st.g), h("span", {}, "💫 " + plural(st.g, "given1", "given"))),
       h("div", {}, h("b", {}, p), h("span", {}, "⭐ " + plural(p, "point1", "points")))),
-    h("div", { class: "bar" }, h("i", { style: `width:${Math.max(4, Math.min(100, pct))}%` })),
-    h("div", { class: "next" }, nx ? t("nextReward", { item: itemName(nx, parseAv(myAv()).g === 0), n: nx.need }) : t("allUnlocked")));
+    h("div", { class: "next" }, t("shopHint")));
+}
+const ptsWord = (p) => p + " ⭐";
+// Points gagnés depuis la dernière visite (étoiles reçues ou envoyées)
+function noteGain(st) {
+  const key = "nujoum_earn_" + (api.uid || "x"), earn = (st?.r || 0) + (st?.g || 0), last = ls.get(key, null);
+  if (last != null && earn > last) toast(t("gained", { n: earn - last }));
+  ls.set(key, earn);
 }
 function paintProgress() { const el = $("#progress"); if (el && state.stats) el.replaceChildren(progressEl(state.stats)); }
 
@@ -2459,14 +2910,19 @@ function renderSky() {
       h("div", { class: "me" }, h("div", { html: avatarSvg(sky.avatar || myAv()) }),
         h("div", {}, h("h2", {}, t("collection")), h("div", { class: "muted small-t" }, t("howPoints")))),
       h("div", { id: "progress" }),
-      h("button", { class: "btn ghost", type: "button", onclick: () => openCollection(sky.id) }, "🎁 ", t("collection")),
+      h("button", { class: "btn ghost", type: "button", onclick: () => openCollection(sky.id) }, "🛍️ ", t("collection")),
       open ? null : h("button", { class: "btn ghost", type: "button", onclick: () => go(null, "write") }, t("homeWrite"))));
   } else {
     if (open) info.append(h("div", { class: "banner gold" }, "🌙", h("span", {}, t("openedVisitor", { n: sky.name }))), h("p", { class: "muted small-t" }, t("closed")));
     else {
       info.append(h("div", { class: "muted small-t", style: "margin-top:12px" }, t("opensIn")), countdownEl());
-      if (state.myMsg) info.append(h("div", { class: "banner teal" }, "✨", h("span", {}, t("canEdit"))),
-        h("button", { class: "btn ghost", type: "button", onclick: openDeposit }, t("editStar")));
+      const myStar = state.stars.find((x) => x.uid === api.uid), left = editLeft(myStar);
+      if (state.myMsg && left > 0) {
+        info.append(h("div", { class: "banner teal" }, "✨", h("span", {}, t("canEdit", { m: Math.max(1, Math.ceil(left / 60e3)) }))),
+          h("button", { class: "btn ghost", type: "button", onclick: openDeposit }, t("editStar")));
+        clearTimeout(state.editTimer); state.editTimer = setTimeout(() => { if (state.sky?.id === sky.id && !$("#sheetWrap.on")) renderSky(); }, Math.min(left, 60e3) + 500);
+      }
+      else if (state.myMsg) info.append(h("div", { class: "banner teal" }, "✨", h("span", {}, t("sentLocked"))));
       else if (devBlocked(sky.id)) info.append(h("div", { class: "banner teal" }, "📱", h("span", {}, t("deviceSelf", { n: cleanName(sky.name) }))));
       else parts.push(h("div", { class: "cta-bar" }, h("button", { class: "btn primary", type: "button", onclick: openDeposit }, t("ctaWrite", { n: cleanName(sky.name) }))));
       if (!devBlocked(sky.id)) info.append(h("button", { class: "btn ghost mystery-btn", type: "button", onclick: openMystery }, t("mysteryBtn")));
@@ -2490,12 +2946,12 @@ function placeStars(stars) {
   const sorted = [...stars].sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0)), placed = [];
   for (const s of sorted) {
     const r = seeded(state.id + s.uid); let best = null, bestD = -1;
-    for (let k = 0; k < 24; k++) {
+    for (let k = 0; k < 80; k++) {
       const x = 8 + r() * 84, y = 9 + r() * 60;
       if (x > 66 && y < 30) continue;                 // place pour la lune
       if (x < 24 && y > 56) continue;                 // place pour l'avatar
       const dmin = placed.reduce((m, p) => Math.min(m, Math.hypot(p.x - x, p.y - y)), 99);
-      if (dmin > 11) { best = { x, y }; break; }
+      if (dmin > (sorted.length > 20 ? 9 : 11)) { best = { x, y }; break; }
       if (dmin > bestD) { bestD = dmin; best = { x, y }; }
     }
     placed.push({ ...(best || { x: 50, y: 40 }), s });
@@ -2505,22 +2961,24 @@ function placeStars(stars) {
 function paintStars() {
   const layer = $("#stars"); if (!layer) return;
   const open = isOpen();
-  layer.replaceChildren(...placeStars(state.stars).map(({ x, y, s }) => {
+  const placed = placeStars(state.stars);
+  mountSkyDecor($("#sky"), placed, state.sky?.theme);
+  layer.replaceChildren(...placed.map(({ x, y, s }) => {
     const isMine = s.uid === api.uid, fresh = !state.seen.has(s.uid);
     state.seen.add(s.uid);
     const size = { wish: 28, doua: 26, memory: 24, thanks: 24 }[s.kind] || 26;
     return h("button", {
-      class: "star" + (isMine ? " mine" : "") + (s.anon ? " mystery" : "") + (open && state.owner ? " open" : "") + (fresh ? " fresh" : ""),
+      class: "star" + (isMine ? " mine" : "") + (s.anon ? " mystery" : "") + (open && state.owner ? " open" : "") + (fresh ? " fresh" : "") + starClass(s, placed.length),
       type: "button", style: `left:${x.toFixed(1)}%;top:${y.toFixed(1)}%;--s:${size}px;--dl:${(seeded(s.uid)() * 3).toFixed(2)}s`,
       "aria-label": s.anon ? t("mysterySealed") : t("sealed", { f: cleanName(s.from) }),
-      html: starSvg(s.color),
+      html: starInner(s, COLORS),
       onclick: () => onStar(s),
     });
   }));
 }
 function onStar(s) {
   if (isOpen() && state.owner) return openMessage(s.uid);
-  if (s.uid === api.uid && !isOpen()) return openDeposit();
+  if (s.uid === api.uid && !isOpen() && editLeft(s) > 0) return openDeposit();
   const av = s.av || DEFAULT_AV;
   const giveBack = h("div");
   const addGive = (sid) => { if (sid && state.owner && !mine().some((m) => m.id === sid))
@@ -2548,6 +3006,25 @@ function openDeposit() {
   const prev = state.myMsg || {};
   let kind = KINDS[prev.kind] ? prev.kind : "wish";
   const myStar = state.stars.find((s) => s.uid === api.uid);
+  const isEdit = !!state.myMsg;
+  if (isEdit && editLeft(myStar) <= 0) { renderSky(); return toast(t("editClosed")); }
+  // Étoiles spéciales : achetées à l'unité au moment d'écrire (seulement pour une nouvelle étoile)
+  let style = "", wallet = null;
+  const styleBox = h("div", { class: "styles" }), styleNote = h("div", { class: "muted small-t" });
+  const drawStyles = () => {
+    const p = wallet ? pts(wallet) : null;
+    styleBox.replaceChildren(
+      h("button", { class: "sopt", type: "button", "aria-pressed": String(!style), onclick: () => { style = ""; drawStyles(); } },
+        h("span", { class: "sprev", html: normalStarSvg(COLORS[color] || COLORS.gold) }), h("b", {}, t("classicStar")), h("small", {}, t("free"))),
+      ...SPECIAL_STARS.map((ss) => {
+        const short = p != null && p < ss.price;
+        return h("button", { class: "sopt" + (short ? " short" : ""), type: "button", "aria-pressed": String(style === ss.k),
+          onclick: () => { if (short) return toast(t("styleNeed", { k: ss.price - p })); style = ss.k; drawStyles(); } },
+          h("span", { class: "sprev", html: specialStarSvg(ss.k, COLORS[color] || COLORS.gold) }), h("b", {}, lang === "ar" ? ss.ar : ss.fr), h("small", {}, "⭐ " + ss.price));
+      }));
+    styleNote.textContent = p == null ? "…" : t("balance", { p: ptsWord(p) });
+  };
+  if (!isEdit) api.counts(mine()[0]?.id).then((st) => { wallet = st; if (styleBox.isConnected) drawStyles(); }).catch(() => { wallet = { r: 0, g: 0 }; drawStyles(); });
   let color = COLORS[myStar?.color] ? myStar.color : "gold";
   const fromIn = h("input", { maxlength: MAX_NAME, autocomplete: "given-name", placeholder: t("from") });
   fromIn.value = prev.from || mine()[0]?.name || ls.get("nujoum_from", "");
@@ -2559,8 +3036,8 @@ function openDeposit() {
   const drawKinds = () => kindBox.replaceChildren(...Object.keys(KINDS).map((k) =>
     h("button", { class: "chip", type: "button", "aria-pressed": String(k === kind), onclick: () => { kind = k; drawKinds(); } }, KINDS[k] + " " + t("kind_" + k))));
   const drawColors = () => colorBox.replaceChildren(...Object.keys(COLORS).map((c) =>
-    h("button", { class: "swatch", type: "button", "aria-label": c, "aria-pressed": String(c === color), html: starSvg(c), onclick: () => { color = c; drawColors(); } })));
-  drawKinds(); drawColors();
+    h("button", { class: "swatch", type: "button", "aria-label": c, "aria-pressed": String(c === color), html: normalStarSvg(COLORS[c]), onclick: () => { color = c; drawColors(); if (!isEdit) drawStyles(); } })));
+  drawKinds(); drawColors(); if (!isEdit) drawStyles();
   const err = h("div", { class: "err" });
   const btn = h("button", { class: "btn primary", type: "submit" }, state.myMsg ? t("save") : t("send"));
   [fromIn, textIn].forEach((el) => el.addEventListener("focus", () => setTimeout(() => el.scrollIntoView({ block: "center", behavior: "smooth" }), 350)));
@@ -2574,25 +3051,34 @@ function openDeposit() {
     if (isRude(text)) { err.textContent = t("filter"); return; }
     if (state.stars.some((s) => s.uid !== api.uid && !s.anon && norm(s.from) === norm(from))) { err.textContent = t("dupName", { n: from }); return; }
     const mine0 = state.stars.find((s) => s.uid === api.uid);
-    if (state.myMsg && mine0 && Date.now() - (mine0.createdAt || 0) < 21000) { err.textContent = t("waitEdit"); return; }
+    if (isEdit && editLeft(mine0) <= 0) { err.textContent = t("editClosed"); return; }
     btn.disabled = true; err.textContent = "";
-    const isNew = !state.myMsg, mySky = mine()[0]?.id || null, skyAtSubmit = state.sky.id, skyName = state.sky.name;
+    const isNew = !isEdit, mySky = mine()[0]?.id || null, skyAtSubmit = state.sky.id, skyName = state.sky.name;
     try {
       const before = isNew ? await api.counts(mySky).catch(() => null) : null;
-      await api.saveStar(skyAtSubmit, { from, kind, color, text, av: myAv(), sky: mySky || undefined });
+      const ss = isNew && style ? SPECIAL_STARS.find((x) => x.k === style) : null;
+      if (ss && (!before || pts(before) < ss.price)) { err.textContent = t("styleNeed", { k: ss.price - pts(before) }); btn.disabled = false; return; }
+      await api.saveStar(skyAtSubmit, { from, kind, color, text, av: myAv(), sky: mySky || undefined, edit: isEdit,
+        ...(ss ? { style: ss.k, price: ss.price, wallet: before } : {}) });
       ls.set("nujoum_from", from);
       if (state.sky?.id !== skyAtSubmit) return;                   // l'utilisateur a changé de page entre-temps
       state.myMsg = { from, kind, text };
       closeSheet(); renderSky(); window.scrollTo({ top: 0, behavior: "smooth" });
-      if (before) { const after = { r: before.r, g: before.g + 1 }; ls.set("nujoum_pts_" + (api.uid || "x"), pts(after)); setTimeout(() => afterSend(newlyUnlocked(pts(before), pts(after))), 1100); }
-      else toast(t("sent", { n: skyName }));
-    } catch (e2) { console.error(e2); err.textContent = isOpen() ? t("closed") : e2?.code === "permission-denied" ? t("blockedMsg") : errMsg(e2); btn.disabled = false; }
+      if (before) {
+        const after = { ...before, g: before.g + 1, spent: (before.spent || 0) + (ss ? ss.price : 0) };
+        ls.set("nujoum_earn_" + (api.uid || "x"), after.r + after.g);
+        setTimeout(() => afterSend(after, !!ss), 1100);
+      }
+      else toast(t("edited"));
+    } catch (e2) { console.error(e2); err.textContent = isOpen() ? t("closed") : e2?.code === "permission-denied" ? (isEdit ? t("editClosed") : t("blockedMsg")) : errMsg(e2); btn.disabled = false; }
   } },
     ls.get("nujoum_gpicked", false) ? null : [h("label", { class: "l" }, t("pickG")), genderPicker()],
     h("label", { class: "l" }, t("from")), fromIn,
     h("label", { class: "l" }, t("kindQ")), kindBox,
     h("label", { class: "l" }, t("color")), colorBox,
+    isEdit ? null : [h("label", { class: "l" }, t("starStyle")), styleBox, styleNote],
     h("label", { class: "l" }, t("message")), textIn, counter,
+    h("p", { class: "muted small-t" }, isEdit ? t("canEdit", { m: Math.max(1, Math.ceil(editLeft(myStar) / 60e3)) }) : t("editRule")),
     h("p", { class: "muted small-t" }, t("beKind")), err, btn);
   openSheet(state.myMsg ? t("editStar") : t("leaveStar"), form);
 }
@@ -2620,7 +3106,7 @@ async function openMystery() {
   const drawKinds = () => kindBox.replaceChildren(...Object.keys(KINDS).map((k) =>
     h("button", { class: "chip", type: "button", "aria-pressed": String(k === kind), onclick: () => { kind = k; drawKinds(); } }, KINDS[k] + " " + t("kind_" + k))));
   const drawColors = () => colorBox.replaceChildren(...Object.keys(COLORS).map((c) =>
-    h("button", { class: "swatch", type: "button", "aria-label": c, "aria-pressed": String(c === color), html: starSvg(c), onclick: () => { color = c; drawColors(); } })));
+    h("button", { class: "swatch", type: "button", "aria-label": c, "aria-pressed": String(c === color), html: normalStarSvg(COLORS[c]), onclick: () => { color = c; drawColors(); } })));
   drawKinds(); drawColors();
   const err = h("div", { class: "err" });
   const btn = h("button", { class: "btn primary", type: "submit" }, t("mysterySend"));
@@ -2632,7 +3118,6 @@ async function openMystery() {
     btn.disabled = true; err.textContent = "";
     try {
       await api.saveAnon(skyId, { kind, color, text });
-      ls.set("nujoum_pts_" + (api.uid || "x"), Math.max(0, p - ANON_COST));
       closeSheet(); toast(t("mysterySent", { n: state.sky?.name || "" })); if (state.sky?.id === skyId) renderSky();
     } catch (e2) { console.error(e2); err.textContent = isOpen() ? t("closed") : e2?.code === "permission-denied" ? t("mysteryUsed") : errMsg(e2); btn.disabled = false; }
   } },
@@ -2649,59 +3134,68 @@ function wearing(it) {
   for (const k of ["outfit", "acc", "eyes"]) { const i = CAT[k].indexOf(it); if (i >= 0) o[k] = i; }
   return avCode(o);
 }
-function giftLines(items) {
-  return items.map((it) => h("p", { style: "margin:0;font-weight:700" }, t("unlocked", { item: itemName(it, parseAv(myAv()).g === 0) })));
-}
-function afterSend(items) {
+function afterSend(st, spentNow) {
   const my = mine()[0];
-  const wear = items.find((it) => ["outfit", "acc", "eyes"].some((k) => CAT[k].includes(it)));
-  openSheet(t("afterSend"),
-    h("div", { class: "celebrate" }, h("div", { html: avatarSvg(wear ? wearing(wear) : myAv()) }),
-      h("p", { class: "muted", style: "margin:0" }, t("sent", { n: state.sky?.name || "" })), giftLines(items)),
-    items.length ? h("button", { class: "btn primary", type: "button", onclick: () => openCollection(my?.id || null, null, wear) }, t("tryNow")) : null,
-    h("button", { class: items.length ? "btn ghost" : "btn primary", type: "button", onclick: () => go(null, "write") }, t("writeAnother")),
+  openSheet(spentNow ? t("afterSendSpecial") : t("afterSend"),
+    h("div", { class: "celebrate" }, h("div", { html: avatarSvg(myAv()) }),
+      h("p", { class: "muted", style: "margin:0" }, t("sent", { n: state.sky?.name || "" })),
+      st ? h("p", { style: "margin:0;font-weight:700" }, t("balance", { p: ptsWord(pts(st)) })) : null),
+    h("button", { class: "btn primary", type: "button", onclick: () => openCollection(my?.id || null) }, t("goShop")),
+    h("button", { class: "btn ghost", type: "button", onclick: () => go(null, "write") }, t("writeAnother")),
     my ? h("button", { class: "btn ghost", type: "button", onclick: () => go(my.id) }, t("mySkyBtn"))
       : h("button", { class: "btn ghost", type: "button", onclick: () => go(null) }, "🌙 ", t("createOwn")));
 }
-function celebrate(items) {
-  if (!items || !items.length) return;
-  const wear = items.find((it) => ["outfit", "acc", "eyes"].some((k) => CAT[k].includes(it)));
-  openSheet(t("newUnlocks"),
-    h("div", { class: "celebrate" }, h("div", { html: avatarSvg(wear ? wearing(wear) : myAv()) }), giftLines(items)),
-    h("button", { class: "btn primary", type: "button", onclick: () => openCollection(mine()[0]?.id || null, null, wear) }, t("tryNow")));
-}
 
 /* Collection : avatar, badges, ciels */
-async function openCollection(skyId, onSaved, tryItem) {
+async function openCollection(skyId, onSaved, tryItem, startTab) {
   if (state.collLoading) return; state.collLoading = true;
   openSheet(t("collection"), h("div", { class: "spin" }));
-  const st = await api.counts(skyId).catch(() => ({ r: 0, g: 0 }));
+  const st = await api.counts(skyId || mine()[0]?.id || null).catch(() => ({ r: 0, g: 0, owned: [] }));
+  st.owned = st.owned || [];
   state.collLoading = false;
   const cur = parseAv(tryItem ? wearing(tryItem) : myAv());
   Object.assign(cur, withGender(cur, cur.g));       // une ancienne coiffure de l'autre genre est remplacée
   let theme = validTheme(skyId && state.sky?.id === skyId ? state.sky.theme : ls.get("nujoum_theme", "night"));
   let title = (skyId && state.sky?.id === skyId ? state.sky.title : null) ?? mine()[0]?.title ?? ls.get("nujoum_title", "");
-  let tab = tryItem ? (CAT.acc.includes(tryItem) ? "acc" : CAT.eyes.includes(tryItem) ? "eyes" : "outfit") : "g";
-  const lockMsg = (it) => toast(t("lockedToast", { k: it.need - pts(st), item: itemName(it, cur.g === 0) }));
-  const preview = h("div"), tabsBox = h("div", { class: "tabs" }), optsBox = h("div");
-  const paintPreview = () => { preview.innerHTML = avatarSvg(avCode(cur)); };
-  const tabs = ["g", "title", "skin", "hair", "eyes", "mouth", "outfit", "acc", "theme"];
+  let tab = startTab || (tryItem ? (CAT.acc.includes(tryItem) ? "acc" : CAT.eyes.includes(tryItem) ? "eyes" : "outfit") : "g");
+  const preview = h("div"), tabsBox = h("div", { class: "tabs" }), optsBox = h("div"), statBox = h("div", { style: "flex:1" }), basketBox = h("div");
+  const paintStats = () => statBox.replaceChildren(progressEl(st));
+  // Panier : objets choisis mais pas encore achetés
+  const basket = () => {
+    const out = [];
+    for (const k of ["eyes", "outfit", "acc"]) { const it = CAT[k][cur[k]]; if (it && !owns(st, k, it)) out.push({ key: itemKey(k, it), name: itemName(it, cur.g === 0), price: it.need }); }
+    const th = CAT.theme.find((x) => x.k === theme); if (th && !owns(st, "theme", th)) out.push({ key: itemKey("theme", th), name: itemName(th), price: th.need });
+    const ti = TITLES.find((x) => x.k === title); if (ti && !ti.special && !titleOk(ti, st)) out.push({ key: "title:" + ti.k, name: titleText(ti, avCode(cur)), price: ti.need });
+    return out;
+  };
+  const paintBasket = () => {
+    const b = basket(), total = b.reduce((n, x) => n + x.price, 0), p = pts(st);
+    basketBox.replaceChildren(...(b.length ? [h("div", { class: "basket" },
+      h("div", { class: "bhead" }, "🛍️ " + t("basket")),
+      b.map((x) => h("div", { class: "bline" }, h("span", {}, x.name), h("b", {}, "⭐ " + x.price))),
+      total > p ? h("div", { class: "bmiss" }, t("missing", { k: total - p })) : null)] : []));
+    saveBtn.textContent = b.length ? t("buySave", { n: total }) : t("save");
+    saveBtn.disabled = !!b.length && total > p;
+  };
+  const paintPreview = () => { preview.innerHTML = avatarSvg(avCode(cur)); paintBasket(); };
+  const tabs = ["g", "title", "skin", "hair", "eyes", "mouth", "outfit", "acc", "theme", "shop"];
   const drawTabs = () => tabsBox.replaceChildren(...tabs.map((k) =>
-    h("button", { class: "chip", type: "button", "aria-pressed": String(k === tab), onclick: () => { tab = k; drawTabs(); drawOpts(); } }, (k === "title" ? t("titleTab") : t("tab_" + k)) + (k === "acc" || k === "theme" || k === "title" ? " 🎁" : ""))));
+    h("button", { class: "chip", type: "button", "aria-pressed": String(k === tab), onclick: () => { tab = k; drawTabs(); drawOpts(); } },
+      (k === "title" ? t("titleTab") : t("tab_" + k)) + (["acc", "theme", "title", "outfit"].includes(k) ? " 🛍️" : k === "shop" ? " ✨" : ""))));
   const swatches = (key, pal) => h("div", { class: "swatch-row", style: "margin-top:14px" }, pal.map((c, i) => key === "oc" && cur.g === 0 && GIRL_OC.includes(i) ? null :
     h("button", { class: "opt", type: "button", style: `background:${c}`, "aria-label": c, "aria-pressed": String(cur[key] === i), onclick: () => { cur[key] = i; paintPreview(); drawOpts(); } })));
   const ORDER = { eyes: ["round", "dark", "sharp", "side", "raised", "soft", "shine", "sleepy", "happy", "wink", "stars"] };
   const order = (key) => (ORDER[key] ? ORDER[key].map((k) => CAT[key].findIndex((it) => it.k === k)).filter((i) => i >= 0) : CAT[key].map((_, i) => i));
+  const priceTag = (it, ok) => (ok ? null : "⭐ " + it.need);
   const grid = (key) => h("div", { class: "opts" }, order(key).map((i) => {
     const it = CAT[key][i];
     if (key === "hair" && !hairFor(cur.g, it.k)) return null;
-    const ok = isUnlocked(it, st);
+    const ok = owns(st, key, it);
     let test = { ...cur, [key]: i };
     if (key === "g") test = withGender(cur, i);
     if (key === "hair") test.hc = it.k === "hijab" ? Math.min(cur.hc, HIJABC.length - 1) : Math.min(cur.hc, HAIRC.length - 1);
-    return h("button", { class: "opt" + (ok ? "" : " locked"), type: "button", "data-need": ptsLabel(it.need), "aria-pressed": String(cur[key] === i),
+    return h("button", { class: "opt" + (ok ? "" : " locked"), type: "button", "data-need": priceTag(it, ok), "aria-pressed": String(cur[key] === i),
       onclick: () => {
-        if (!ok) return lockMsg(it);
         if (key === "g") { Object.assign(cur, withGender(cur, i)); ls.set("nujoum_gpicked", true); }
         else cur[key] = i;
         if (key === "hair") cur.hc = test.hc;
@@ -2724,25 +3218,39 @@ async function openCollection(skyId, onSaved, tryItem) {
           h("button", { class: "tpick", type: "button", "aria-pressed": String(!title), onclick: () => { title = ""; drawOpts(); } }, t("titleNone")),
           TITLES.map((ti) => {
             const ok = titleOk(ti, st);
-            const sub = ok ? null : ti.special ? (lang === "ar" ? ti.desc_ar : ti.desc_fr) : t("titleLocked", { k: ti.need - pts(st) });
+            const sub = ok ? null : ti.special ? "🔒 " + (lang === "ar" ? ti.desc_ar : ti.desc_fr) : "⭐ " + ti.need;
             return h("button", { class: "tpick" + (ok ? "" : " locked"), type: "button", "aria-pressed": String(title === ti.k),
-              onclick: () => { if (!ok) return toast(sub); title = ti.k; drawOpts(); } },
-              h("span", {}, titleText(ti, avCode(cur))), sub ? h("small", {}, "🔒 " + sub) : null);
+              onclick: () => { if (!ok && ti.special) return toast(sub.slice(3)); title = ti.k; drawOpts(); } },
+              h("span", {}, titleText(ti, avCode(cur))), sub ? h("small", {}, sub) : null);
           }))],
       theme: () => [h("div", { class: "opts", style: "grid-template-columns:repeat(2,minmax(0,1fr))" }, CAT.theme.map((it) => {
-        const ok = isUnlocked(it, st);
-        return h("button", { class: "opt" + (ok ? "" : " locked"), type: "button", "data-need": ptsLabel(it.need), "aria-pressed": String(theme === it.k),
-          onclick: () => { if (!ok) return lockMsg(it); theme = it.k; drawOpts(); } },
+        const ok = owns(st, "theme", it);
+        return h("button", { class: "opt" + (ok ? "" : " locked"), type: "button", "data-need": priceTag(it, ok), "aria-pressed": String(theme === it.k),
+          onclick: () => { theme = it.k; drawOpts(); } },
           h("div", { class: "sky t-" + it.k + " sky-opt", style: "min-height:0;border-radius:12px", html: skylineFor(it.k) }), itemName(it));
       }))],
+      shop: () => [h("p", { class: "muted small-t", style: "margin:12px 0 8px" }, t("shopStarsInfo")),
+        h("div", { class: "sstar-grid", html: SPECIAL_STARS.map((ss) => specialTile(ss.k, null, lang)).join("") },
+          h("div", { class: "sstar-tile" }, h("div", { class: "sstar-prev mystery-av" }, "🤫"), h("b", { class: "sstar-name" }, t("mystery")),
+            h("span", { class: "sstar-desc" }, t("mysteryShop")), h("span", { class: "sstar-price" }, ANON_COST + " ⭐"))),
+        h("button", { class: "btn ghost", type: "button", onclick: () => { closeSheet(); go(null, "write"); } }, t("homeWrite"))],
     };
     optsBox.replaceChildren(...views[tab]());
+    paintBasket();
   };
   const saveBtn = h("button", { class: "btn primary", type: "button", onclick: async () => {
     saveBtn.disabled = true;
-    const code = avCode(cur);
-    ls.set("nujoum_avatar", code); ls.set("nujoum_theme", theme); ls.set("nujoum_title", title);
     try {
+      const b = basket(), total = b.reduce((n, x) => n + x.price, 0);
+      if (b.length) {
+        if (!api.uid) { saveBtn.disabled = false; return toast(t("loginToBuy")); }
+        const fresh = await api.counts(skyId || mine()[0]?.id || null);
+        if (pts(fresh) < total) { Object.assign(st, fresh); paintStats(); paintBasket(); return toast(t("missing", { k: total - pts(fresh) })); }
+        await api.buy(b.map((x) => x.key), total);
+        st.owned = [...new Set([...(fresh.owned || []), ...b.map((x) => x.key)])]; st.spent = (fresh.spent || 0) + total; st.r = fresh.r; st.g = fresh.g;
+      }
+      const code = avCode(cur);
+      ls.set("nujoum_avatar", code); ls.set("nujoum_theme", theme); ls.set("nujoum_title", title);
       const target = skyId || mine()[0]?.id;
       if (target) {
         await api.updateSky(target, { avatar: code, theme, title });
@@ -2750,13 +3258,13 @@ async function openCollection(skyId, onSaved, tryItem) {
         if (mine()[0]?.id === target) setMySky({ ...mine()[0], avatar: code, theme, title });
         friendCache.delete(target);
       }
-      toast(t("saved")); closeSheet(); paintAcct(); onSaved ? onSaved() : render();
-    } catch (e) { console.error(e); toast(t("errGeneric")); saveBtn.disabled = false; }
+      toast(b.length ? t("bought") : t("saved")); closeSheet(); paintAcct(); onSaved ? onSaved() : render();
+    } catch (e) { console.error(e); toast(t("errGeneric")); paintBasket(); }
   } }, t("save"));
-  paintPreview(); drawTabs(); drawOpts();
+  paintStats(); paintPreview(); drawTabs(); drawOpts();
   openSheet(t("collection"),
-    h("div", { class: "editor-top" }, h("div", { class: "editor-row" }, preview, h("div", { style: "flex:1" }, progressEl(st))), tabsBox),
-    optsBox, h("div", { class: "save-bar" }, saveBtn),
+    h("div", { class: "editor-top" }, h("div", { class: "editor-row" }, preview, statBox), tabsBox),
+    optsBox, h("div", { class: "save-bar" }, basketBox, saveBtn),
     h("h2", { style: "margin-top:22px" }, t("badges")),
     h("div", { class: "badges" }, BADGES.map((b) => h("div", { class: "badge " + (b.ok(st) ? "on" : "off") }, h("b", {}, b.e), h("span", {}, lang === "ar" ? b.ar : b.fr)))),
     h("p", { class: "muted small-t" }, t("howPoints")));

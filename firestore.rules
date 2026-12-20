@@ -57,29 +57,34 @@ service cloud.firestore {
         && request.resource.data.text.size() >= 1 && request.resource.data.text.size() <= 400
         && request.resource.data.createdAt == request.time;
     }
-    // Pas plus d'une modification toutes les 20 secondes
-    function notTooFast() {
-      return request.time > resource.data.createdAt + duration.value(20, 's');
+    // Modification possible pendant 15 minutes après l'envoi ; la date d'envoi ne change pas
+    function editWindow() {
+      return request.resource.data.createdAt == resource.data.createdAt
+        && request.time < resource.data.createdAt + duration.value(15, 'm');
     }
-    function validStar() {
-      return request.resource.data.keys().hasOnly(['from', 'kind', 'color', 'av', 'sky', 'createdAt'])
+    function validStyle(d) {
+      return !('style' in d) || d.style in ['comet', 'khatam', 'heart', 'lantern', 'crescent', 'galaxy'];
+    }
+    function validStarBody() {
+      return request.resource.data.keys().hasOnly(['from', 'kind', 'color', 'av', 'sky', 'style', 'createdAt'])
+        && validStyle(request.resource.data)
         && (!('sky' in request.resource.data) || (request.resource.data.sky is string
             && request.resource.data.sky.matches('^[a-z0-9]{6}$') && isOwner(request.resource.data.sky)))
         && validName(request.resource.data.from)
         && validKind(request.resource.data.kind)
         && validColor(request.resource.data.color)
-        && validAv(request.resource.data.get('av', ''))
-        && request.resource.data.createdAt == request.time;
+        && validAv(request.resource.data.get('av', ''));
     }
-    function validMessage() {
+    function validStar() { return validStarBody() && request.resource.data.createdAt == request.time; }
+    function validMessageBody() {
       return request.resource.data.keys().hasOnly(['from', 'kind', 'text', 'createdAt'])
         && validName(request.resource.data.from)
         && validKind(request.resource.data.kind)
         && request.resource.data.text is string
         && request.resource.data.text.size() >= 1
-        && request.resource.data.text.size() <= 400
-        && request.resource.data.createdAt == request.time;
+        && request.resource.data.text.size() <= 400;
     }
+    function validMessage() { return validMessageBody() && request.resource.data.createdAt == request.time; }
 
     // Compte : retient le ciel de chaque personne. Créé une seule fois, jamais modifié.
     // Lisible par tous : il ne contient que l'identifiant du ciel (pour « Lui rendre une étoile »).
@@ -130,7 +135,8 @@ service cloud.firestore {
             && existsAfter(/databases/$(database)/documents/skies/$(skyId)/messages/$(uid)))
           || (canWriteAnon(skyId, uid) && validAnonStar()
             && existsAfter(/databases/$(database)/documents/skies/$(skyId)/messages/$(uid)));
-        allow update: if canWriteOwn(skyId, uid) && validStar() && notTooFast();
+        allow update: if canWriteOwn(skyId, uid) && validStarBody() && editWindow()
+          && request.resource.data.get('style', '') == resource.data.get('style', '');
         allow delete: if canDelete(skyId, uid);
       }
 
@@ -149,7 +155,7 @@ service cloud.firestore {
             && existsAfter(/databases/$(database)/documents/skies/$(skyId)/stars/$(uid)))
           || (canWriteAnon(skyId, uid) && validAnonMessage()
             && existsAfter(/databases/$(database)/documents/skies/$(skyId)/stars/$(uid)));
-        allow update: if canWriteOwn(skyId, uid) && validMessage() && notTooFast();
+        allow update: if canWriteOwn(skyId, uid) && validMessageBody() && editWindow();
         allow delete: if canDelete(skyId, uid);
       }
     }
@@ -218,15 +224,27 @@ service cloud.firestore {
       }
     }
 
-    // Étoiles envoyées par chaque compte (pour les points et les badges)
+    // Données privées : étoile mystère (une seule par compte) et porte-monnaie de la boutique
+    function validWallet(d) {
+      return d.keys().hasOnly(['owned', 'spent', 'at'])
+        && d.owned is list && d.owned.size() <= 200
+        && d.spent is int && d.spent >= 0 && d.spent <= 100000
+        && d.at == request.time;
+    }
     match /users/{uid}/private/{docId} {
       allow get: if signedIn() && me() == uid;
-      allow create: if signedIn() && me() == uid && docId == 'anon'
-        && request.resource.data.keys().hasOnly(['sky', 'aid', 'createdAt'])
-        && request.resource.data.createdAt == request.time
-        && request.resource.data.sky is string && request.resource.data.aid is string
-        && getAfter(/databases/$(database)/documents/skies/$(request.resource.data.sky)/stars/$(request.resource.data.aid)).data.anon == true;
-      allow update, delete: if false;
+      allow create: if signedIn() && me() == uid && (
+          (docId == 'anon'
+            && request.resource.data.keys().hasOnly(['sky', 'aid', 'createdAt'])
+            && request.resource.data.createdAt == request.time
+            && request.resource.data.sky is string && request.resource.data.aid is string
+            && getAfter(/databases/$(database)/documents/skies/$(request.resource.data.sky)/stars/$(request.resource.data.aid)).data.anon == true)
+          || (docId == 'wallet' && validWallet(request.resource.data)));
+      // Le porte-monnaie ne fait que grandir : on ne rend pas d'objet et les points dépensés ne reviennent pas
+      allow update: if signedIn() && me() == uid && docId == 'wallet' && validWallet(request.resource.data)
+        && request.resource.data.spent >= resource.data.spent
+        && request.resource.data.owned.hasAll(resource.data.owned);
+      allow delete: if false;
     }
 
     match /users/{uid}/given/{skyId} {
