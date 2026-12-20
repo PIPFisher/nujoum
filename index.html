@@ -19,14 +19,14 @@
 <meta name="claude:search" content="Un ciel de nuit marocain où des amis déposent des étoiles avec un message, ouvertes le 31 décembre à minuit. On crée son ciel, on partage le lien, et chacun choisit un vœu, une dou'a, un souvenir ou un merci. Ciel étoilé, croissant de lune et silhouette de médina avec minaret. Livre d'or à capsule temporelle, bilingue français et arabe.">
 <meta name="description" content="Dépose une étoile et un message dans mon ciel. Les étoiles s'ouvrent le 31 décembre à minuit.">
 <!-- Aperçu WhatsApp : remplace SITE_URL par l'adresse du site (voir README) -->
-<meta property="og:title" content="Nujoum · Dépose une étoile dans mon ciel ✨">
-<meta property="og:description" content="Laisse-moi un vœu, une dou'a ou un souvenir. Les étoiles s'ouvrent le 31 décembre à minuit 🌙">
-<meta property="og:image" content="https://nujoum-2027.vercel.app/og-image.png">
+<meta property="og:title" content="Nujoum · نجوم ✨ Dépose une étoile dans mon ciel · اترك نجمة في سمائي">
+<meta property="og:description" content="Laisse-moi un vœu, une dou'a ou un souvenir 🌙 اترك لي أمنية أو دعاء أو ذكرى. Les étoiles s'ouvrent le 31 décembre à minuit · تُفتح النجوم ليلة 31 ديسمبر">
+<meta property="og:image" content="https://nujoum-2027.vercel.app/og-image.png?v=2">
 <meta property="og:url" content="https://nujoum-2027.vercel.app/">
 <link rel="canonical" href="https://nujoum-2027.vercel.app/">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Un ciel de nuit marocain rempli d'étoiles">
+<meta property="og:image:alt" content="Un ciel de nuit marocain rempli d’étoiles · سماء ليل مغربية مليئة بالنجوم">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="fr_FR">
 <meta name="twitter:card" content="summary_large_image">
@@ -804,7 +804,7 @@ const T = {
     errGeneric: "عذراً، لم تنجح العملية. تحقق من الاتصال وأعد المحاولة.", offline: "تعذّر الاتصال. أعد المحاولة بعد قليل.",
     retry: "أعد المحاولة",
     demoBanner: "معاينة: تبقى النجوم على هذا الجهاز فقط.", demoFuture: "شاهد يوم 1 يناير", demoNow: "عُد إلى اليوم",
-    waText: "اترك لي نجمة ✨ ستُفتح ليلة 31 ديسمبر عند منتصف الليل 🌙 رمز سمائي على Nujoum: {code} {url}",
+    waText: "اترك لي نجمة ✨ ستُفتح ليلة 31 ديسمبر عند منتصف الليل 🌙 رمز سمائي على نجوم: {code} {url}",
     foot: "سنة سعيدة مليئة بالبركة إن شاء الله 🌙",
     you: "أنت", nameNeeded: "اكتب اسمك.",
     collection: "مجموعتي", myAvatar: "أفاتاري", edit: "تخصيص", save: "حفظ", saved: "تم حفظ الأفاتار ✨",
@@ -830,7 +830,7 @@ const T = {
     keepText: "إذا غيّرت الهاتف أو المتصفح، فهذا الرمز هو الطريقة الوحيدة لاسترجاع سمائك وقراءة رسائلك ليلة 31 ديسمبر. أرسله لنفسك الآن (أو لأحد والديك) أو خذ لقطة شاشة.",
     sendMeCode: "📩 أرسل رمزي لنفسي على واتساب",
     keepDone: "حسناً، احتفظت به",
-    waSelf: "رمزي السري في Nujoum (لا أعطيه لأحد): {code} — سمائي: {url}",
+    waSelf: "رمزي السري في نجوم (لا أعطيه لأحد): {code} — سمائي: {url}",
     almostTime: "بضع ثوانٍ فقط… 🌙 أعد المحاولة بعد قليل.",
     deleteStar: "🗑️ إزالة من سمائي",
     starDeleted: "أُزيلت النجمة من سمائك",
@@ -989,8 +989,8 @@ Object.assign(T.ar, {
   about4: "مفاجأة عند منتصف الليل", about4d: "لا أحد يستطيع قراءتها قبل 31 ديسمبر عند منتصف الليل، ولا حتى أنت.",
   about5: "اربح النقاط", about5d: "كل نجمة تصلك = 1 ⭐، وكل تبادل = 2 ⭐ لكل واحد، و3 ⭐ هدية للبداية. بها ترسل قلوباً وتزيّن شخصيتك وتفتح ألقاباً.",
   aboutShareLbl: "لتشرحه لأصدقائك:", aboutCopy: "انسخ الشرح", aboutCopied: "تم نسخ الشرح",
-  aboutText: "🌙 نجوم: سماء نجوم لرأس السنة.\n1. أنشئ سماءك (حساب Google، دقيقة واحدة)\n2. أرسل رمزك لأصدقائك\n3. يكتبون لك نجوماً سرّية\n4. تُفتح كلها ليلة 31 ديسمبر عند منتصف الليل 🎆", inviteBtn: "📨 ادعُ أصدقاءك لإنشاء سمائهم", inviteNote: "هذا الرابط يفتح Nujoum بدون سمائك: كل واحد ينشئ سماءه.",
-  inviteText: "أنشئ سماء نجومك على Nujoum ✨ يترك فيها أصدقاؤك رسائل تُفتح ليلة 31 ديسمبر عند منتصف الليل 🌙",
+  aboutText: "🌙 نجوم: سماء نجوم لرأس السنة.\n1. أنشئ سماءك (حساب Google، دقيقة واحدة)\n2. أرسل رمزك لأصدقائك\n3. يكتبون لك نجوماً سرّية\n4. تُفتح كلها ليلة 31 ديسمبر عند منتصف الليل 🎆", inviteBtn: "📨 ادعُ أصدقاءك لإنشاء سمائهم", inviteNote: "هذا الرابط يفتح نجوم بدون سمائك: كل واحد ينشئ سماءه.",
+  inviteText: "أنشئ سماء نجومك على نجوم ✨ يترك فيها أصدقاؤك رسائل تُفتح ليلة 31 ديسمبر عند منتصف الليل 🌙",
   md_r: "النجوم المُستلَمة: {n}", md_r1: "أول نجمة تصلك", md_m: "التبادلات: {n}", md_m1: "أول تبادل", md_g: "النجوم المُرسَلة: {n}", md_g1: "أول نجمة ترسلها",
   hide: "إزالة من سمائي", confirmHide: "إزالة هذه النجمة؟ ستحتفظ بنقاطك.", hidden: "أُزيلت النجمة من سمائك",
 });
@@ -1039,7 +1039,7 @@ Object.assign(T.fr, {
 });
 Object.assign(T.ar, {
   waText: "اترك لي نجمة ✨ ستُفتح ليلة 31 ديسمبر عند منتصف الليل 🌙\n👉 افتح {url}\n👉 أنشئ سماءك (مجاناً، دقيقة واحدة)\n👉 اكتب رمزي: \u2066{code}\u2069",
-  copy: "انسخ الرسالة", copiedMsg: "تم نسخ الرسالة ✨ ألصقها لأصدقائك", myCodeLine: "رمزي على Nujoum: \u2066{code}\u2069",
+  copy: "انسخ الرسالة", copiedMsg: "تم نسخ الرسالة ✨ ألصقها لأصدقائك", myCodeLine: "رمزي على نجوم: \u2066{code}\u2069",
   specialsBtn: "🌟 نجوم خاصة", specialsTitle: "نجوم خاصة 🌟",
   specialsIntro: "اجعل نجمتك مميّزة! عندما تكتب لصديق، اخترها في «نوع النجمة»: يُخصم ثمنها تلقائياً من نقاطك.",
   specialsIntro_f: "اجعلي نجمتك مميّزة! عندما تكتبين لصديقة، اختاريها في «نوع النجمة»: يُخصم ثمنها تلقائياً من نقاطك.",
@@ -1050,6 +1050,7 @@ T.fr.chatHint = "💬 La discussion s'ouvre quand vous vous êtes écrit une ét
 T.ar.chatHint = "💬 تُفتح الدردشة عندما يكتب كل واحد منكما نجمة للآخر.";
 const USER_F = new Set(["specialsIntro", "specialsWrite", "shopHint", "loginToBuy", "shopStarsInfo", "storageBlocked", "netFailed", "popupBlocked", "authFailed", "typeMsg", "needSky", "msgFiltered", "blockConfirm", "tooFast", "safetyNote", "titlePick"]);   // accord avec l'utilisateur (arabe)
 const KINDS = { wish: "✨", doua: "🤲", memory: "📸", thanks: "💛" };
+const COLOR_NAMES = { fr: { gold: "Doré", silver: "Argenté", rose: "Rose", turquoise: "Turquoise", mint: "Menthe" }, ar: { gold: "ذهبي", silver: "فضي", rose: "وردي", turquoise: "فيروزي", mint: "نعناعي" } };
 const COLORS = { gold: "#f6c453", silver: "#dfe6f5", rose: "#f39ac0", turquoise: "#46d1c9", mint: "#9be7a5" };
 const MAX_NAME = 24, MAX_TEXT = 400;
 
@@ -2392,6 +2393,8 @@ function applyLang() {
   $("#lang").setAttribute("aria-label", lang === "ar" ? "Français" : "العربية");
   $("#foot").textContent = t("foot");
   $("#brand span").textContent = lang === "ar" ? "نجوم" : "Nujoum";
+  document.title = lang === "ar" ? "نجوم · سماء نجومي" : "Nujoum · Mon ciel étoilé";
+  $("#chatBtn").setAttribute("aria-label", t("chats"));
 }
 $("#lang").onclick = () => { lang = lang === "ar" ? "fr" : "ar"; ls.set("nujoum_lang", lang); applyLang(); closeSheet(); state.chatView ? mount() : render(); paintAcct(); };
 $("#brand").onclick = () => go(null);
@@ -3432,7 +3435,7 @@ function openDeposit() {
   const drawKinds = () => kindBox.replaceChildren(...Object.keys(KINDS).map((k) =>
     h("button", { class: "chip", type: "button", "aria-pressed": String(k === kind), onclick: () => { kind = k; drawKinds(); } }, KINDS[k] + " " + t("kind_" + k))));
   const drawColors = () => colorBox.replaceChildren(...Object.keys(COLORS).map((c) =>
-    h("button", { class: "swatch", type: "button", "aria-label": c, "aria-pressed": String(c === color), html: normalStarSvg(COLORS[c]), onclick: () => { color = c; drawColors(); if (!isEdit) drawStyles(); } })));
+    h("button", { class: "swatch", type: "button", "aria-label": COLOR_NAMES[lang][c], "aria-pressed": String(c === color), html: normalStarSvg(COLORS[c]), onclick: () => { color = c; drawColors(); if (!isEdit) drawStyles(); } })));
   drawKinds(); drawColors(); if (!isEdit) drawStyles();
   const err = h("div", { class: "err" });
   const btn = h("button", { class: "btn primary", type: "submit" }, state.myMsg ? t("save") : t("send"));
@@ -3502,7 +3505,7 @@ async function openMystery() {
   const drawKinds = () => kindBox.replaceChildren(...Object.keys(KINDS).map((k) =>
     h("button", { class: "chip", type: "button", "aria-pressed": String(k === kind), onclick: () => { kind = k; drawKinds(); } }, KINDS[k] + " " + t("kind_" + k))));
   const drawColors = () => colorBox.replaceChildren(...Object.keys(COLORS).map((c) =>
-    h("button", { class: "swatch", type: "button", "aria-label": c, "aria-pressed": String(c === color), html: normalStarSvg(COLORS[c]), onclick: () => { color = c; drawColors(); } })));
+    h("button", { class: "swatch", type: "button", "aria-label": COLOR_NAMES[lang][c], "aria-pressed": String(c === color), html: normalStarSvg(COLORS[c]), onclick: () => { color = c; drawColors(); } })));
   drawKinds(); drawColors();
   const err = h("div", { class: "err" });
   const btn = h("button", { class: "btn primary", type: "submit" }, t("mysterySend"));
@@ -3581,7 +3584,7 @@ async function openCollection(skyId, onSaved, tryItem, startTab) {
     h("button", { class: "chip", type: "button", "aria-pressed": String(k === tab), onclick: () => { tab = k; drawTabs(); drawOpts(); } },
       (k === "title" ? t("titleTab") : t("tab_" + k)) + (["acc", "theme", "title", "outfit"].includes(k) ? " 🛍️" : k === "shop" ? " ✨" : ""))));
   const swatches = (key, pal) => h("div", { class: "swatch-row", style: "margin-top:14px" }, pal.map((c, i) => key === "oc" && cur.g === 0 && GIRL_OC.includes(i) ? null :
-    h("button", { class: "opt", type: "button", style: `background:${c}`, "aria-label": c, "aria-pressed": String(cur[key] === i), onclick: () => { cur[key] = i; paintPreview(); drawOpts(); } })));
+    h("button", { class: "opt", type: "button", style: `background:${c}`, "aria-label": (lang === "ar" ? "لون " : "Couleur ") + (i + 1), "aria-pressed": String(cur[key] === i), onclick: () => { cur[key] = i; paintPreview(); drawOpts(); } })));
   const ORDER = { eyes: ["round", "dark", "sharp", "side", "raised", "soft", "shine", "sleepy", "happy", "wink", "stars"] };
   const order = (key) => (ORDER[key] ? ORDER[key].map((k) => CAT[key].findIndex((it) => it.k === k)).filter((i) => i >= 0) : CAT[key].map((_, i) => i));
   const priceTag = (it, ok) => (ok ? null : !rankOk(it, st) ? "🔒 " + rankNm(rankAt(it.rank)) : "⭐ " + it.need);
