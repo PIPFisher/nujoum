@@ -670,12 +670,12 @@ const T = {
     collection: "Ma collection", myAvatar: "Mon avatar", edit: "Personnaliser", save: "Enregistrer", saved: "Avatar enregistré ✨",
     received: "reçues", given: "envoyées", points: "points",
     nextReward: "Prochaine récompense : {item} à {n} pts", allUnlocked: "Tu as tout débloqué, bravo !",
-    howPoints: "Étoile reçue = 2 ⭐ · Échange avec un ami = +1 ⭐ chacun",
+    howPoints: "Étoile reçue = 1 ⭐ · Échange avec un ami = 2 ⭐ chacun",
     unlocked: "🎁 Nouveau cadeau : {item} !", newUnlocks: "Nouvelles récompenses !",
     badges: "Badges", needPts: "{n} pts",
     tab_g: "Fille / Garçon", tab_skin: "Peau", tab_hair: "Cheveux", tab_eyes: "Yeux", tab_mouth: "Bouche", tab_outfit: "Tenue", tab_acc: "Accessoire", tab_theme: "Ciel",
     dupName: "Une étoile signée {n} est déjà dans ce ciel. Si ce n'est pas toi, ajoute l'initiale de ton nom (ex. {n} B.).",
-    goMySky: "Ouvrir mon ciel", writeFriends: "Chaque étoile reçue = 2 ⭐. Écris à tes amis : quand ils te répondent, c'est +1 ⭐ chacun !",
+    goMySky: "Ouvrir mon ciel", writeFriends: "Chaque étoile reçue = 1 ⭐. Quand un ami et toi vous écrivez tous les deux, c'est 2 ⭐ chacun !",
     ownNoStar: "C'est ton ciel : ce sont tes amis qui y déposent les étoiles.",
     skyCode: "Ton code à partager", skyCodeHelp: "Tes amis peuvent taper ce code dans Nujoum pour t'écrire.",
     writeTo: "Écrire à un ami ✍️", writeToHelp: "Demande son code à ton ami (ex. ABC-DEF) et tape-le ici.", openSky: "Ouvrir son ciel",
@@ -809,12 +809,12 @@ const T = {
     collection: "مجموعتي", myAvatar: "أفاتاري", edit: "تخصيص", save: "حفظ", saved: "تم حفظ الأفاتار ✨",
     received: "مُستلَمة", given: "مُرسَلة", points: "نقاط",
     nextReward: "المكافأة القادمة: {item} عند {n} ⭐", allUnlocked: "فتحت كل شيء، أحسنت!",
-    howPoints: "نجمة تصلك = 2 ⭐ · تبادل مع صديق = نقطة ⭐ إضافية لكلٍّ منكما",
+    howPoints: "نجمة تصلك = 1 ⭐ · تبادل مع صديق = 2 ⭐ لكلٍّ منكما",
     unlocked: "🎁 هدية جديدة: {item}!", newUnlocks: "مكافآت جديدة!",
     badges: "الأوسمة", needPts: "{n} نقطة",
     tab_g: "بنت / ولد", tab_skin: "البشرة", tab_hair: "الشعر", tab_eyes: "العيون", tab_mouth: "الفم", tab_outfit: "اللباس", tab_acc: "الإكسسوارات", tab_theme: "السماء",
     dupName: "توجد نجمة باسم {n} في هذه السماء. إن لم تكن نجمتك، أضف الحرف الأول من اسم عائلتك.",
-    goMySky: "افتح سمائي", writeFriends: "كل نجمة تصلك = 2 ⭐. اكتب لأصدقائك: وعندما يردّون، +1 ⭐ لكل واحد!",
+    goMySky: "افتح سمائي", writeFriends: "كل نجمة تصلك = 1 ⭐. وعندما تتبادل النجوم مع صديق، 2 ⭐ لكل واحد!",
     ownNoStar: "هذه سماؤك: النجوم فيها تأتي من أصدقائك.",
     skyCode: "رمزك للمشاركة", skyCodeHelp: "يمكن لأصدقائك كتابة هذا الرمز في «نجوم» ليكتبوا لك.",
     writeTo: "اكتب لصديق ✍️", writeToHelp: "اكتب رمز سماء صديقك (مثلاً ABC-DEF) أو الصق الرابط.", openSky: "افتح السماء",
@@ -934,19 +934,19 @@ T.fr.chatLocked = "Pour discuter, il faut que chacun ait écrit une étoile à l
 T.ar.chatLocked = "للدردشة، يجب أن يكتب كل واحد منكما نجمة للآخر. ردّ له نجمته ✨";
 Object.assign(T.fr, {
   mystery: "Étoile mystère", mysteryBtn: "✨ Envoyer une étoile mystère", mysteryTitle: "✨ Étoile mystère",
-  mysteryInfo: "Ton prénom restera secret, même après minuit. Tu as droit à une seule étoile mystère, et elle coûte 5 ⭐ de tes points.",
+  mysteryInfo: "Ton prénom restera secret, même après minuit. Tu as droit à une seule étoile mystère, et elle coûte 3 ⭐ de tes points.",
   mysteryRule: "Le filtre anti-insultes s'applique, et ton ami peut la supprimer.",
-  mysterySend: "Envoyer en mystère (−5 ⭐)", mysteryUsed: "Tu as déjà utilisé ton étoile mystère.",
-  mysteryNeed: "Il te faut 5 ⭐ pour envoyer une étoile mystère (tu en as {p}).", mysterySent: "Ton étoile mystère brille dans le ciel de {n} ✨",
+  mysterySend: "Envoyer en mystère (−3 ⭐)", mysteryUsed: "Tu as déjà utilisé ton étoile mystère.",
+  mysteryNeed: "Il te faut 3 ⭐ pour envoyer une étoile mystère (tu en as {p}).", mysterySent: "Ton étoile mystère brille dans le ciel de {n} ✨",
   mysterySealed: "Une étoile mystère… Personne ne saura qui l'a écrite. Elle s'ouvrira le 31 décembre à minuit.",
   mysteryOpened: "Une étoile mystère : son auteur restera un secret 🤫",
 });
 Object.assign(T.ar, {
   mystery: "نجمة غامضة", mysteryBtn: "✨ أرسل نجمة غامضة", mysteryTitle: "✨ نجمة غامضة",
-  mysteryInfo: "سيبقى اسمك سراً حتى بعد منتصف الليل. لديك نجمة غامضة واحدة فقط، وتكلّف 5 ⭐ من نقاطك.",
+  mysteryInfo: "سيبقى اسمك سراً حتى بعد منتصف الليل. لديك نجمة غامضة واحدة فقط، وتكلّف 3 ⭐ من نقاطك.",
   mysteryRule: "مرشّح الكلمات المسيئة يعمل، ويمكن لصديقك حذفها.",
-  mysterySend: "أرسلها سراً (−5 ⭐)", mysteryUsed: "لقد استعملت نجمتك الغامضة من قبل.",
-  mysteryNeed: "تحتاج إلى 5 ⭐ لإرسال نجمة غامضة (لديك {p}).", mysterySent: "نجمتك الغامضة تلمع في سماء {n} ✨",
+  mysterySend: "أرسلها سراً (−3 ⭐)", mysteryUsed: "لقد استعملت نجمتك الغامضة من قبل.",
+  mysteryNeed: "تحتاج إلى 3 ⭐ لإرسال نجمة غامضة (لديك {p}).", mysterySent: "نجمتك الغامضة تلمع في سماء {n} ✨",
   mysterySealed: "نجمة غامضة… لن يعرف أحد من كتبها. ستُفتح ليلة رأس السنة عند منتصف الليل.",
   mysteryOpened: "نجمة غامضة: سيبقى كاتبها سراً 🤫",
 });
@@ -954,19 +954,19 @@ T.fr.chatEmpty = "Pas encore de discussion. Quand un ami et toi vous êtes écri
 T.ar.chatEmpty = "لا توجد محادثات بعد. عندما يكتب كل واحد منكما نجمة للآخر، اضغط على 💬 بجانب اسم صديقك.";
 T.fr.nextReward = "Prochaine récompense : {item} à {n} ⭐";
 Object.assign(T.fr, {
-  howPoints: "Étoile reçue = 2 ⭐ · Échange avec un ami (chacun écrit dans le ciel de l'autre) = +1 ⭐ chacun. Envoyer sans retour ne rapporte rien.",
+  howPoints: "Étoile reçue = 1 ⭐ · Échange avec un ami (chacun écrit dans le ciel de l'autre) = 2 ⭐ chacun. 3 ⭐ offertes pour commencer.",
   badges: "Médailles", swap1: "échange", swaps: "échanges",
   rankIs: "Rang : {n}", rankNext: "Encore {k} étoiles reçues pour devenir {n}", rankNext1: "Encore 1 étoile reçue pour devenir {n}", rankTop: "Rang maximum 👑",
   rankNeed: "Réservé au rang {n} ({k} étoiles reçues)",
-  mutualGain: "Échange d'étoiles avec {n} ! +1 ⭐ pour toi et pour {n}",
-  myPts: "Mes points : {n}",
+  mutualGain: "Échange d'étoiles avec {n} ! 2 ⭐ pour toi et 2 ⭐ pour {n}",
+  myPts: "Mes points : {n}", styleFail: "L'étoile spéciale n'a pas pu être payée. Réessaie, ou choisis l'étoile classique.",
   aboutLink: "❓ C'est quoi Nujoum ?", aboutTitle: "C'est quoi Nujoum ? 🌙",
   aboutIntro: "Un ciel d'étoiles pour le Nouvel An. Tes amis y déposent des messages secrets, et tout s'ouvre le 31 décembre à minuit.",
   about1: "Crée ton ciel", about1d: "Avec ton compte Google, en une minute.",
   about2: "Partage ton code", about2d: "Sur WhatsApp ou en le donnant à tes amis (ex. ABC-DEF).",
   about3: "Reçois des étoiles", about3d: "Un vœu, une dou'a, un souvenir ou un merci.",
   about4: "Surprise à minuit", about4d: "Personne ne peut les lire avant le 31 décembre à minuit, même toi.",
-  about5: "Gagne des points", about5d: "Étoile reçue = 2 ⭐, échange = +1 ⭐ chacun. Avec, tu habilles ton avatar et tu débloques des titres.",
+  about5: "Gagne des points", about5d: "Étoile reçue = 1 ⭐, échange = 2 ⭐ chacun, et 3 ⭐ offertes. Avec, tu envoies des cœurs, tu habilles ton avatar et tu débloques des titres.",
   aboutShareLbl: "Pour l'expliquer à tes amis :", aboutCopy: "Copier l'explication", aboutCopied: "Explication copiée",
   aboutText: "🌙 Nujoum, c'est un ciel d'étoiles pour le Nouvel An.\n1. Crée ton ciel (compte Google, 1 minute)\n2. Envoie ton code à tes amis\n3. Ils t'écrivent des étoiles secrètes\n4. Tout s'ouvre le 31 décembre à minuit 🎆", inviteBtn: "📨 Inviter à créer son ciel", inviteNote: "Ce lien ouvre Nujoum sans ton ciel : chacun crée le sien.",
   inviteText: "Crée ton ciel d'étoiles Nujoum ✨ Tes amis y déposent des messages qui s'ouvrent le 31 décembre à minuit 🌙",
@@ -974,19 +974,19 @@ Object.assign(T.fr, {
   hide: "Retirer de mon ciel", confirmHide: "Retirer cette étoile ? Tu gardes tes points.", hidden: "Étoile retirée de ton ciel",
 });
 Object.assign(T.ar, {
-  howPoints: "نجمة تصلك = 2 ⭐ · تبادل مع صديق (كلٌّ يكتب في سماء الآخر) = ⁦+1⁩ ⭐ لكلٍّ منكما. الإرسال دون ردّ لا يربح شيئاً.",
+  howPoints: "نجمة تصلك = 1 ⭐ · تبادل مع صديق (كلٌّ يكتب في سماء الآخر) = 2 ⭐ لكلٍّ منكما. 3 ⭐ هدية للبداية.",
   badges: "الميداليات", swap1: "تبادل", swaps: "تبادلات",
   rankIs: "الرتبة: {n}", rankNext: "بقي {k} نجوم مُستلَمة لتصل إلى {n}", rankNext1: "بقيت نجمة واحدة لتصل إلى {n}", rankTop: "أعلى رتبة 👑",
   rankNeed: "مخصّص لرتبة {n} ({k} نجمة مُستلَمة)",
-  mutualGain: "تبادل نجوم مع {n}! ⁦+1⁩ ⭐ لك ولـ{n}",
-  myPts: "نقاطي: {n}",
+  mutualGain: "تبادل نجوم مع {n}! 2 ⭐ لك و2 ⭐ لـ{n}",
+  myPts: "نقاطي: {n}", styleFail: "لم يتم دفع ثمن النجمة الخاصة. أعد المحاولة أو اختر النجمة العادية.",
   aboutLink: "❓ ما هو نجوم؟", aboutTitle: "ما هو نجوم؟ 🌙",
   aboutIntro: "سماء نجوم لرأس السنة. يترك فيها أصدقاؤك رسائل سرّية، وتُفتح كلها ليلة 31 ديسمبر عند منتصف الليل.",
   about1: "أنشئ سماءك", about1d: "بحساب Google، في دقيقة واحدة.",
   about2: "شارك رمزك", about2d: "عبر واتساب أو بإعطائه لأصدقائك (مثل ⁦ABC‑DEF⁩).",
   about3: "استقبل النجوم", about3d: "أمنية، دعاء، ذكرى أو كلمة شكر.",
   about4: "مفاجأة عند منتصف الليل", about4d: "لا أحد يستطيع قراءتها قبل 31 ديسمبر عند منتصف الليل، ولا حتى أنت.",
-  about5: "اربح النقاط", about5d: "كل نجمة تصلك = 2 ⭐، وكل تبادل = نقطة ⭐ إضافية لكل واحد. بها تزيّن شخصيتك وتفتح ألقاباً.",
+  about5: "اربح النقاط", about5d: "كل نجمة تصلك = 1 ⭐، وكل تبادل = 2 ⭐ لكل واحد، و3 ⭐ هدية للبداية. بها ترسل قلوباً وتزيّن شخصيتك وتفتح ألقاباً.",
   aboutShareLbl: "لتشرحه لأصدقائك:", aboutCopy: "انسخ الشرح", aboutCopied: "تم نسخ الشرح",
   aboutText: "🌙 نجوم: سماء نجوم لرأس السنة.\n1. أنشئ سماءك (حساب Google، دقيقة واحدة)\n2. أرسل رمزك لأصدقائك\n3. يكتبون لك نجوماً سرّية\n4. تُفتح كلها ليلة 31 ديسمبر عند منتصف الليل 🎆", inviteBtn: "📨 ادعُ أصدقاءك لإنشاء سمائهم", inviteNote: "هذا الرابط يفتح Nujoum بدون سمائك: كل واحد ينشئ سماءه.",
   inviteText: "أنشئ سماء نجومك على Nujoum ✨ يترك فيها أصدقاؤك رسائل تُفتح ليلة 31 ديسمبر عند منتصف الليل 🌙",
@@ -998,7 +998,7 @@ Object.assign(T.fr, {
   editAvatar: "Modifier mon avatar", editAvatarBtn: "🎨 Personnaliser mon avatar",
   collection: "Boutique & collection", tab_shop: "Étoiles spéciales",
   shopHint: "🛍️ Tes points sont ta monnaie : achète ce que tu veux dans la boutique.",
-  howPoints: "Étoile reçue = 2 ⭐ · Échange avec un ami = +1 ⭐ chacun",
+  howPoints: "Étoile reçue = 1 ⭐ · Échange avec un ami = 2 ⭐ chacun",
   basket: "Ton panier", missing: "Il te manque {k} ⭐", buySave: "Acheter ({n} ⭐) et enregistrer", bought: "Achat réussi ✨",
   loginToBuy: "Connecte-toi pour acheter", balance: "Tu as {p} à dépenser 🛍️", goShop: "🛍️ Aller à la boutique",
   gained: "+{n} ⭐ : de nouvelles étoiles sont arrivées !", afterSendSpecial: "Étoile spéciale envoyée 🌟", afterSendSwap: "Échange ! +1 ⭐ Bravo !",
@@ -1014,7 +1014,7 @@ Object.assign(T.ar, {
   editAvatar: "تعديل شخصيتي", editAvatarBtn: "🎨 تخصيص شخصيتي",
   collection: "المتجر والمجموعة", tab_shop: "نجوم خاصة",
   shopHint: "🛍️ نقاطك هي عملتك: اشترِ ما تريد من المتجر.", shopHint_f: "🛍️ نقاطك هي عملتك: اشتري ما تريدين من المتجر.",
-  howPoints: "نجمة تصلك = 2 ⭐ · تبادل مع صديق = نقطة ⭐ إضافية لكلٍّ منكما",
+  howPoints: "نجمة تصلك = 1 ⭐ · تبادل مع صديق = 2 ⭐ لكلٍّ منكما",
   basket: "سلّتك", missing: "ينقصك {k} ⭐", buySave: "شراء ({n} ⭐) وحفظ", bought: "تمّ الشراء ✨",
   loginToBuy: "سجّل الدخول للشراء", loginToBuy_f: "سجّلي الدخول للشراء", balance: "لديك {p} للإنفاق 🛍️", goShop: "🛍️ إلى المتجر",
   gained: "+{n} ⭐: وصلتك نجوم جديدة!", afterSendSpecial: "أُرسلت النجمة الخاصة 🌟", afterSendSwap: "تبادل! ⁦+1⁩ ⭐ أحسنت!",
@@ -1092,17 +1092,17 @@ const skyTier = (n) => (n >= SKY_TIERS[2] ? 3 : n >= SKY_TIERS[1] ? 2 : n >= SKY
 
 /* ---------- Étoiles spéciales (boutique) ---------- */
 const SPECIAL_STARS = [
-  { k: "heart", fr: "Cœur lumineux", ar: "قلب مضيء", price: 2, size: 34,
+  { k: "heart", fr: "Cœur lumineux", ar: "قلب مضيء", price: 1, size: 34,
     desc_fr: "Un cœur qui bat doucement, pour ceux qu'on aime.", desc_ar: "قلب ينبض بهدوء، لمن نحبّهم." },
-  { k: "crescent", fr: "Croissant étoilé", ar: "هلال ونجمة", price: 3, size: 36,
+  { k: "crescent", fr: "Croissant étoilé", ar: "هلال ونجمة", price: 2, size: 36,
     desc_fr: "Un fin croissant de lune qui veille sur une petite étoile.", desc_ar: "هلال رقيق يحرس نجمة صغيرة." },
-  { k: "lantern", fr: "Fanous", ar: "فانوس", price: 3, size: 36,
+  { k: "lantern", fr: "Fanous", ar: "فانوس", price: 2, size: 36,
     desc_fr: "Une petite lanterne de la médina qui se balance et scintille.", desc_ar: "فانوس صغير من المدينة القديمة يتمايل ويتلألأ." },
-  { k: "comet", fr: "Comète", ar: "مُذنَّب", price: 4, size: 32,
+  { k: "comet", fr: "Comète", ar: "مُذنَّب", price: 3, size: 32,
     desc_fr: "Une étoile filante qui file dans ton ciel avec sa longue traîne.", desc_ar: "نجمة مذنّبة تعبر السماء بذيلها الطويل." },
-  { k: "khatam", fr: "Étoile zellige", ar: "نجمة الزليج", price: 5, size: 38,
+  { k: "khatam", fr: "Étoile zellige", ar: "نجمة الزليج", price: 3, size: 38,
     desc_fr: "L'étoile à 8 branches des zelliges marocains, finement ciselée.", desc_ar: "نجمة الزليج المغربي ذات الثمانية رؤوس، بنقوش دقيقة." },
-  { k: "galaxy", fr: "Galaxie", ar: "مجرّة", price: 6, size: 40,
+  { k: "galaxy", fr: "Galaxie", ar: "مجرّة", price: 4, size: 40,
     desc_fr: "Une mini-galaxie qui tourbillonne : la plus rare du ciel.", desc_ar: "مجرّة صغيرة تدور: الأندر في السماء." },
 ];
 const SPECIAL_BY_KEY = SPECIAL_STARS.reduce((m, x) => { m[x.k] = x; return m; }, {});
@@ -1501,7 +1501,7 @@ async function makeFirebase(cfg) {
       b.set(d("skies", id, "stars", uid), { from: m.from, kind: m.kind, color: m.color, av: m.av || DEFAULT_AV, createdAt: ts, ...(m.sky ? { sky: m.sky } : {}), ...(m.style ? { style: m.style } : {}) });
       b.set(d("skies", id, "messages", uid), { from: m.from, kind: m.kind, text: m.text, createdAt: ts });
       b.set(d("users", uid, "given", id), { at: ts });
-      if (m.style && m.price) b.set(d("users", uid, "private", "wallet"), { owned: m.wallet?.owned || [], spent: (m.wallet?.wSpent | 0) + m.price, at: ts });
+      if (m.style && m.price) b.set(d("users", uid, "private", "wallet"), { owned: m.wallet?.owned || [], spent: (m.wallet?.wSpent | 0) + m.price, at: ts, st: id + "/" + m.style });
       await withTimeout(b.commit(), 45000);
       if (state.givenCache?.uid === uid && !state.givenCache.ids.includes(id)) state.givenCache.ids.push(id);
       const r = await api.claim(id, m.owner, m.sky).catch((e) => { console.warn("points", e); return {}; });
@@ -1543,7 +1543,7 @@ async function makeFirebase(cfg) {
       const uid = need(), ref = d("users", uid, "private", "wallet");
       await withTimeout(fs.runTransaction(db, async (tx) => {
         const cur = await tx.get(ref), w = cur.exists() ? cur.data() : {};
-        tx.set(ref, { owned: [...new Set([...(w.owned || []), ...keys])], spent: (w.spent | 0) + cost, at: fs.serverTimestamp() });
+        tx.set(ref, { owned: [...new Set([...(w.owned || []), ...keys])], spent: (w.spent | 0) + cost, at: fs.serverTimestamp(), ...(typeof w.st === "string" ? { st: w.st } : {}) });
       }), 30000);
     },
     async updateSky(id, patch) { await fs.updateDoc(d("skies", id), patch); },
@@ -1889,7 +1889,7 @@ const CAT = {
   ],
 };
 // Prix et rang minimum (étoiles reçues) de chaque objet : la même table est vérifiée par le serveur
-const ECON = {"eyes:stars":[6,0],"outfit:djellaba":[6,0],"outfit:jersey":[8,0],"outfit:teddy":[10,0],"outfit:puffer":[12,0],"outfit:festive":[20,12],"acc:glasses":[4,0],"acc:scarf":[4,0],"acc:cap":[6,0],"acc:beanie":[6,0],"acc:headphones":[8,0],"acc:sunglasses":[8,0],"acc:fez":[12,0],"acc:crown":[24,12],"acc:lantern":[28,20],"acc:wings":[34,20],"acc:orbit":[40,30],"acc:buddy":[45,30],"acc:aura":[50,30],"theme:aurora":[8,0],"theme:desert":[10,0],"theme:ocean":[10,0],"theme:lanterns":[22,12],"title:montante":[4,0],"title:chasseur":[6,0],"title:gardien":[8,0],"title:voyageur":[10,0],"title:sage_atlas":[12,0],"title:polaire":[16,12],"title:architecte":[20,12],"title:prince_desert":[28,20],"title:legendaire":[36,20],"title:legende":[45,30]};
+const ECON = {"eyes:stars":[3,0],"outfit:djellaba":[3,0],"outfit:jersey":[4,0],"outfit:teddy":[5,0],"outfit:puffer":[6,0],"outfit:festive":[10,12],"acc:glasses":[2,0],"acc:scarf":[2,0],"acc:cap":[3,0],"acc:beanie":[3,0],"acc:headphones":[4,0],"acc:sunglasses":[4,0],"acc:fez":[6,0],"acc:crown":[12,12],"acc:lantern":[14,20],"acc:wings":[17,20],"acc:orbit":[20,30],"acc:buddy":[23,30],"acc:aura":[25,30],"theme:aurora":[4,0],"theme:desert":[5,0],"theme:ocean":[5,0],"theme:lanterns":[11,12],"title:montante":[2,0],"title:chasseur":[3,0],"title:gardien":[4,0],"title:voyageur":[5,0],"title:sage_atlas":[6,0],"title:polaire":[8,12],"title:architecte":[10,12],"title:prince_desert":[14,20],"title:legendaire":[18,20],"title:legende":[23,30]};
 for (const [cat, list] of Object.entries(CAT)) for (const it of list) {
   delete it.need; delete it.rank;
   const e = ECON[cat + ":" + it.k]; if (e) { it.need = e[0]; if (e[1]) it.rank = e[1]; }
@@ -2309,8 +2309,9 @@ function skylineFor(theme) { return SKYLINES[theme] || SKYLINE; }
 const validTheme = (k) => (CAT.theme.some((x) => x.k === k) ? k : "night");
 
 /* Points : 2 par étoile reçue + 1 par échange d'étoiles avec un ami ; envoyer seul ne rapporte rien */
-const ANON_COST = 5, EDIT_MS = 15 * 60e3;
-const earned = (s) => 2 * (s?.r || 0) + (s?.m || 0);
+const ANON_COST = 3, EDIT_MS = 15 * 60e3;
+const START_PTS = 3;
+const earned = (s) => (s?.r || 0) + (s?.m || 0) + START_PTS;
 const pts = (s) => Math.max(0, earned(s) - (s?.spent || 0));
 // Un avatar ne porte que des objets achetés (sinon on remet l'objet de base)
 function wearable(code, owned) {
@@ -3428,7 +3429,7 @@ function openDeposit() {
         setTimeout(() => { afterSend(after, !!ss, !!res?.mutual); if (res?.mutual) toast(t("mutualGain", { n: cleanName(skyName) })); }, 1100);
       }
       else toast(t("edited"));
-    } catch (e2) { console.error(e2); err.textContent = isOpen() ? t("closed") : e2?.code === "permission-denied" ? (isEdit ? t("editClosed") : t("blockedMsg")) : errMsg(e2); btn.disabled = false; }
+    } catch (e2) { console.error(e2); err.textContent = isOpen() ? t("closed") : e2?.code === "permission-denied" ? (isEdit ? t("editClosed") : style ? t("styleFail") : t("blockedMsg")) : errMsg(e2); btn.disabled = false; }
   } },
     ls.get("nujoum_gpicked", false) ? null : [h("label", { class: "l" }, t("pickG")), genderPicker()],
     h("label", { class: "l" }, t("from")), fromIn,

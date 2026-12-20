@@ -13,9 +13,9 @@ service cloud.firestore {
 
     // ---------- Économie (vérifiée par le serveur) ----------
     // Points gagnés = 2 par étoile reçue + 1 par échange d'étoiles ; dépensés dans la boutique.
-    function PRICE() { return {'eyes:stars': 6, 'outfit:djellaba': 6, 'outfit:jersey': 8, 'outfit:teddy': 10, 'outfit:puffer': 12, 'outfit:festive': 20, 'acc:glasses': 4, 'acc:scarf': 4, 'acc:cap': 6, 'acc:beanie': 6, 'acc:headphones': 8, 'acc:sunglasses': 8, 'acc:fez': 12, 'acc:crown': 24, 'acc:lantern': 28, 'acc:wings': 34, 'acc:orbit': 40, 'acc:buddy': 45, 'acc:aura': 50, 'theme:aurora': 8, 'theme:desert': 10, 'theme:ocean': 10, 'theme:lanterns': 22, 'title:montante': 4, 'title:chasseur': 6, 'title:gardien': 8, 'title:voyageur': 10, 'title:sage_atlas': 12, 'title:polaire': 16, 'title:architecte': 20, 'title:prince_desert': 28, 'title:legendaire': 36, 'title:legende': 45, 'title:genereux': 9999, 'title:star_bande': 9999, 'title:fidele': 9999}; }
+    function PRICE() { return {'eyes:stars': 3, 'outfit:djellaba': 3, 'outfit:jersey': 4, 'outfit:teddy': 5, 'outfit:puffer': 6, 'outfit:festive': 10, 'acc:glasses': 2, 'acc:scarf': 2, 'acc:cap': 3, 'acc:beanie': 3, 'acc:headphones': 4, 'acc:sunglasses': 4, 'acc:fez': 6, 'acc:crown': 12, 'acc:lantern': 14, 'acc:wings': 17, 'acc:orbit': 20, 'acc:buddy': 23, 'acc:aura': 25, 'theme:aurora': 4, 'theme:desert': 5, 'theme:ocean': 5, 'theme:lanterns': 11, 'title:montante': 2, 'title:chasseur': 3, 'title:gardien': 4, 'title:voyageur': 5, 'title:sage_atlas': 6, 'title:polaire': 8, 'title:architecte': 10, 'title:prince_desert': 14, 'title:legendaire': 18, 'title:legende': 23, 'title:genereux': 9999, 'title:star_bande': 9999, 'title:fidele': 9999}; }
     function RANK() { return {'outfit:festive': 12, 'acc:crown': 12, 'acc:lantern': 20, 'acc:wings': 20, 'acc:orbit': 30, 'acc:buddy': 30, 'acc:aura': 30, 'theme:lanterns': 12, 'title:polaire': 12, 'title:architecte': 12, 'title:prince_desert': 20, 'title:legendaire': 20, 'title:legende': 30}; }
-    function SPRICE() { return {'heart': 2, 'crescent': 3, 'lantern': 3, 'comet': 4, 'khatam': 5, 'galaxy': 6}; }
+    function SPRICE() { return {'heart': 1, 'crescent': 2, 'lantern': 2, 'comet': 3, 'khatam': 3, 'galaxy': 4}; }
     function EYES() { return ['round', 'soft', 'happy', 'wink', 'stars', 'shine', 'dark', 'sharp', 'side', 'raised', 'sleepy']; }
     function OUTF() { return ['tshirt', 'hoodie', 'track', 'shirt', 'sweater', 'djellaba', 'jersey', 'festive', 'teddy', 'puffer']; }
     function ACC() { return ['none', 'glasses', 'scarf', 'cap', 'beanie', 'headphones', 'sunglasses', 'fez', 'crown', 'wings', 'orbit', 'lantern', 'buddy', 'aura']; }
@@ -25,7 +25,7 @@ service cloud.firestore {
     function pid(a, b) { return a < b ? a + '_' + b : b + '_' + a; }
     function cnt(d, k) { return d.get(k, 0); }
     function mySkyCounts() { return getAfter(skyDoc(get(acctDoc(me())).data.sky)).data; }
-    function earnedMe() { let c = mySkyCounts(); return cnt(c, 'recv') * 2 + cnt(c, 'mut'); }
+    function earnedMe() { let c = mySkyCounts(); return cnt(c, 'recv') + cnt(c, 'mut') + 3; }
     function spentBefore() { return exists(walletDoc(me())) ? get(walletDoc(me())).data.spent : 0; }
     function ownedNow() { return existsAfter(walletDoc(me())) ? getAfter(walletDoc(me())).data.owned : []; }
     function paid(k, o) { return PRICE().get(k, 0) == 0 || k in o; }
@@ -67,27 +67,34 @@ service cloud.firestore {
     // Porte-monnaie : les objets ajoutés à la fin, payés au bon prix, au bon rang, sans dépasser les points gagnés
     function itemOk(l, i, n, r) { return i >= n || (PRICE().get(l[i], 0) > 0 && PRICE().get(l[i], 0) < 9999 && RANK().get(l[i], 0) <= r); }
     function ip(l, i, n) { return i < n ? PRICE().get(l[i], 0) : 0; }
-    function walletOk(d, os, ospent) {
+    // Étoile spéciale payée : st = « ciel/style » ; l'étoile de ce ciel doit avoir ce style
+    function stNew(d, ost) { return d.get('st', '') != '' && d.get('st', '') != ost; }
+    function stCost(d, ost) { return stNew(d, ost) ? SPRICE()[d.st.split('/')[1]] : 0; }
+    function stOk(d, ost) {
+      return !stNew(d, ost) || (d.st is string && d.st.size() <= 20 && d.st.split('/').size() == 2
+        && d.st.split('/')[1] in SPRICE().keys()
+        && getAfter(/databases/$(database)/documents/skies/$(d.st.split('/')[0])/stars/$(me())).data.get('style', '') == d.st.split('/')[1]);
+    }
+    function walletOk(d, os, ospent, ost) {
       let osz = os.size();
       let n = d.owned.size() - osz;
       let nw = d.owned[osz:d.owned.size()];
       let r = cnt(mySkyCounts(), 'recv');
-      return d.keys().hasOnly(['owned', 'spent', 'at'])
+      return d.keys().hasOnly(['owned', 'spent', 'at', 'st'])
         && d.owned is list && d.owned.size() <= 200
         && d.spent is int && d.at == request.time
         && n >= 0 && n <= 6 && d.owned[0:osz] == os
         && itemOk(nw, 0, n, r) && itemOk(nw, 1, n, r) && itemOk(nw, 2, n, r)
         && itemOk(nw, 3, n, r) && itemOk(nw, 4, n, r) && itemOk(nw, 5, n, r)
-        && d.spent - ospent >= ip(nw, 0, n) + ip(nw, 1, n) + ip(nw, 2, n) + ip(nw, 3, n) + ip(nw, 4, n) + ip(nw, 5, n)
-        && d.spent + (existsAfter(anonDoc(me())) ? 5 : 0) <= earnedMe();
+        && stOk(d, ost)
+        && d.spent - ospent >= ip(nw, 0, n) + ip(nw, 1, n) + ip(nw, 2, n) + ip(nw, 3, n) + ip(nw, 4, n) + ip(nw, 5, n) + stCost(d, ost)
+        && d.spent + (existsAfter(anonDoc(me())) ? 3 : 0) <= earnedMe();
     }
     // Étoile spéciale : son prix est ajouté aux dépenses dans le même envoi
-    function stylePaid(d) {
-      return !('style' in d) || (existsAfter(walletDoc(me()))
-        && getAfter(walletDoc(me())).data.spent >= spentBefore() + SPRICE()[d.style]
-        && getAfter(walletDoc(me())).data.owned.size() == (exists(walletDoc(me())) ? get(walletDoc(me())).data.owned.size() : 0));
+    function stylePaid(d, skyId) {
+      return !('style' in d) || getAfter(walletDoc(me())).data.get('st', '') == skyId + '/' + d.style;
     }
-    function anonAffordable() { return spentBefore() + 5 <= earnedMe(); }
+    function anonAffordable() { return spentBefore() + 3 <= earnedMe(); }
 
     function signedIn() {
       return request.auth != null && request.auth.token.firebase.sign_in_provider == 'google.com';
@@ -154,7 +161,7 @@ service cloud.firestore {
         && validColor(request.resource.data.color)
         && validAv(request.resource.data.get('av', ''));
     }
-    function validStar() { return validStarBody() && request.resource.data.createdAt == request.time && stylePaid(request.resource.data); }
+    function validStar(skyId) { return validStarBody() && request.resource.data.createdAt == request.time && stylePaid(request.resource.data, skyId); }
     function validMessageBody() {
       return request.resource.data.keys().hasOnly(['from', 'kind', 'text', 'createdAt'])
         && validName(request.resource.data.from)
@@ -213,7 +220,7 @@ service cloud.firestore {
       // Partie visible des étoiles : prénom, type, couleur
       match /stars/{uid} {
         allow read: if true;
-        allow create: if (canWriteOwn(skyId, uid) && validStar()
+        allow create: if (canWriteOwn(skyId, uid) && validStar(skyId)
             && existsAfter(/databases/$(database)/documents/skies/$(skyId)/messages/$(uid)))
           || (canWriteAnon(skyId, uid) && validAnonStar()
             && existsAfter(/databases/$(database)/documents/skies/$(skyId)/messages/$(uid)));
@@ -349,10 +356,10 @@ service cloud.firestore {
             && request.resource.data.createdAt == request.time
             && request.resource.data.sky is string && request.resource.data.aid is string
             && getAfter(/databases/$(database)/documents/skies/$(request.resource.data.sky)/stars/$(request.resource.data.aid)).data.anon == true)
-          || (docId == 'wallet' && walletOk(request.resource.data, [], 0)));
+          || (docId == 'wallet' && walletOk(request.resource.data, [], 0, '')));
       // Le porte-monnaie ne fait que grandir : on ne rend pas d'objet et les points dépensés ne reviennent pas
       allow update: if signedIn() && me() == uid && docId == 'wallet'
-        && walletOk(request.resource.data, resource.data.owned, resource.data.spent);
+        && walletOk(request.resource.data, resource.data.owned, resource.data.spent, resource.data.get('st', ''));
       allow delete: if false;
     }
 
