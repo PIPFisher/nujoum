@@ -1388,7 +1388,7 @@ async function makeFirebase(cfg) {
         (snap) => cb(snap.docs.map((x) => ({ uid: x.id, ...x.data(), createdAt: x.data().createdAt?.toMillis?.() || Date.now() }))),
         () => cb(null));
     },
-    async myMessage(id) { const uid = user()?.uid; if (!uid) return null; try { const s = await fs.getDoc(d("skies", id, "messages", uid)); return s.exists() ? s.data() : null; } catch { return null; } },
+    async myMessage(id) { const uid = user()?.uid; if (!uid) return null; try { const s = await withTimeout(fs.getDoc(d("skies", id, "messages", uid)), 10000); return s.exists() ? s.data() : null; } catch { return null; } },
     async saveStar(id, m) {
       const uid = need();
       const b = fs.writeBatch(db), ts = fs.serverTimestamp();
@@ -2234,7 +2234,7 @@ async function mount() {
         if (prev && stars.length > before) noteGain(state.stats);
       }
     });
-  } catch (e) { console.error(e); if (seq === mountSeq) renderError(); }
+  } catch (e) { console.error(e); if (seq === mountSeq) renderError(e?.code || e?.message); }
 }
 function readRoute() {
   const q = new URLSearchParams(location.search), m = q.get("m");
@@ -2292,14 +2292,31 @@ function tick() {
   if (!state.opened && isOpen()) { state.opened = true; state.msgs = null; render(); if (state.owner) toast(t("openedOwner")); }
 }
 
-function renderLoading() { show(demoBar() || "", h("div", { class: "spin" }), h("p", { class: "center muted" }, t("loading"))); }
+function renderLoading() { show(demoBar() || "", h("div", { class: "spin" }), h("p", { class: "center muted" }, t("loading"))); watchLoading(); }
+// Garde-fou : si le chargement dure trop, on propose de réessayer (au lieu d'un rond qui tourne sans fin)
+let lastErr = "";
+// Firestore peut se bloquer après une erreur interne : on recharge la page une fois, tout seul
+const fatal = (m) => { if (/INTERNAL ASSERTION FAILED/i.test(m || "")) { try { if (!sessionStorage.getItem("nj_reload")) { sessionStorage.setItem("nj_reload", "1"); location.reload(); } } catch {} } };
+window.addEventListener("error", (e) => { lastErr = String(e.message || e.error || "").slice(0, 120); fatal(String(e.message || e.error)); });
+window.addEventListener("unhandledrejection", (e) => { const r = e.reason; lastErr = String(r?.code || r?.message || r || "").slice(0, 120); fatal(String(r?.message || r)); });
+setTimeout(() => { try { sessionStorage.removeItem("nj_reload"); } catch {} }, 60000);
+function watchLoading() {
+  const node = view().firstElementChild, seq = mountSeq;
+  clearTimeout(state.loadWd);
+  state.loadWd = setTimeout(() => {
+    if (seq !== mountSeq || !node?.isConnected || !view().querySelector(".spin")) return;
+    renderError(lastErr || "timeout");
+  }, 25000);
+}
 function renderNotFound() {
   show(skyEl({ small: true }),
     h("div", { class: "card center" }, h("p", {}, t("notFound")), h("button", { class: "btn primary", type: "button", onclick: () => go(null) }, t("createOwn"))));
 }
-function renderError() {
+function renderError(detail) {
+  clearTimeout(state.loadWd);
   show(h("div", { class: "card center" }, h("p", {}, t("offline")),
-    h("button", { class: "btn ghost", type: "button", onclick: () => location.reload() }, t("retry"))));
+    h("button", { class: "btn primary", type: "button", onclick: () => location.reload() }, t("retry")),
+    detail || lastErr ? h("p", { class: "muted small-t", dir: "ltr", style: "margin-top:10px;opacity:.7" }, "(" + (detail || lastErr) + ")") : null));
 }
 
 function shareButtons(id) {
@@ -3391,9 +3408,10 @@ const SKYLINE = `<svg class="skyline" viewBox="0 0 400 96" preserveAspectRatio="
 /* ---------- Démarrage ---------- */
 applyLang();
 $("#view").replaceChildren(h("div", { class: "spin" }), h("p", { class: "center muted" }, t("loading")));
+watchLoading();
 (async () => {
   try { api = CONFIG.firebase && !TEST_MODE ? await makeFirebase(CONFIG.firebase) : makeDemo(); }
-  catch (e) { console.error(e); return renderError(); }
+  catch (e) { console.error(e); return renderError(e?.code || e?.message); }
   ["nujoum_mine", "nujoum_pending_sky", "nujoum_given"].forEach(ls.del);        // anciennes versions (code secret)
   readRoute();
   state.knownUid = api.uid;
