@@ -489,6 +489,7 @@ body.in-chat .toast{bottom:auto;top:calc(14px + env(safe-area-inset-top))}
   .sd-lines{opacity:.42}
 }
 
+.btn.special-btn{background:linear-gradient(135deg,rgba(246,196,83,.16),rgba(243,154,192,.16));border-color:rgba(246,196,83,.55);color:#ffe7a8}
 </style>
 </head>
 <body>
@@ -1027,9 +1028,27 @@ Object.assign(T.ar, {
   shopStarsInfo_f: "تُشترى النجوم الخاصة واحدة واحدة عند الكتابة لصديق: اختاريها في «نوع النجمة».",
   mysteryShop: "واحدة فقط لكل حساب، ويبقى اسمك مخفيًا",
 });
+// Partage avec le code + vitrine des étoiles spéciales
+Object.assign(T.fr, {
+  waText: "Dépose-moi une étoile ✨ Elle s'ouvrira le 31 décembre à minuit 🌙\n👉 Va sur {url}\n👉 Crée ton ciel (gratuit, 1 minute)\n👉 Tape mon code : {code}",
+  copy: "Copier le message", copiedMsg: "Message copié ✨ Colle-le à tes amis", myCodeLine: "Mon code Nujoum : {code}",
+  specialsBtn: "🌟 Étoiles spéciales", specialsTitle: "Étoiles spéciales 🌟",
+  specialsIntro: "Rends ton étoile unique ! Quand tu écris à un ami, choisis-la dans « Type d'étoile » : le prix est retiré tout seul de tes points.",
+  specialsHave: "Tu as {n} ⭐ à dépenser", specialsWrite: "✍️ Écrire une étoile spéciale",
+  specialsEarn: "Pour gagner des ⭐ : chaque étoile reçue = 1 ⭐, chaque échange avec un ami = 2 ⭐.",
+});
+Object.assign(T.ar, {
+  waText: "اترك لي نجمة ✨ ستُفتح ليلة 31 ديسمبر عند منتصف الليل 🌙\n👉 افتح {url}\n👉 أنشئ سماءك (مجاناً، دقيقة واحدة)\n👉 اكتب رمزي: \u2066{code}\u2069",
+  copy: "انسخ الرسالة", copiedMsg: "تم نسخ الرسالة ✨ ألصقها لأصدقائك", myCodeLine: "رمزي على Nujoum: \u2066{code}\u2069",
+  specialsBtn: "🌟 نجوم خاصة", specialsTitle: "نجوم خاصة 🌟",
+  specialsIntro: "اجعل نجمتك مميّزة! عندما تكتب لصديق، اخترها في «نوع النجمة»: يُخصم ثمنها تلقائياً من نقاطك.",
+  specialsIntro_f: "اجعلي نجمتك مميّزة! عندما تكتبين لصديقة، اختاريها في «نوع النجمة»: يُخصم ثمنها تلقائياً من نقاطك.",
+  specialsHave: "لديك {n} ⭐ للإنفاق", specialsWrite: "✍️ اكتب نجمة خاصة", specialsWrite_f: "✍️ اكتبي نجمة خاصة",
+  specialsEarn: "لتربح ⭐: كل نجمة تصلك = 1 ⭐، وكل تبادل مع صديق = 2 ⭐.",
+});
 T.fr.chatHint = "💬 La discussion s'ouvre quand vous vous êtes écrit une étoile chacun.";
 T.ar.chatHint = "💬 تُفتح الدردشة عندما يكتب كل واحد منكما نجمة للآخر.";
-const USER_F = new Set(["shopHint", "loginToBuy", "shopStarsInfo", "storageBlocked", "netFailed", "popupBlocked", "authFailed", "typeMsg", "needSky", "msgFiltered", "blockConfirm", "tooFast", "safetyNote", "titlePick"]);   // accord avec l'utilisateur (arabe)
+const USER_F = new Set(["specialsIntro", "specialsWrite", "shopHint", "loginToBuy", "shopStarsInfo", "storageBlocked", "netFailed", "popupBlocked", "authFailed", "typeMsg", "needSky", "msgFiltered", "blockConfirm", "tooFast", "safetyNote", "titlePick"]);   // accord avec l'utilisateur (arabe)
 const KINDS = { wish: "✨", doua: "🤲", memory: "📸", thanks: "💛" };
 const COLORS = { gold: "#f6c453", silver: "#dfe6f5", rose: "#f39ac0", turquoise: "#46d1c9", mint: "#9be7a5" };
 const MAX_NAME = 24, MAX_TEXT = 400;
@@ -2554,7 +2573,8 @@ function renderError(detail) {
 }
 
 const siteHome = () => (CONFIG.siteUrl ? CONFIG.siteUrl.replace(/\/$/, "") + "/" : location.origin + location.pathname);
-function aboutShareText() { return t("aboutText") + "\n" + siteHome(); }
+const myCodeLine = () => { const m = mine()[0]; return m ? "\n" + t("myCodeLine", { code: fmtCode(m.id) }) : ""; };
+function aboutShareText() { return t("aboutText") + myCodeLine() + "\n" + siteHome(); }
 function openAbout() {
   const my = mine()[0], txt = aboutShareText();
   openSheet(t("aboutTitle"),
@@ -2566,9 +2586,20 @@ function openAbout() {
     h("button", { class: "btn ghost", type: "button", onclick: () => copy(txt, t("aboutCopied")) }, t("aboutCopy")),
     my || state.id ? null : h("button", { class: "btn primary", type: "button", onclick: () => { closeSheet(); setTimeout(() => { $("#createForm")?.scrollIntoView({ behavior: "smooth", block: "start" }); }, 250); } }, t("homeCreate")));
 }
+function openSpecials() {
+  const my = mine()[0], have = h("p", { class: "center", style: "margin:12px 0 0;font-weight:700" });
+  openSheet(t("specialsTitle"),
+    h("p", { class: "muted", style: "margin:0 0 12px" }, t("specialsIntro")),
+    h("div", { class: "sstar-grid", html: SPECIAL_STARS.map((ss) => specialTile(ss.k, null, lang)).join("") }),
+    have,
+    h("p", { class: "muted small-t center", style: "margin:6px 0 0" }, t("specialsEarn")),
+    isOpen() ? null : h("button", { class: "btn primary", type: "button", onclick: () => { closeSheet(); go(null, "write"); } }, t("specialsWrite")));
+  if (my) api.counts(my.id).then((st) => { have.textContent = t("specialsHave", { n: pts(st) }); }).catch(() => {});
+}
+const specialsBtn = () => h("button", { class: "btn ghost special-btn", type: "button", onclick: openSpecials }, t("specialsBtn"));
 const aboutBtn = () => h("button", { class: "link", type: "button", style: "margin-top:12px", onclick: openAbout }, t("aboutLink"));
 function inviteEl() {
-  const url = siteHome(), text = t("aboutText");
+  const url = siteHome(), text = t("aboutText") + myCodeLine();
   return h("div", { style: "margin-top:14px" },
     h("button", { class: "btn ghost", type: "button", onclick: () => navigator.share
       ? navigator.share({ title: "Nujoum", text, url }).catch(() => {})
@@ -2576,15 +2607,16 @@ function inviteEl() {
     h("p", { class: "muted small-t center", style: "margin:6px 0 0" }, t("inviteNote")),
     h("div", { class: "center" }, aboutBtn()));
 }
+function shareMsg(id) { return t("waText", { url: siteHome(), code: fmtCode(id) }); }
 function shareButtons(id) {
-  const url = shareUrl(id), code = fmtCode(id);
+  const code = fmtCode(id), msg = shareMsg(id);
   return [
     h("div", { class: "skycode" }, h("span", { class: "muted small-t" }, t("skyCode")),
       h("b", { dir: "ltr" }, code), h("button", { class: "chip", type: "button", onclick: () => copy(code, t("codeCopied")) }, t("copyShort"))),
-    h("a", { class: "btn wa", href: "https://wa.me/?text=" + encodeURIComponent(t("waText", { url, code })), target: "_blank", rel: "noopener" }, t("shareWA")),
+    h("a", { class: "btn wa", href: "https://wa.me/?text=" + encodeURIComponent(msg), target: "_blank", rel: "noopener" }, t("shareWA")),
     h("div", { class: "row" },
-      navigator.share ? h("button", { class: "btn ghost", type: "button", onclick: () => navigator.share({ title: "Nujoum", text: t("waText", { url: "", code }).trim(), url }).catch(() => {}) }, t("share")) : null,
-      h("button", { class: "btn ghost", type: "button", onclick: () => copy(url) }, t("copy"))),
+      navigator.share ? h("button", { class: "btn ghost", type: "button", onclick: () => navigator.share({ title: "Nujoum", text: msg }).catch(() => {}) }, t("share")) : null,
+      h("button", { class: "btn ghost", type: "button", onclick: () => copy(msg, t("copiedMsg")) }, t("copy"))),
   ];
 }
 const GOOGLE_G = '<svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>';
@@ -2801,6 +2833,7 @@ function renderHome() {
       statBox,
       h("button", { class: "btn primary", type: "button", onclick: () => go(my.id) }, "🌙 ", t("goMySky")),
       h("button", { class: "btn ghost", type: "button", onclick: () => openCollection(my.id) }, "🛍️ ", t("collection")),
+      specialsBtn(),
       h("button", { class: "btn ghost", type: "button", onclick: () => goChat("list") }, "💬 ", t("chats")),
       open ? null : [h("p", { class: "muted small-t", style: "margin:16px 0 0" }, t("shareMine")), shareButtons(my.id)],
       inviteEl()));
@@ -3271,6 +3304,7 @@ function renderSky() {
         h("div", {}, h("h2", {}, t("collection")), h("div", { class: "muted small-t" }, t("howPoints")))),
       h("div", { id: "progress" }),
       h("button", { class: "btn ghost", type: "button", onclick: () => openCollection(sky.id) }, "🛍️ ", t("collection")),
+      specialsBtn(),
       open ? null : h("button", { class: "btn ghost", type: "button", onclick: () => go(null, "write") }, t("homeWrite")),
       h("div", { class: "center" }, aboutBtn())));
   } else {
@@ -3542,7 +3576,7 @@ async function openCollection(skyId, onSaved, tryItem, startTab) {
     saveBtn.disabled = !!b.length && (total > p || !!rk);
   };
   const paintPreview = () => { preview.innerHTML = avatarSvg(avCode(cur)); paintBasket(); };
-  const tabs = ["g", "title", "skin", "hair", "eyes", "mouth", "outfit", "acc", "theme", "shop"];
+  const tabs = ["g", "shop", "title", "skin", "hair", "eyes", "mouth", "outfit", "acc", "theme"];
   const drawTabs = () => tabsBox.replaceChildren(...tabs.map((k) =>
     h("button", { class: "chip", type: "button", "aria-pressed": String(k === tab), onclick: () => { tab = k; drawTabs(); drawOpts(); } },
       (k === "title" ? t("titleTab") : t("tab_" + k)) + (["acc", "theme", "title", "outfit"].includes(k) ? " 🛍️" : k === "shop" ? " ✨" : ""))));
