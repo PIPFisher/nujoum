@@ -491,10 +491,13 @@ body.in-chat .toast{bottom:auto;top:calc(14px + env(safe-area-inset-top))}
 
 .btn.special-btn{background:linear-gradient(135deg,rgba(246,196,83,.16),rgba(243,154,192,.16));border-color:rgba(246,196,83,.55);color:#ffe7a8}
 .st-admin .ss-svg{width:var(--s);height:var(--s);margin:calc(var(--s) * -.5) 0 0 calc(var(--s) * -.5);filter:drop-shadow(0 0 6px #f6c453) drop-shadow(0 0 14px rgba(150,110,255,.7))}
-.st-wrap > .st-adm{left:50%;top:calc(50% + var(--s) * .5);transform:translate(-50%,0);position:absolute;font:800 8.5px/1 system-ui,sans-serif;letter-spacing:.06em;color:#2a1650;background:linear-gradient(90deg,#ffe8a3,#f6c453);border-radius:6px;padding:2px 4px;white-space:nowrap;box-shadow:0 0 8px rgba(246,196,83,.7)}
+.st-wrap > .st-adm{left:50%;top:calc(50% + var(--s) * .5);transform:translate(-50%,0);position:absolute;font:800 7px/1 system-ui,sans-serif;letter-spacing:.05em;color:#2a1650;background:linear-gradient(90deg,#ffe8a3,#f6c453);border-radius:5px;padding:1.5px 3px;white-space:nowrap;box-shadow:0 0 8px rgba(246,196,83,.7)}
 .ttl.admin-ttl{background:linear-gradient(90deg,rgba(124,78,255,.35),rgba(246,196,83,.35));border-color:#f6c453;color:#fff1c4;font-weight:800}
+.st-admin .st-halo{opacity:.55;transform:scale(.7)}
+.adm-tools{margin-top:14px;padding:12px;border:1px solid rgba(246,196,83,.45);border-radius:16px;background:rgba(124,78,255,.1);display:grid;gap:8px}
+.adm-h{font-weight:800;color:#ffe7a8;font-size:14px}
 .ttl.fav-ttl{background:linear-gradient(90deg,rgba(255,143,177,.3),rgba(155,107,255,.35));border-color:#c9a3ff;color:#ffe3f0;font-weight:800;margin-inline-start:6px}
-.st-admin::after{content:"";position:absolute;left:50%;top:50%;width:calc(var(--s) * 1.7);height:calc(var(--s) * 1.7);margin:calc(var(--s) * -.85) 0 0 calc(var(--s) * -.85);border-radius:50%;border:1.5px dashed rgba(246,196,83,.75);animation:admSpin 9s linear infinite;pointer-events:none}
+.st-admin::after{content:"";position:absolute;left:50%;top:50%;width:calc(var(--s) * 1.3);height:calc(var(--s) * 1.3);margin:calc(var(--s) * -.65) 0 0 calc(var(--s) * -.65);border-radius:50%;border:1px dashed rgba(246,196,83,.6);animation:admSpin 9s linear infinite;pointer-events:none}
 @keyframes admSpin{to{transform:rotate(360deg)}}
 .fav-pop{position:relative;text-align:center;padding:6px 4px 4px;overflow:hidden}
 .fav-star{width:92px;height:92px;margin:4px auto 0;filter:drop-shadow(0 0 10px #f6c453) drop-shadow(0 0 22px rgba(150,110,255,.8));animation:favIn 1s cubic-bezier(.2,1.6,.4,1) both}
@@ -1066,13 +1069,19 @@ Object.assign(T.ar, {
 });
 Object.assign(T.fr, { adminTag: "ADMIN", adminTitle: "Admin", adminStar: "Étoile d'admin",
   favAdmin: "Dans les favoris de l'admin", favTitle: "👑 Une étoile de l'admin !", favText: "{f} t'a envoyé son étoile d'admin. Ton ciel fait maintenant partie de ses favoris 💜",
-  favPerk: "Cadeau : +{n} ⭐ ajoutées à tes points.", favOk: "Merci !", favSent: "Étoile d'admin posée : ce ciel passe dans tes favoris 💜" });
+  favPerk: "Cadeau : +{n} ⭐ ajoutées à tes points.", favOk: "Merci !",
+  admTools: "Outils d'admin", admDelete: "🗑️ Supprimer cette étoile", admDeleteConfirm: "Appuie encore pour supprimer", admDeleted: "Étoile supprimée : la personne peut en écrire une nouvelle.",
+  admRedo: "✏️ Autoriser à modifier son étoile", admRedoOff: "✋ Retirer l'autorisation", admRedoOn: "C'est fait : la personne peut modifier son étoile une fois.", admRedoGone: "Autorisation retirée.",
+  redoBanner: "L'admin t'autorise à modifier ton étoile, une fois.", favSent: "Étoile d'admin posée : ce ciel passe dans tes favoris 💜" });
 Object.assign(T.ar, { adminTag: "أدمن", adminTitle: "أدمن", adminStar: "نجمة الأدمن",
   favAdmin: "في مفضّلة الأدمن", favTitle: "👑 نجمة من الأدمن!", favText: "أرسل لك {f} نجمة الأدمن. سماؤك الآن من مفضّلاته 💜", favText_f: "أرسل لكِ {f} نجمة الأدمن. سماؤكِ الآن من مفضّلاته 💜",
-  favPerk: "هدية: أُضيفت {n} ⭐ إلى نقاطك.", favPerk_f: "هدية: أُضيفت {n} ⭐ إلى نقاطكِ.", favOk: "شكرًا!", favSent: "وُضعت نجمة الأدمن: هذه السماء الآن من مفضّلاتك 💜" });
+  favPerk: "هدية: أُضيفت {n} ⭐ إلى نقاطك.",
+  admTools: "أدوات الأدمن", admDelete: "🗑️ احذف هذه النجمة", admDeleteConfirm: "اضغط مرة أخرى للحذف", admDeleted: "حُذفت النجمة: يمكن لصاحبها كتابة نجمة جديدة.",
+  admRedo: "✏️ اسمح له بتعديل نجمته", admRedoOff: "✋ ألغِ الإذن", admRedoOn: "تم: يمكنه تعديل نجمته مرة واحدة.", admRedoGone: "أُلغي الإذن.",
+  redoBanner: "الأدمن يسمح لك بتعديل نجمتك مرة واحدة.", redoBanner_f: "الأدمن يسمح لكِ بتعديل نجمتكِ مرة واحدة.", favPerk_f: "هدية: أُضيفت {n} ⭐ إلى نقاطكِ.", favOk: "شكرًا!", favSent: "وُضعت نجمة الأدمن: هذه السماء الآن من مفضّلاتك 💜" });
 T.fr.chatHint = "💬 La discussion s'ouvre quand vous vous êtes écrit une étoile chacun.";
 T.ar.chatHint = "💬 تُفتح الدردشة عندما يكتب كل واحد منكما نجمة للآخر.";
-const USER_F = new Set(["favText", "favPerk", "specialsIntro", "specialsWrite", "shopHint", "loginToBuy", "shopStarsInfo", "storageBlocked", "netFailed", "popupBlocked", "authFailed", "typeMsg", "needSky", "msgFiltered", "blockConfirm", "tooFast", "safetyNote", "titlePick"]);   // accord avec l'utilisateur (arabe)
+const USER_F = new Set(["redoBanner", "favText", "favPerk", "specialsIntro", "specialsWrite", "shopHint", "loginToBuy", "shopStarsInfo", "storageBlocked", "netFailed", "popupBlocked", "authFailed", "typeMsg", "needSky", "msgFiltered", "blockConfirm", "tooFast", "safetyNote", "titlePick"]);   // accord avec l'utilisateur (arabe)
 const KINDS = { wish: "✨", doua: "🤲", memory: "📸", thanks: "💛" };
 const COLOR_NAMES = { fr: { gold: "Doré", silver: "Argenté", rose: "Rose", turquoise: "Turquoise", mint: "Menthe" }, ar: { gold: "ذهبي", silver: "فضي", rose: "وردي", turquoise: "فيروزي", mint: "نعناعي" } };
 const COLORS = { gold: "#f6c453", silver: "#dfe6f5", rose: "#f39ac0", turquoise: "#46d1c9", mint: "#9be7a5" };
@@ -1298,7 +1307,7 @@ function adminStarSvg() {
     + `<circle cx="32" cy="7.2" r="1.5" fill="#ff5c7a"/></svg>`;
 }
 function starInner(s, colors) {
-  if (s && isAdminUid(s.uid)) return `<span class="st-wrap st-admin" style="--c:#f6c453;--s:46px"><i class="st-halo"></i>${adminStarSvg()}<i class="st-burst"></i><b class="st-adm">${t("adminTag")}</b></span>`;
+  if (s && isAdminUid(s.uid)) return `<span class="st-wrap st-admin" style="--c:#f6c453;--s:30px"><i class="st-halo"></i>${adminStarSvg()}<i class="st-burst"></i><b class="st-adm">${t("adminTag")}</b></span>`;
   const pal = colors || (typeof COLORS !== "undefined" ? COLORS : SKY_COLORS);
   const hex = /^#/.test(s && s.color || "") ? s.color : pal[s && s.color] || pal.gold || SKY_COLORS.gold;
   const sp = s && s.style && SPECIAL_BY_KEY[s.style];
@@ -1710,6 +1719,13 @@ async function makeFirebase(cfg) {
       const s = await fs.getDocs(fs.query(fs.collection(db, "skies", id, "messages"), fs.orderBy("createdAt")));
       return s.docs.map((x) => ({ uid: x.id, ...x.data() }));
     },
+    async adminRemove(id, u) {                                    // admin : efface l'étoile et le message, la personne peut en réécrire une
+      const b = fs.writeBatch(db);
+      b.delete(d("skies", id, "messages", u)); b.delete(d("skies", id, "stars", u)); b.delete(d("skies", id, "redo", u));
+      await withTimeout(b.commit(), 30000);
+    },
+    async redoGet(id, u) { try { return (await withTimeout(fs.getDoc(d("skies", id, "redo", u || user()?.uid)), 10000)).exists(); } catch { return false; } },
+    async redoSet(id, u, on) { await withTimeout(on ? fs.setDoc(d("skies", id, "redo", u), {}) : fs.deleteDoc(d("skies", id, "redo", u)), 20000); },
     async removeStar(id, u) {
       const b = fs.writeBatch(db);
       b.delete(d("skies", id, "messages", u)); b.delete(d("skies", id, "stars", u));
@@ -1802,7 +1818,7 @@ function makeDemo() {
       const old = s.stars[uid];
       m = { ...m, av: wearable(m.av, walletOf(uid).owned) };
       if (m.edit) {
-        if (!old || at > old.createdAt + EDIT_MS) throw Object.assign(new Error("late"), { code: "permission-denied" });
+        if (!old || (at > old.createdAt + EDIT_MS && !s.redo?.[uid])) throw Object.assign(new Error("late"), { code: "permission-denied" });
         Object.assign(s.stars[uid], { from: m.from, kind: m.kind, color: m.color, av: m.av, sky: m.sky });
         Object.assign(s.messages[uid], { from: m.from, kind: m.kind, text: m.text }); save(); return;
       }
@@ -1887,6 +1903,12 @@ function makeDemo() {
       return Object.entries(s.messages).map(([u, v]) => ({ uid: u, ...v })).sort((a, b) => a.createdAt - b.createdAt);
     },
     async removeStar(id, u) { const s = db.skies[id]; delete s.stars[u]; delete s.messages[u]; (s.blocked = s.blocked || {})[u] = 1; save(); },
+    async adminRemove(id, u) { if (!isAdminUid(uid)) throw Object.assign(new Error("adm"), { code: "permission-denied" }); const s = db.skies[id]; delete s.stars[u]; delete s.messages[u]; if (s.redo) delete s.redo[u]; save(); },
+    async redoGet(id, u) { return !!db.skies[id]?.redo?.[u || uid]; },
+    async redoSet(id, u, on) {
+      const s = db.skies[id]; if (on && !isAdminUid(uid)) throw Object.assign(new Error("adm"), { code: "permission-denied" });
+      s.redo = s.redo || {}; if (on) s.redo[u] = 1; else delete s.redo[u]; save();
+    },
   };
   return api;
 }
@@ -2417,6 +2439,7 @@ const fromOf = (s) => (s?.anon ? t("mystery") : cleanName(s?.from));
 const itemKey = (cat, it) => cat + ":" + it.k;
 const owns = (st, cat, it) => meAdmin() || !it.need || !!st?.owned?.includes(itemKey(cat, it));
 const editLeft = (s) => (s && !s.anon ? Math.max(0, (s.createdAt || 0) + EDIT_MS - Date.now()) : 0);
+const canEdit = (s) => editLeft(s) > 0 || (!!state.redo && !!s && !s.anon && s.uid === api.uid);   // 15 min, ou autorisation de l'admin
 const myAv = () => ls.get("nujoum_avatar", DEFAULT_AV);
 const TITLES = [
   {"k": "reveur", "e": "🌙", "fr_m": "Rêveur d'étoiles", "fr_f": "Rêveuse d'étoiles", "ar_m": "حالم بالنجوم", "ar_f": "حالمة بالنجوم", "need": 0},
@@ -2515,7 +2538,7 @@ async function mount() {
   closeSheet();
   if (state.unsub) { state.unsub(); state.unsub = null; }
   (state.friendUnsubs || []).forEach((u) => u()); state.friendUnsubs = [];
-  state.sky = null; state.stars = []; state.starsLoaded = false; state.msgs = null; state.myMsg = null; state.owner = false; state.seen = new Set();
+  state.sky = null; state.stars = []; state.starsLoaded = false; state.msgs = null; state.myMsg = null; state.redo = false; state.owner = false; state.seen = new Set();
   state.opened = isOpen();
   if (state.msgUnsub) { state.msgUnsub(); state.msgUnsub = null; }
   if (state.vvOff) { state.vvOff(); state.vvOff = null; }
@@ -2531,6 +2554,7 @@ async function mount() {
     state.owner = await api.isOwner(sky);
     if (seq !== mountSeq) return;
     state.myMsg = await api.myMessage(sky.id);
+    state.redo = state.myMsg && !state.owner ? await api.redoGet(sky.id) : false;
     if (seq !== mountSeq) return;
     if (!state.owner) addFriend(sky);
     else if (!ls.get("nujoum_gpicked", false) && sky.avatar) { ls.set("nujoum_avatar", sky.avatar); ls.set("nujoum_gpicked", true); }
@@ -2545,7 +2569,7 @@ async function mount() {
       const wasFirst = first;
       if (first) { stars.forEach((s) => state.seen.add(s.uid)); first = false; }
       // la carte a été dessinée avant l'arrivée des étoiles : on réaffiche « Modifier mon étoile » si les 15 min ne sont pas finies
-      if (wasFirst && !state.owner && state.myMsg && !isOpen() && editLeft(stars.find((s) => s.uid === api.uid)) > 0 && !$("#sheetWrap.on")) renderSky();
+      if (wasFirst && !state.owner && state.myMsg && !isOpen() && canEdit(stars.find((s) => s.uid === api.uid)) && !$("#sheetWrap.on")) renderSky();
       else { paintStars(); paintCount(); }
       paintFav(stars);
       if (state.owner) setTimeout(() => { if (seq === mountSeq) adminCelebrate(sky.id, stars); }, 900);
@@ -3415,7 +3439,10 @@ function renderSky() {
     else {
       info.append(h("div", { class: "muted small-t", style: "margin-top:12px" }, t("opensIn")), countdownEl());
       const myStar = state.stars.find((x) => x.uid === api.uid), left = editLeft(myStar);
-      if (state.myMsg && left > 0) {
+      if (state.myMsg && left <= 0 && canEdit(myStar)) {
+        info.append(h("div", { class: "banner teal" }, "✏️", h("span", {}, t("redoBanner"))), h("button", { class: "btn ghost", type: "button", onclick: openDeposit }, t("editStar")));
+      }
+      else if (state.myMsg && left > 0) {
         info.append(h("div", { class: "banner teal" }, "✨", h("span", {}, t("canEdit", { m: Math.max(1, Math.ceil(left / 60e3)) }))),
           h("button", { class: "btn ghost", type: "button", onclick: openDeposit }, t("editStar")));
         clearTimeout(state.editTimer); state.editTimer = setTimeout(() => { if (state.sky?.id === sky.id && !$("#sheetWrap.on")) renderSky(); }, Math.min(left, 60e3) + 500);
@@ -3495,7 +3522,7 @@ async function paintHomeStars(my) {
 }
 function onStar(s) {
   if (isOpen() && state.owner) return openMessage(s.uid);
-  if (s.uid === api.uid && !isOpen() && editLeft(s) > 0) return openDeposit();
+  if (s.uid === api.uid && !isOpen() && canEdit(s)) return openDeposit();
   const adm = isAdminUid(s.uid), av = adm ? adminAv(s.av || DEFAULT_AV) : s.av || DEFAULT_AV;
   const giveBack = h("div");
   const addGive = (sid) => { if (sid && state.owner && !mine().some((m) => m.id === sid))
@@ -3506,11 +3533,35 @@ function onStar(s) {
     if (!b.dataset.armed) { b.dataset.armed = "1"; b.textContent = t("confirmHide"); setTimeout(() => { if (b.isConnected) { delete b.dataset.armed; b.textContent = t("deleteStar"); } }, 4000); return; }
     try { await api.removeStar(state.sky.id, s.uid); closeSheet(); toast(t("starDeleted")); } catch (e2) { console.error(e2); toast(errMsg(e2)); }
   } }, t("deleteStar")) : null;
+  const tools = meAdmin() && s.uid !== api.uid ? adminTools(s) : null;
   const txt = s.anon ? (isOpen() ? t("mysteryOpened") : t("mysterySealed"))
     : isOpen() ? t("openedStar", { f: cleanName(s.from), n: cleanName(state.sky.name) }) : t("sealed", { f: cleanName(s.from) });
   openSheet(s.anon ? t("mysteryTitle") : t("sealedTitle"),
     h("div", { class: "celebrate" }, s.anon ? h("div", { class: "mystery-av" }, "🤫") : h("div", { html: avatarSvg(av) }), h("b", {}, fromOf(s)), adm ? h("span", { class: "ttl admin-ttl" }, "👑\u00a0" + t("adminTitle")) : null,
-      h("p", { class: "muted", style: "margin:0" }, txt)), giveBack, del);
+      h("p", { class: "muted", style: "margin:0" }, txt)), giveBack, del, tools);
+}
+// Outils d'admin : supprimer l'étoile de quelqu'un (il peut en réécrire une) ou l'autoriser à modifier la sienne une fois
+function adminTools(s) {
+  const skyId = state.sky.id, box = h("div", { class: "adm-tools" }, h("div", { class: "adm-h" }, "👑 " + t("admTools")));
+  const del = h("button", { class: "btn ghost danger", type: "button", onclick: async () => {
+    if (!del.dataset.armed) { del.dataset.armed = "1"; del.textContent = t("admDeleteConfirm"); setTimeout(() => { if (del.isConnected) { delete del.dataset.armed; del.textContent = t("admDelete"); } }, 4000); return; }
+    del.disabled = true;
+    try { await api.adminRemove(skyId, s.uid); closeSheet(); toast(t("admDeleted")); } catch (e) { console.error(e); toast(errMsg(e)); del.disabled = false; }
+  } }, t("admDelete"));
+  box.append(del);
+  if (!s.anon && !isOpen()) {
+    const rb = h("button", { class: "btn ghost", type: "button", disabled: true }, "…");
+    let on = false;
+    const paint = () => { rb.textContent = on ? t("admRedoOff") : t("admRedo"); rb.disabled = false; };
+    api.redoGet(skyId, s.uid).then((x) => { on = x; paint(); });
+    rb.onclick = async () => {
+      rb.disabled = true;
+      try { await api.redoSet(skyId, s.uid, !on); on = !on; toast(on ? t("admRedoOn") : t("admRedoGone")); } catch (e) { console.error(e); toast(errMsg(e)); }
+      paint();
+    };
+    box.append(rb);
+  }
+  return box;
 }
 
 /* ---------- Feuilles ---------- */
@@ -3524,7 +3575,7 @@ function openDeposit() {
   let kind = KINDS[prev.kind] ? prev.kind : "wish";
   const myStar = state.stars.find((s) => s.uid === api.uid);
   const isEdit = !!state.myMsg;
-  if (isEdit && editLeft(myStar) <= 0) { renderSky(); return toast(t("editClosed")); }
+  if (isEdit && !canEdit(myStar)) { renderSky(); return toast(t("editClosed")); }
   // Étoiles spéciales : achetées à l'unité au moment d'écrire (seulement pour une nouvelle étoile)
   let style = "", wallet = null;
   const styleBox = h("div", { class: "styles" }), styleNote = h("div", { class: "muted small-t" });
@@ -3569,7 +3620,7 @@ function openDeposit() {
     if (isRude(text)) { err.textContent = t("filter"); return; }
     if (state.stars.some((s) => s.uid !== api.uid && !s.anon && norm(s.from) === norm(from))) { err.textContent = t("dupName", { n: from }); return; }
     const mine0 = state.stars.find((s) => s.uid === api.uid);
-    if (isEdit && editLeft(mine0) <= 0) { err.textContent = t("editClosed"); return; }
+    if (isEdit && !canEdit(mine0)) { err.textContent = t("editClosed"); return; }
     btn.disabled = true; err.textContent = "";
     const isNew = !isEdit, mySky = mine()[0]?.id || null, skyAtSubmit = state.sky.id, skyName = state.sky.name;
     try {
@@ -3587,7 +3638,10 @@ function openDeposit() {
         ls.set("nujoum_earn_" + (api.uid || "x"), earned(after));
         setTimeout(() => { afterSend(after, !!ss, !!res?.mutual); if (res?.mutual) toast(t("mutualGain", { n: cleanName(skyName) })); else if (meAdmin()) toast(t("favSent")); }, 1100);
       }
-      else toast(t("edited"));
+      else {
+        toast(t("edited"));
+        if (state.redo && editLeft(state.stars.find((x) => x.uid === api.uid)) <= 0) { state.redo = false; api.redoSet(skyAtSubmit, api.uid, false).catch(() => {}); renderSky(); }
+      }
     } catch (e2) { console.error(e2); err.textContent = isOpen() ? t("closed") : e2?.code === "permission-denied" ? (isEdit ? t("editClosed") : style ? t("styleFail") : t("blockedMsg")) : errMsg(e2); btn.disabled = false; }
   } },
     ls.get("nujoum_gpicked", false) ? null : [h("label", { class: "l" }, t("pickG")), genderPicker()],
@@ -3596,7 +3650,7 @@ function openDeposit() {
     h("label", { class: "l" }, t("color")), colorBox,
     isEdit ? null : [h("label", { class: "l" }, t("starStyle")), styleBox, styleNote],
     h("label", { class: "l" }, t("message")), textIn, counter,
-    h("p", { class: "muted small-t" }, isEdit ? t("canEdit", { m: Math.max(1, Math.ceil(editLeft(myStar) / 60e3)) }) : t("editRule")),
+    h("p", { class: "muted small-t" }, isEdit ? (editLeft(myStar) > 0 ? t("canEdit", { m: Math.max(1, Math.ceil(editLeft(myStar) / 60e3)) }) : t("redoBanner")) : t("editRule")),
     h("p", { class: "muted small-t" }, t("beKind")), err, btn);
   openSheet(state.myMsg ? t("editStar") : t("leaveStar"), form);
 }

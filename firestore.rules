@@ -118,7 +118,8 @@ service cloud.firestore {
     // L'auteur peut retirer son étoile avant l'ouverture ; le propriétaire peut toujours supprimer une étoile
     function canDelete(skyId, uid) {
       return (signedIn() && me() == uid && !opened()) || (exists(skyDoc(skyId)) && isOwner(skyId))
-        || (signedIn() && !opened() && exists(anonDoc(me())) && get(anonDoc(me())).data.aid == uid);
+        || (signedIn() && !opened() && exists(anonDoc(me())) && get(anonDoc(me())).data.aid == uid)
+        || isAdmin();
     }
     // Étoile mystère : une seule par compte (users/{uid}/private/anon, jamais modifiable),
     // rangée sous un identifiant au hasard pour que l'auteur ne soit pas visible.
@@ -144,6 +145,8 @@ service cloud.firestore {
         && request.resource.data.createdAt == request.time;
     }
     // Modification possible pendant 15 minutes après l'envoi ; la date d'envoi ne change pas
+    function redoOk(skyId, uid) { return exists(/databases/$(database)/documents/skies/$(skyId)/redo/$(uid)); }
+    function editOk(skyId, uid) { return editWindow() || (redoOk(skyId, uid) && request.resource.data.createdAt == resource.data.createdAt); }
     function editWindow() {
       return request.resource.data.createdAt == resource.data.createdAt
         && request.time < resource.data.createdAt + duration.value(15, 'm');
@@ -224,7 +227,7 @@ service cloud.firestore {
             && existsAfter(/databases/$(database)/documents/skies/$(skyId)/messages/$(uid)))
           || (canWriteAnon(skyId, uid) && validAnonStar()
             && existsAfter(/databases/$(database)/documents/skies/$(skyId)/messages/$(uid)));
-        allow update: if canWriteOwn(skyId, uid) && validStarBody() && editWindow()
+        allow update: if canWriteOwn(skyId, uid) && validStarBody() && editOk(skyId, uid)
           && request.resource.data.get('style', '') == resource.data.get('style', '');
         allow delete: if canDelete(skyId, uid);
       }
@@ -240,6 +243,13 @@ service cloud.firestore {
       }
 
       // Auteurs bloqués (étoile supprimée par le propriétaire)
+      match /redo/{uid} {
+        allow get: if signedIn() && (me() == uid || isAdmin());
+        allow list: if false;
+        allow create: if isAdmin() && request.resource.data.size() == 0 && exists(/databases/$(database)/documents/skies/$(skyId)/stars/$(uid));
+        allow update: if false;
+        allow delete: if isAdmin() || (signedIn() && me() == uid);
+      }
       match /blocked/{uid} {
         allow read: if false;
         allow create, update: if isOwner(skyId) && request.resource.data.size() == 0;
@@ -254,7 +264,7 @@ service cloud.firestore {
             && existsAfter(/databases/$(database)/documents/skies/$(skyId)/stars/$(uid)))
           || (canWriteAnon(skyId, uid) && validAnonMessage()
             && existsAfter(/databases/$(database)/documents/skies/$(skyId)/stars/$(uid)));
-        allow update: if canWriteOwn(skyId, uid) && validMessageBody() && editWindow();
+        allow update: if canWriteOwn(skyId, uid) && validMessageBody() && editOk(skyId, uid);
         allow delete: if canDelete(skyId, uid);
       }
     }
