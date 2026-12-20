@@ -660,7 +660,7 @@ const T = {
     collection: "Ma collection", myAvatar: "Mon avatar", edit: "Personnaliser", save: "Enregistrer", saved: "Avatar enregistré ✨",
     received: "reçues", given: "envoyées", points: "points",
     nextReward: "Prochaine récompense : {item} à {n} pts", allUnlocked: "Tu as tout débloqué, bravo !",
-    howPoints: "1 étoile reçue ou envoyée = 1 point ⭐",
+    howPoints: "Étoile reçue = 2 ⭐ · Échange avec un ami = +1 ⭐ chacun",
     unlocked: "🎁 Nouveau cadeau : {item} !", newUnlocks: "Nouvelles récompenses !",
     badges: "Badges", needPts: "{n} pts",
     tab_g: "Fille / Garçon", tab_skin: "Peau", tab_hair: "Cheveux", tab_eyes: "Yeux", tab_mouth: "Bouche", tab_outfit: "Tenue", tab_acc: "Accessoire", tab_theme: "Ciel",
@@ -799,7 +799,7 @@ const T = {
     collection: "مجموعتي", myAvatar: "أفاتاري", edit: "تخصيص", save: "حفظ", saved: "تم حفظ الأفاتار ✨",
     received: "مُستلَمة", given: "مُرسَلة", points: "نقاط",
     nextReward: "المكافأة القادمة: {item} عند {n} ⭐", allUnlocked: "فتحت كل شيء، أحسنت!",
-    howPoints: "كل نجمة تصلك أو ترسلها = نقطة واحدة ⭐",
+    howPoints: "نجمة تصلك = 2 ⭐ · تبادل مع صديق = ‎+1 ⭐ لكلٍّ منكما",
     unlocked: "🎁 هدية جديدة: {item}!", newUnlocks: "مكافآت جديدة!",
     badges: "الأوسمة", needPts: "{n} نقطة",
     tab_g: "بنت / ولد", tab_skin: "البشرة", tab_hair: "الشعر", tab_eyes: "العيون", tab_mouth: "الفم", tab_outfit: "اللباس", tab_acc: "الإكسسوارات", tab_theme: "السماء",
@@ -966,7 +966,7 @@ Object.assign(T.fr, {
   editAvatar: "Modifier mon avatar", editAvatarBtn: "🎨 Personnaliser mon avatar",
   collection: "Boutique & collection", tab_shop: "Étoiles spéciales",
   shopHint: "🛍️ Tes points sont ta monnaie : achète ce que tu veux dans la boutique.",
-  howPoints: "1 étoile reçue ou envoyée = 1 point ⭐ à dépenser dans la boutique",
+  howPoints: "Étoile reçue = 2 ⭐ · Échange avec un ami = +1 ⭐ chacun",
   basket: "Ton panier", missing: "Il te manque {k} ⭐", buySave: "Acheter ({n} ⭐) et enregistrer", bought: "Achat réussi ✨",
   loginToBuy: "Connecte-toi pour acheter", balance: "Tu as {p} à dépenser 🛍️", goShop: "🛍️ Aller à la boutique",
   gained: "+{n} ⭐ : de nouvelles étoiles sont arrivées !", afterSendSpecial: "Étoile spéciale envoyée 🌟", afterSendSwap: "Échange ! +1 ⭐ Bravo !",
@@ -982,7 +982,7 @@ Object.assign(T.ar, {
   editAvatar: "تعديل شخصيتي", editAvatarBtn: "🎨 تخصيص شخصيتي",
   collection: "المتجر والمجموعة", tab_shop: "نجوم خاصة",
   shopHint: "🛍️ نقاطك هي عملتك: اشترِ ما تريد من المتجر.", shopHint_f: "🛍️ نقاطك هي عملتك: اشتري ما تريدين من المتجر.",
-  howPoints: "كل نجمة تصلك أو ترسلها = نقطة ⭐ تنفقها في المتجر",
+  howPoints: "نجمة تصلك = 2 ⭐ · تبادل مع صديق = ‎+1 ⭐ لكلٍّ منكما",
   basket: "سلّتك", missing: "ينقصك {k} ⭐", buySave: "شراء ({n} ⭐) وحفظ", bought: "تمّ الشراء ✨",
   loginToBuy: "سجّل الدخول للشراء", loginToBuy_f: "سجّلي الدخول للشراء", balance: "لديك {p} للإنفاق 🛍️", goShop: "🛍️ إلى المتجر",
   gained: "+{n} ⭐: وصلتك نجوم جديدة!", afterSendSpecial: "أُرسلت النجمة الخاصة 🌟", afterSendSwap: "تبادل! ‎+1 ⭐ أحسنت!",
@@ -3154,7 +3154,7 @@ function progressEl(st) {
     h("div", { class: "next" }, t("shopHint")));
 }
 const ptsWord = (p) => p + " ⭐";
-// Points gagnés depuis la dernière visite (étoiles reçues ou envoyées)
+// Points gagnés depuis la dernière visite (étoiles reçues et échanges)
 function noteGain(st) {
   const key = "nujoum_earn_" + (api.uid || "x"), earn = earned(st), last = ls.get(key, null);
   if (last != null && earn > last) toast(t("gained", { n: earn - last }));
