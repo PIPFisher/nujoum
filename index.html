@@ -725,7 +725,7 @@ let lang = ls.get("nujoum_lang", null) || ((navigator.language || "").toLowerCas
 const t = (k, v = {}) => {
   if (lang === "ar" && USER_F.has(k) && T.ar[k + "_f"] && (() => { try { return parseAv(myAv()).g === 1; } catch { return false; } })()) k = k + "_f";
   let out = (T[lang][k] ?? T.fr[k] ?? k).replace(/\{(\w+)\}/g, (_, x) => v[x] ?? "");
-  if (lang === "fr" && v.n && /^[aeiouyâàéèêëîïôöûüh]/i.test(String(v.n))) out = out.replace(/\bde (?=[aeiouyâàéèêëîïôöûüh])/gi, "d'");   // « le ciel d'Amina »
+  if (lang === "fr" && v.n && /^[aeiouâàéèêëîïôöûü]/i.test(String(v.n))) out = out.replace(/\bde (?=[aeiouâàéèêëîïôöûü])/gi, "d'");   // « le ciel d'Amina », mais « de Yanis », « de Hamza »
   return out;
 };
 const $ = (s) => document.querySelector(s);
