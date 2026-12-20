@@ -262,6 +262,12 @@ body:has(.cta-bar) .sheet-wrap.on ~ .toast{bottom:auto}
 .bub.them{align-self:flex-start;background:#1e2456;border:1px solid var(--line);border-end-start-radius:5px}
 .bub .t{display:block;font-size:10.5px;opacity:.62;text-align:end;margin-top:2px;white-space:nowrap}
 .bub.pending{opacity:.65}
+.bub .t{display:flex;align-items:center;justify-content:flex-end;gap:3px;opacity:1}
+.bub.me .t{color:rgba(42,26,0,.6)}.bub.them .t{color:rgba(232,236,255,.6)}
+.tick{display:inline-flex;align-items:center;line-height:0}
+.bub.me .tick{color:rgba(42,26,0,.6)}.bub.me .tick.read{color:#0b63d6}
+.cprev{display:flex;align-items:center;gap:4px;min-width:0}.cprev > span:last-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cprev .tick{color:var(--muted);flex:none}.cprev .tick.read{color:#4fb6ff}
 .day{align-self:center;font-size:12px;color:var(--muted);padding:3px 12px;border-radius:12px;background:rgba(255,255,255,.06);margin:8px 0 4px}
 .composer{position:fixed;left:0;right:0;bottom:0;z-index:20;display:flex;gap:8px;align-items:flex-end;max-width:520px;margin:0 auto;padding:8px 12px calc(8px + env(safe-area-inset-bottom));background:rgba(7,11,31,.96);border-top:1px solid var(--line)}
 .composer textarea{flex:1;min-height:46px;max-height:120px;resize:none;border-radius:23px;padding:12px 16px;font-size:16px}
@@ -275,6 +281,8 @@ body:has(.cta-bar) .sheet-wrap.on ~ .toast{bottom:auto}
 .crow .cm b{display:block}
 .crow .cm span{display:block;font-size:13px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .crow .cm span.unr{color:var(--ink);font-weight:700}
+.crow .cm .cprev{display:flex}.crow .cm .cprev .tick{display:inline-flex;font-size:0}.crow .cm .cprev > span:last-child{display:block}
+.crow .cm .cprev.unr > span:last-child{color:var(--ink);font-weight:700}
 .crow .ct{font-size:11px;color:var(--muted);display:grid;justify-items:end;gap:4px;flex:none}
 .fchat{width:44px;height:44px;flex:none;border-radius:50%;border:1px solid var(--line);background:rgba(0,0,0,.25);font-size:18px;cursor:pointer;color:var(--ink)}
 body.in-chat footer{display:none}
@@ -584,6 +592,7 @@ const T = {
     blockUser: "Bloquer", blockConfirm: "Appuie encore pour bloquer {n} : il ou elle ne pourra plus t'écrire.", blocked: "Discussion bloquée", unblock: "Débloquer",
     youBlocked: "Tu as bloqué cette discussion.", theyBlocked: "Cette discussion n'est plus disponible.", deleteChat: "Masquer la discussion",
     tooFast: "Doucement ! Attends une seconde.", newMsgToast: "Nouveau message de {n}",
+    st_wait: "En cours d'envoi", st_sent: "Envoyé", st_got: "Distribué", st_read: "Vu",
     safetyNote: "Reste gentil·le. Ne donne jamais ton adresse ni ton numéro. Si quelque chose te gêne, parles-en à un parent.",
     unread: "{c} non lus", friendsToChat: "Discuter avec un ami", seeSky: "Voir son ciel", chatClosedHint: "Messages", msgEmpty: "Dis bonjour 👋", waitEdit: "Attends quelques secondes avant de modifier ton étoile.", blockedMsg: "Tu ne peux plus écrire dans ce ciel.", signedIn: "Connexion réussie ✓", onlyYou: "Visible seulement par toi",
     delAcct: "Supprimer mon compte et mon ciel", delConfirm: "Appuie encore pour tout supprimer (ton ciel et ses étoiles)", deleting: "Suppression…", deleted: "Compte supprimé",
@@ -722,6 +731,7 @@ const T = {
     blockUser: "حظر", blockConfirm: "اضغط مرة أخرى لحظر {n}: لن يستطيع مراسلتك بعد الآن.", blocked: "تم حظر المحادثة", unblock: "إلغاء الحظر",
     youBlocked: "لقد حظرت هذه المحادثة.", theyBlocked: "هذه المحادثة لم تعد متاحة.", deleteChat: "إخفاء المحادثة",
     tooFast: "على مهلك! انتظر ثانية.", newMsgToast: "رسالة جديدة من {n}",
+    st_wait: "جارٍ الإرسال", st_sent: "أُرسلت", st_got: "وصلت", st_read: "قُرئت",
     safetyNote: "كن لطيفاً. لا تعطِ أبداً عنوانك أو رقم هاتفك. إذا أزعجك شيء، أخبر أحد والديك.",
     unread: "{c} غير مقروءة", friendsToChat: "دردش مع صديق", seeSky: "شاهد السماء", chatClosedHint: "الرسائل", msgEmpty: "قل مرحباً 👋", waitEdit: "انتظر بضع ثوانٍ قبل تعديل نجمتك.", blockedMsg: "لم يعد بإمكانك الكتابة في هذه السماء.", signedIn: "تم تسجيل الدخول ✓", onlyYou: "لا يراه أحد غيرك",
     delAcct: "حذف حسابي وسمائي", delConfirm: "اضغط مرة أخرى لحذف كل شيء (سماؤك ونجومها)", deleting: "جارٍ الحذف…", deleted: "تم حذف الحساب",
@@ -1298,7 +1308,8 @@ async function makeFirebase(cfg) {
   const skyData = (id, x) => ({ id, ...x, lastSeen: x.lastSeen?.toMillis?.() || 0 });
   const ms = (v) => v?.toMillis?.() || 0;
   const chatData = (id, x) => ({ id, members: x.members || [], skies: x.skies || {}, last: x.last || {}, lastAt: ms(x.lastAt),
-    seen: Object.fromEntries(Object.entries(x.seen || {}).map(([k, v]) => [k, ms(v)])), blockedBy: x.blockedBy || [] });
+    seen: Object.fromEntries(Object.entries(x.seen || {}).map(([k, v]) => [k, ms(v)])),
+    got: Object.fromEntries(Object.entries(x.got || {}).map(([k, v]) => [k, ms(v)])), blockedBy: x.blockedBy || [] });
   const api = {
     mode: "live",
     get uid() { return user()?.uid || null; },
@@ -1459,6 +1470,7 @@ async function makeFirebase(cfg) {
       return b.commit();
     },
     async markSeen(cid) { const uid = user()?.uid; if (!uid) return; await fs.updateDoc(d("chats", cid), { ["seen." + uid]: fs.serverTimestamp() }).catch(() => {}); },
+    async markGot(cid) { const uid = user()?.uid; if (!uid) return; await fs.updateDoc(d("chats", cid), { ["got." + uid]: fs.serverTimestamp() }).catch(() => {}); },
     async setBlocked(cid, on) {
       const uid = need();
       await fs.updateDoc(d("chats", cid), { blockedBy: on ? fs.arrayUnion(uid) : fs.arrayRemove(uid) });
@@ -1645,6 +1657,7 @@ function makeDemo() {
       const at = Date.now(), id = "m" + rid(8); c.msgs.push({ id, from: uid, text, at }); c.lastAt = at; (c.lastBy = c.lastBy || {})[uid] = at; c.last = { from: uid, text: Array.from(text).slice(0, 100).join(""), id }; c.seen[uid] = at; save();
     },
     async markSeen(cid) { if (uid && db.chats?.[cid]) { db.chats[cid].seen[uid] = Date.now(); save(); } },
+    async markGot(cid) { if (uid && db.chats?.[cid]) { (db.chats[cid].got = db.chats[cid].got || {})[uid] = Date.now(); save(); } },
     async setBlocked(cid, on) { need(); const c = db.chats[cid]; c.blockedBy = on ? [...new Set([...c.blockedBy, uid])] : c.blockedBy.filter((x) => x !== uid); save(); },
     async deleteAccount() {
       need();
@@ -2657,6 +2670,27 @@ document.addEventListener("visibilitychange", () => maybeSeen());
 const chatHidden = () => ls.get("nujoum_hidden_chats_" + (api.uid || "x"), {});
 const otherOf = (c) => c.members.find((m) => m !== api.uid) || "";
 const isUnread = (c) => c.last?.from && c.last.from !== api.uid && c.lastAt > (c.seen?.[api.uid] || 0);
+// Coches comme WhatsApp : 🕓 en cours d'envoi, ✓ envoyé, ✓✓ distribué, ✓✓ bleu vu
+const TICK_SVG = {
+  wait: '<svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><circle cx="6" cy="6" r="4.6" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M6 3.5V6l1.7 1.1" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>',
+  sent: '<svg viewBox="0 0 13 11" width="14" height="11" aria-hidden="true"><path d="M1.5 6.2l3 2.9 7-7.4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  got: '<svg viewBox="0 0 18 11" width="18" height="11" aria-hidden="true"><path d="M1.2 6.2l3 2.9 7-7.4M7.8 8.4l.8.7 7-7.4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+};
+TICK_SVG.read = TICK_SVG.got;
+function msgStatus(m, c) {
+  if (m.pending) return "wait";
+  const o = c ? otherOf(c) : "", seen = c?.seen?.[o] || 0, got = Math.max(c?.got?.[o] || 0, seen);
+  return seen >= m.at ? "read" : got >= m.at ? "got" : "sent";
+}
+const tickEl = (st) => h("span", { class: "tick " + st, "aria-label": t("st_" + st), html: TICK_SVG[st] });
+const gotAsked = {};
+function markDelivered(list) {                    // signale « distribué » dès que l'appli reçoit le message
+  list.forEach((c) => {
+    if (!c.last?.from || c.last.from === api.uid || c.blockedBy?.length) return;
+    const have = Math.max(c.got?.[api.uid] || 0, c.seen?.[api.uid] || 0);
+    if (c.lastAt > have && gotAsked[c.id] !== c.lastAt) { gotAsked[c.id] = c.lastAt; api.markGot(c.id); }
+  });
+}
 const visibleChats = () => (state.chats || []).filter((c) => (c.last?.from || c.lastAt > (chatHidden()[c.id] || 0)) && !(chatHidden()[c.id] >= c.lastAt))
   .sort((a, b) => b.lastAt - a.lastAt);
 function startChatWatch() {
@@ -2677,7 +2711,9 @@ function startChatWatch() {
     });
     first = false;
     state.chatsLoaded = true;
+    markDelivered(list);
     paintChatBadge(); maybeSeen();
+    state.paintTicks?.();
     if (state.chatView && state.chatView !== "list") {
       if (!list.some((c) => c.id === state.chatView)) { toast(t("chatLocked")); return goChat("list"); }
       state.paintBlocked?.();
@@ -2730,10 +2766,12 @@ function fillChatRows(list) {
     const unr = isUnread(c);
     const fill = (sk) => {
       const av = sk?.avatar || DEFAULT_AV, on = sk && isOnline(sk.lastSeen);
-      const prev = c.last?.text ? (c.last.from === api.uid ? "✓ " : "") + c.last.text : t("msgEmpty");
+      const prev = c.last?.text ? c.last.text : t("msgEmpty");
+      const mineLast = c.last?.text && c.last.from === api.uid;
       row.replaceChildren(
         h("div", { class: "favatar" }, avatarImg(av), on ? h("i", { class: "dot" }) : null),
-        h("div", { class: "cm" }, h("b", { dir: "auto" }, sk ? cleanName(sk.name) : "…"), titleEl(sk), h("span", { class: unr ? "unr" : "", dir: "auto" }, prev)),
+        h("div", { class: "cm" }, h("b", { dir: "auto" }, sk ? cleanName(sk.name) : "…"), titleEl(sk),
+          h("span", { class: "cprev" + (unr ? " unr" : "") }, mineLast ? tickEl(msgStatus({ at: c.lastAt }, c)) : null, h("span", { dir: "auto" }, prev))),
         h("div", { class: "ct" }, c.last?.text ? timeLabel(c.lastAt) : "", unr ? h("i", { class: "dotbadge" }) : null));
     };
     fill(null); chatSky(c).then(fill).catch(() => {});
@@ -2778,6 +2816,15 @@ function renderChat(cid) {
     note.textContent = mineB ? t("youBlocked") : theirs ? t("theyBlocked") : "";
   };
   paintBlocked(); state.paintBlocked = paintBlocked;
+  state.paintTicks = () => {                       // l'ami a reçu / lu : on met à jour les coches
+    if (state.chatView !== cid || !box.isConnected) return;
+    const c = (state.chats || []).find((x) => x.id === cid);
+    box.querySelectorAll(".bub.me").forEach((b) => {
+      if (!b._m) return;
+      const st = msgStatus(b._m, c), old = b.querySelector(".tick");
+      if (old && !old.classList.contains(st)) old.replaceWith(tickEl(st));
+    });
+  };
   let lastCount = -1;
   state.msgUnsub = api.watchMsgs(cid, (msgs) => {
     if (state.chatView !== cid) return;
@@ -2789,8 +2836,12 @@ function renderChat(cid) {
     msgs.forEach((m) => {
       const dl = new Date(m.at).toDateString();
       if (dl !== lastDay) { lastDay = dl; nodes.push(h("div", { class: "day" }, dayLabel(m.at))); }
-      nodes.push(h("div", { class: "bub " + (m.from === api.uid ? "me" : "them") + (m.pending ? " pending" : "") }, h("span", { dir: "auto" }, String(m.text || "")),
-        h("span", { class: "t" }, new Date(m.at).toLocaleTimeString(lang === "ar" ? "ar-MA" : "fr-FR", { hour: "2-digit", minute: "2-digit" }))));
+      const me = m.from === api.uid;
+      const b = h("div", { class: "bub " + (me ? "me" : "them") + (m.pending ? " pending" : "") }, h("span", { dir: "auto" }, String(m.text || "")),
+        h("span", { class: "t" }, new Date(m.at).toLocaleTimeString(lang === "ar" ? "ar-MA" : "fr-FR", { hour: "2-digit", minute: "2-digit" }),
+          me ? tickEl(msgStatus(m, (state.chats || []).find((x) => x.id === cid))) : null));
+      if (me) b._m = m;
+      nodes.push(b);
     });
     box.replaceChildren(...nodes);
     if (stick) setTimeout(toBottom, 30);

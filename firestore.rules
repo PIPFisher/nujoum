@@ -187,7 +187,7 @@ service cloud.firestore {
     }
     function validChatUpdate(d, old) {
       let keys = d.diff(old).affectedKeys();
-      return keys.hasOnly(['last', 'lastAt', 'lastBy', 'seen', 'blockedBy'])
+      return keys.hasOnly(['last', 'lastAt', 'lastBy', 'seen', 'got', 'blockedBy'])
         && (!keys.hasAny(['last', 'lastAt', 'lastBy']) || (
               d.lastAt == request.time
               && d.lastBy.diff(old.get('lastBy', {})).affectedKeys().hasOnly([me()]) && d.lastBy[me()] == request.time
@@ -196,6 +196,8 @@ service cloud.firestore {
               && d.last.text is string && d.last.text.size() <= 100
               && old.blockedBy.size() == 0 && d.blockedBy.size() == 0))
         && (!keys.hasAny(['seen']) || (d.seen.diff(old.seen).affectedKeys().hasOnly([me()]) && d.seen[me()] == request.time))
+        // « Distribué » : chacun ne peut marquer que sa propre réception
+        && (!keys.hasAny(['got']) || (d.got.diff(old.get('got', {})).affectedKeys().hasOnly([me()]) && d.got[me()] == request.time))
         && (!keys.hasAny(['blockedBy']) || (
               d.blockedBy.toSet().difference(old.blockedBy.toSet()).hasOnly([me()])
               && old.blockedBy.toSet().difference(d.blockedBy.toSet()).hasOnly([me()])));
