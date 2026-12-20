@@ -3388,7 +3388,7 @@ async function paintHomeStars(my) {
     const size = { wish: 28, doua: 26, memory: 24, thanks: 24 }[s.kind] || 26;
     return h("button", {
       class: "star" + (s.anon ? " mystery" : "") + starClass(s, placed.length), type: "button",
-      style: `left:${x.toFixed(1)}%;top:${y.toFixed(1)}%;--s:${size}px;--dl:${(seeded(s.uid)() * 3).toFixed(2)}s`,
+      style: `left:${x.toFixed(1)}%;top:${(y * 0.78).toFixed(1)}%;--s:${size}px;--dl:${(seeded(s.uid)() * 3).toFixed(2)}s`,
       "aria-label": t("goMySky"), html: starInner(s, COLORS), onclick: () => go(my.id),
     });
   }));
