@@ -133,6 +133,13 @@ footer{text-align:center;color:var(--muted);font-size:13px;margin-top:24px}
 .av{display:block}
 .sky .host{position:absolute;left:3%;bottom:2%;width:68px;filter:drop-shadow(0 4px 10px rgba(0,0,0,.5));pointer-events:none}
 .sky.small .host{width:56px}
+.host-btn{position:absolute;left:3%;bottom:2%;width:68px;background:none;border:0;padding:0;margin:0;cursor:pointer;z-index:3;-webkit-tap-highlight-color:transparent}
+.sky.small .host-btn{width:56px}
+.host-btn .host{position:static;width:100%;display:block}
+.edit-badge{position:absolute;top:-4px;right:-6px;width:24px;height:24px;border-radius:50%;background:var(--gold);display:grid;place-items:center;font-size:12px;box-shadow:0 2px 8px rgba(0,0,0,.45);border:2px solid #0b1030}
+.me-av{position:relative;background:none;border:0;padding:0;cursor:pointer;flex:none}
+.me-av .edit-badge{top:-2px;right:-2px}
+
 .me{display:flex;gap:14px;align-items:center}
 .me .av{width:84px;flex:none;background:rgba(255,255,255,.05);border-radius:20px;border:1px solid var(--line)}
 .stats{display:flex;gap:8px;margin-top:10px}
@@ -903,6 +910,7 @@ T.ar.chatEmpty = "لا توجد محادثات بعد. عندما يكتب كل 
 T.fr.nextReward = "Prochaine récompense : {item} à {n} ⭐";
 // Boutique, étoiles spéciales, modification pendant 15 minutes
 Object.assign(T.fr, {
+  editAvatar: "Modifier mon avatar", editAvatarBtn: "🎨 Personnaliser mon avatar",
   collection: "Boutique & collection", tab_shop: "Étoiles spéciales",
   shopHint: "🛍️ Tes points sont ta monnaie : achète ce que tu veux dans la boutique.",
   howPoints: "1 étoile reçue ou envoyée = 1 point ⭐ à dépenser dans la boutique",
@@ -918,6 +926,7 @@ Object.assign(T.fr, {
   mysteryShop: "Une seule par compte, ton nom reste caché",
 });
 Object.assign(T.ar, {
+  editAvatar: "تعديل شخصيتي", editAvatarBtn: "🎨 تخصيص شخصيتي",
   collection: "المتجر والمجموعة", tab_shop: "نجوم خاصة",
   shopHint: "🛍️ نقاطك هي عملتك: اشترِ ما تريد من المتجر.", shopHint_f: "🛍️ نقاطك هي عملتك: اشتري ما تريدين من المتجر.",
   howPoints: "كل نجمة تصلك أو ترسلها = نقطة ⭐ تنفقها في المتجر",
@@ -2262,7 +2271,7 @@ function demoBar() {
     } }, t("wipeAll")) : null);
 }
 
-function skyEl({ small = false, withStars = false, theme = "night", host = null } = {}) {
+function skyEl({ small = false, withStars = false, theme = "night", host = null, onHost = null } = {}) {
   theme = validTheme(theme);
   const rnd = seeded("dust" + (state.id || "home"));
   const dust = h("div", { class: "dust" });
@@ -2276,7 +2285,9 @@ function skyEl({ small = false, withStars = false, theme = "night", host = null 
     theme === "lanterns" ? h("div", { html: LANTERNS }) : null,
     h("div", { html: '<svg class="moon" viewBox="0 0 100 100" aria-hidden="true"><use href="#moon"/></svg>' }),
     h("div", { html: skylineFor(theme) }),
-    host ? h("div", { html: avatarSvg(host, "av host") }) : null,
+    host && onHost ? h("button", { class: "host-btn", type: "button", "aria-label": t("editAvatar"), onclick: onHost },
+      h("div", { html: avatarSvg(host, "av host") }), h("span", { class: "edit-badge", "aria-hidden": "true" }, "✏️"))
+      : host ? h("div", { html: avatarSvg(host, "av host") }) : null,
     withStars ? h("div", { class: "stars", id: "stars" }) : null);
 }
 
@@ -2422,6 +2433,7 @@ function openAccount() {
       h("div", {}, h("div", { class: "muted small-t" }, t("googleAcct")), h("div", { class: "acct-mail", dir: "ltr" }, me.email || api.email()),
         h("div", { class: "acct-note" }, "🔒 " + t("onlyYou")),
         h("div", { class: "muted small-t", style: "margin-top:4px" }, me.sky ? t("skyOf", { n: me.sky.name }) : t("noSkyYet")))),
+    h("button", { class: "btn ghost", type: "button", onclick: () => openCollection(me.sky?.id || null) }, t("editAvatarBtn")),
     me.sky ? h("button", { class: "btn primary", type: "button", onclick: () => go(me.sky.id) }, "🌙 ", t("goMySky"))
       : h("button", { class: "btn primary", type: "button", onclick: () => go(null) }, "🌙 ", t("createOwn")),
     h("button", { class: "btn ghost", type: "button", onclick: async () => {
@@ -2455,7 +2467,8 @@ function refreshMe() {
     state.me = me; ls.set("nujoum_me", me);
     if (me?.sky) {
       setMySky(me.sky);
-      if (me.sky.avatar && (!prev || prev.uid !== uid)) { ls.set("nujoum_avatar", me.sky.avatar); ls.set("nujoum_gpicked", true); }
+      if (me.sky.avatar) { ls.set("nujoum_avatar", me.sky.avatar); ls.set("nujoum_gpicked", true); }
+      if (typeof me.sky.title === "string") ls.set("nujoum_title", me.sky.title);
       if (me.sky.theme) ls.set("nujoum_theme", me.sky.theme);
     }
     return me;
@@ -2513,13 +2526,14 @@ async function doCreate(name) {          // aussi appelée au retour de la page 
 function renderHome() {
   const owned = mine();
   const my = owned[0];
-  const parts = [demoBar(), skyEl({ small: true, host: myAv() })];
+  const parts = [demoBar(), skyEl({ small: true, host: myAv(), onHost: my ? () => openCollection(my.id) : null })];
   const open = isOpen();
 
   if (my) {
     const statBox = h("div", { id: "progress" });
     parts.push(h("div", { class: "card" },
-      h("div", { class: "me" }, h("div", { html: avatarSvg(myAv()) }),
+      h("div", { class: "me" }, h("button", { class: "me-av", type: "button", "aria-label": t("editAvatar"), onclick: () => openCollection(my.id) },
+        h("div", { html: avatarSvg(myAv()) }), h("span", { class: "edit-badge", "aria-hidden": "true" }, "✏️")),
         h("div", {}, h("h1", { class: "title", style: "font-size:26px" }, t("skyOf", { n: my.name })), titleEl({ title: my.title, avatar: myAv() }), h("div", { class: "muted small-t" }, t("writeFriends")))),
       statBox,
       h("button", { class: "btn primary", type: "button", onclick: () => go(my.id) }, "🌙 ", t("goMySky")),
@@ -2957,7 +2971,7 @@ function paintCount() {
 
 function renderSky() {
   const sky = state.sky, open = isOpen();
-  const parts = [demoBar(), skyEl({ withStars: true, theme: sky.theme, host: sky.avatar || DEFAULT_AV })];
+  const parts = [demoBar(), skyEl({ withStars: true, theme: sky.theme, host: sky.avatar || DEFAULT_AV, onHost: state.owner ? () => openCollection(sky.id) : null })];
 
   const info = h("div", { class: "card" },
     h("h1", { class: "title" }, t("skyOf", { n: sky.name })), titleEl(sky),
