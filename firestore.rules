@@ -49,7 +49,7 @@ service cloud.firestore {
     function newGiverIn(s, g) { return !exists(giverDoc(s, g)) && existsAfter(giverDoc(s, g)); }
     function newGiver(s) {
       return newGiverIn(s, me())
-        || (!exists(anonDoc(me())) && existsAfter(anonDoc(me())) && newGiverIn(s, getAfter(anonDoc(me())).data.aid));
+        || (exists(anonDoc(me())) && newGiverIn(s, get(anonDoc(me())).data.aid));
     }
     function newPair(a, b) {
       return (me() == a || me() == b) && a != b && !exists(pairDoc(pid(a, b))) && existsAfter(pairDoc(pid(a, b)));
@@ -214,11 +214,9 @@ service cloud.firestore {
       match /stars/{uid} {
         allow read: if true;
         allow create: if (canWriteOwn(skyId, uid) && validStar()
-            && existsAfter(/databases/$(database)/documents/skies/$(skyId)/messages/$(uid))
-            && existsAfter(giverDoc(skyId, uid)))
+            && existsAfter(/databases/$(database)/documents/skies/$(skyId)/messages/$(uid)))
           || (canWriteAnon(skyId, uid) && validAnonStar()
-            && existsAfter(/databases/$(database)/documents/skies/$(skyId)/messages/$(uid))
-            && existsAfter(giverDoc(skyId, uid)));
+            && existsAfter(/databases/$(database)/documents/skies/$(skyId)/messages/$(uid)));
         allow update: if canWriteOwn(skyId, uid) && validStarBody() && editWindow()
           && request.resource.data.get('style', '') == resource.data.get('style', '');
         allow delete: if canDelete(skyId, uid);
@@ -229,8 +227,8 @@ service cloud.firestore {
         allow get: if signedIn() && me() == gid;
         allow list: if false;
         allow create: if signedIn() && request.resource.data.size() == 0
-          && existsAfter(/databases/$(database)/documents/skies/$(skyId)/stars/$(gid))
-          && (gid == me() || (!exists(anonDoc(me())) && getAfter(anonDoc(me())).data.aid == gid));
+          && exists(/databases/$(database)/documents/skies/$(skyId)/stars/$(gid))
+          && (gid == me() || (exists(anonDoc(me())) && get(anonDoc(me())).data.aid == gid));
         allow update, delete: if false;
       }
 

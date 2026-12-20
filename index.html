@@ -1470,31 +1470,34 @@ async function makeFirebase(cfg) {
       b.set(d("skies", id, "messages", uid), { from: m.from, kind: m.kind, text: m.text, createdAt: ts });
       b.set(d("users", uid, "given", id), { at: ts });
       if (m.style && m.price) b.set(d("users", uid, "private", "wallet"), { owned: m.wallet?.owned || [], spent: (m.wallet?.wSpent | 0) + m.price, at: ts });
-      // Points : première étoile de ce compte dans ce ciel (+2 pour l'ami), et échange si l'ami m'avait déjà écrit (+1 chacun)
-      const own = m.owner && m.owner !== uid ? m.owner : null, pairRef = own ? d("pairs", pairId(uid, own)) : null;
-      const [first, back, pairDone] = await Promise.all([
-        fs.getDoc(d("skies", id, "givers", uid)).then((x) => !x.exists()).catch(() => true),
-        m.sky && own ? fs.getDoc(d("skies", m.sky, "stars", own)).then((x) => x.exists() && !x.data().anon).catch(() => false) : false,
-        pairRef && m.sky ? fs.getDoc(pairRef).then((x) => x.exists()).catch(() => true) : true]);
-      if (first) {
-        b.set(d("skies", id, "givers", uid), {});
-        b.update(d("skies", id), { recv: fs.increment(1) });
-        if (m.sky) b.update(d("skies", m.sky), { gave: fs.increment(1), gaveTo: id });
-      }
       await withTimeout(b.commit(), 45000);
       if (state.givenCache?.uid === uid && !state.givenCache.ids.includes(id)) state.givenCache.ids.push(id);
-      // Échange (l'ami m'avait déjà écrit) : écrit à part, après l'étoile ; s'il échoue, l'étoile reste envoyée
-      let mutual = false;
-      if (back && !pairDone) {
-        try {
-          const e = fs.writeBatch(db);
-          e.set(pairRef, { m: [uid, own].sort() });
-          e.update(d("skies", id), { mut: fs.increment(1), mutWith: uid });
-          e.update(d("skies", m.sky), { mut: fs.increment(1), mutWith: own });
-          await withTimeout(e.commit(), 30000); mutual = true;
-        } catch (e2) { console.warn("échange", e2); }
+      const r = await api.claim(id, m.owner, m.sky).catch((e) => { console.warn("points", e); return {}; });
+      return { mutual: !!r.mutual };
+    },
+    // Points : enregistrés à part, après l'étoile (et rattrapés plus tard si besoin). Le serveur vérifie tout.
+    async claim(id, owner, mySky) {
+      const uid = user()?.uid; if (!uid || !id) return {};
+      const gref = d("skies", id, "givers", uid);
+      if (!(await fs.getDoc(gref)).exists()) {
+        const b1 = fs.writeBatch(db);
+        b1.set(gref, {});
+        b1.update(d("skies", id), { recv: fs.increment(1) });
+        if (mySky) b1.update(d("skies", mySky), { gave: fs.increment(1), gaveTo: id });
+        await withTimeout(b1.commit(), 30000);
       }
-      return { mutual };
+      if (!mySky || !owner || owner === uid) return {};
+      const pref = d("pairs", pairId(uid, owner));
+      const [back, done] = await Promise.all([
+        fs.getDoc(d("skies", mySky, "stars", owner)).then((x) => x.exists() && !x.data().anon).catch(() => false),
+        fs.getDoc(pref).then((x) => x.exists()).catch(() => true)]);
+      if (!back || done) return {};
+      const b2 = fs.writeBatch(db);
+      b2.set(pref, { m: [uid, owner].sort() });
+      b2.update(d("skies", id), { mut: fs.increment(1), mutWith: uid });
+      b2.update(d("skies", mySky), { mut: fs.increment(1), mutWith: owner });
+      await withTimeout(b2.commit(), 30000);
+      return { mutual: true };
     },
     async counts(skyId) {                                         // compteurs du ciel (tenus par le serveur) + porte-monnaie
       const uid = user()?.uid;
@@ -1519,9 +1522,13 @@ async function makeFirebase(cfg) {
       b.set(sref, { from: "?", kind: m.kind, color: m.color, anon: true, createdAt: ts });
       b.set(d("skies", id, "messages", aid), { from: "?", kind: m.kind, text: m.text, anon: true, createdAt: ts });
       b.set(d("users", uid, "private", "anon"), { sky: id, aid, createdAt: ts });
-      b.set(d("skies", id, "givers", aid), {});                    // +2 points pour l'ami
-      b.update(d("skies", id), { recv: fs.increment(1) });
       await withTimeout(b.commit(), 45000);
+      try {                                                         // +2 points pour l'ami, à part
+        const b1 = fs.writeBatch(db);
+        b1.set(d("skies", id, "givers", aid), {});
+        b1.update(d("skies", id), { recv: fs.increment(1) });
+        await withTimeout(b1.commit(), 30000);
+      } catch (e) { console.warn("points mystère", e); }
     },
     async skyOf(uid) { const a = await withTimeout(fs.getDoc(d("accounts", uid)), 15000); return a.exists() ? a.data().sky : null; },
     /* --- Chat --- */
@@ -1728,6 +1735,7 @@ function makeDemo() {
       db.wallet[uid] = { owned: [...w.owned, ...fresh], spent: w.spent + cost }; save();
     },
     async anonUsed() { return !!(uid && db.anon?.[uid]); },
+    async claim() { return {}; },
     async saveAnon(id, m) {
       need(); db.anon = db.anon || {};
       const s = db.skies[id];
@@ -2410,6 +2418,9 @@ async function mount() {
       // la carte a été dessinée avant l'arrivée des étoiles : on réaffiche « Modifier mon étoile » si les 15 min ne sont pas finies
       if (wasFirst && !state.owner && state.myMsg && !isOpen() && editLeft(stars.find((s) => s.uid === api.uid)) > 0 && !$("#sheetWrap.on")) renderSky();
       else { paintStars(); paintCount(); }
+      if (!state.owner && api.uid && stars.some((s) => s.uid === api.uid) && !(state.claimed = state.claimed || new Set()).has(sky.id)) {
+        state.claimed.add(sky.id); api.claim(sky.id, sky.ownerUid, mine()[0]?.id || null).catch((e) => console.warn("rattrapage points", e));
+      }
       if (state.owner) {
         const prev = state.stats;
         state.stats = await api.counts(sky.id);
