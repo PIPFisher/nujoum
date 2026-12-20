@@ -118,6 +118,10 @@ label.l{display:block;font-weight:700;margin:16px 0 7px;font-size:14px;color:var
 .err{color:#ffb4b4;font-size:14px;margin-top:8px;min-height:1em}
 .steps{display:grid;gap:10px;margin:16px 0 4px;padding:0;list-style:none}
 .steps li{display:flex;gap:12px;align-items:center;font-size:15px}
+.about{display:grid;gap:12px;margin:12px 0 6px;padding:0;list-style:none}
+.about li{display:flex;gap:12px;align-items:flex-start;line-height:1.35}
+.about .ic{flex:none;width:38px;height:38px;border-radius:12px;display:grid;place-items:center;font-size:19px;background:rgba(246,196,83,.12);border:1px solid rgba(246,196,83,.3)}
+.about b{display:block;font-size:15.5px}.about span.d{font-size:14px;color:var(--muted)}
 .steps b{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:rgba(246,196,83,.15);color:var(--gold);border:1px solid rgba(246,196,83,.4)}
 .code{font-family:ui-monospace,Menlo,monospace;font-size:21px;letter-spacing:2px;background:rgba(0,0,0,.3);border:1px dashed var(--gold);
   border-radius:14px;padding:12px;text-align:center;direction:ltr;margin-top:10px;user-select:all}
@@ -805,7 +809,7 @@ const T = {
     collection: "مجموعتي", myAvatar: "أفاتاري", edit: "تخصيص", save: "حفظ", saved: "تم حفظ الأفاتار ✨",
     received: "مُستلَمة", given: "مُرسَلة", points: "نقاط",
     nextReward: "المكافأة القادمة: {item} عند {n} ⭐", allUnlocked: "فتحت كل شيء، أحسنت!",
-    howPoints: "نجمة تصلك = 2 ⭐ · تبادل مع صديق = ‎+1 ⭐ لكلٍّ منكما",
+    howPoints: "نجمة تصلك = 2 ⭐ · تبادل مع صديق = نقطة ⭐ إضافية لكلٍّ منكما",
     unlocked: "🎁 هدية جديدة: {item}!", newUnlocks: "مكافآت جديدة!",
     badges: "الأوسمة", needPts: "{n} نقطة",
     tab_g: "بنت / ولد", tab_skin: "البشرة", tab_hair: "الشعر", tab_eyes: "العيون", tab_mouth: "الفم", tab_outfit: "اللباس", tab_acc: "الإكسسوارات", tab_theme: "السماء",
@@ -955,18 +959,36 @@ Object.assign(T.fr, {
   rankIs: "Rang : {n}", rankNext: "Encore {k} étoiles reçues pour devenir {n}", rankNext1: "Encore 1 étoile reçue pour devenir {n}", rankTop: "Rang maximum 👑",
   rankNeed: "Réservé au rang {n} ({k} étoiles reçues)",
   mutualGain: "Échange d'étoiles avec {n} ! +1 ⭐ pour toi et pour {n}",
-  myPts: "Mes points : {n}", inviteBtn: "📨 Inviter à créer son ciel", inviteNote: "Ce lien ouvre Nujoum sans ton ciel : chacun crée le sien.",
+  myPts: "Mes points : {n}",
+  aboutLink: "❓ C'est quoi Nujoum ?", aboutTitle: "C'est quoi Nujoum ? 🌙",
+  aboutIntro: "Un ciel d'étoiles pour le Nouvel An. Tes amis y déposent des messages secrets, et tout s'ouvre le 31 décembre à minuit.",
+  about1: "Crée ton ciel", about1d: "Avec ton compte Google, en une minute.",
+  about2: "Partage ton code", about2d: "Sur WhatsApp ou en le donnant à tes amis (ex. ABC-DEF).",
+  about3: "Reçois des étoiles", about3d: "Un vœu, une dou'a, un souvenir ou un merci.",
+  about4: "Surprise à minuit", about4d: "Personne ne peut les lire avant le 31 décembre à minuit, même toi.",
+  about5: "Gagne des points", about5d: "Étoile reçue = 2 ⭐, échange = +1 ⭐ chacun. Avec, tu habilles ton avatar et tu débloques des titres.",
+  aboutShareLbl: "Pour l'expliquer à tes amis :", aboutCopy: "Copier l'explication", aboutCopied: "Explication copiée",
+  aboutText: "🌙 Nujoum, c'est un ciel d'étoiles pour le Nouvel An.\n1. Crée ton ciel (compte Google, 1 minute)\n2. Envoie ton code à tes amis\n3. Ils t'écrivent des étoiles secrètes\n4. Tout s'ouvre le 31 décembre à minuit 🎆", inviteBtn: "📨 Inviter à créer son ciel", inviteNote: "Ce lien ouvre Nujoum sans ton ciel : chacun crée le sien.",
   inviteText: "Crée ton ciel d'étoiles Nujoum ✨ Tes amis y déposent des messages qui s'ouvrent le 31 décembre à minuit 🌙",
   md_r: "{n} étoiles reçues", md_r1: "1 étoile reçue", md_m: "{n} échanges", md_m1: "1 échange", md_g: "{n} étoiles envoyées", md_g1: "1 étoile envoyée",
   hide: "Retirer de mon ciel", confirmHide: "Retirer cette étoile ? Tu gardes tes points.", hidden: "Étoile retirée de ton ciel",
 });
 Object.assign(T.ar, {
-  howPoints: "نجمة تصلك = 2 ⭐ · تبادل مع صديق (كلٌّ يكتب في سماء الآخر) = ‎+1 ⭐ لكلٍّ منكما. الإرسال دون ردّ لا يربح شيئاً.",
+  howPoints: "نجمة تصلك = 2 ⭐ · تبادل مع صديق (كلٌّ يكتب في سماء الآخر) = ⁦+1⁩ ⭐ لكلٍّ منكما. الإرسال دون ردّ لا يربح شيئاً.",
   badges: "الميداليات", swap1: "تبادل", swaps: "تبادلات",
   rankIs: "الرتبة: {n}", rankNext: "بقي {k} نجوم مُستلَمة لتصل إلى {n}", rankNext1: "بقيت نجمة واحدة لتصل إلى {n}", rankTop: "أعلى رتبة 👑",
   rankNeed: "مخصّص لرتبة {n} ({k} نجمة مُستلَمة)",
-  mutualGain: "تبادل نجوم مع {n}! ‎+1 ⭐ لك ولـ{n}",
-  myPts: "نقاطي: {n}", inviteBtn: "📨 ادعُ أصدقاءك لإنشاء سمائهم", inviteNote: "هذا الرابط يفتح Nujoum بدون سمائك: كل واحد ينشئ سماءه.",
+  mutualGain: "تبادل نجوم مع {n}! ⁦+1⁩ ⭐ لك ولـ{n}",
+  myPts: "نقاطي: {n}",
+  aboutLink: "❓ ما هو نجوم؟", aboutTitle: "ما هو نجوم؟ 🌙",
+  aboutIntro: "سماء نجوم لرأس السنة. يترك فيها أصدقاؤك رسائل سرّية، وتُفتح كلها ليلة 31 ديسمبر عند منتصف الليل.",
+  about1: "أنشئ سماءك", about1d: "بحساب Google، في دقيقة واحدة.",
+  about2: "شارك رمزك", about2d: "عبر واتساب أو بإعطائه لأصدقائك (مثل ⁦ABC‑DEF⁩).",
+  about3: "استقبل النجوم", about3d: "أمنية، دعاء، ذكرى أو كلمة شكر.",
+  about4: "مفاجأة عند منتصف الليل", about4d: "لا أحد يستطيع قراءتها قبل 31 ديسمبر عند منتصف الليل، ولا حتى أنت.",
+  about5: "اربح النقاط", about5d: "كل نجمة تصلك = 2 ⭐، وكل تبادل = نقطة ⭐ إضافية لكل واحد. بها تزيّن شخصيتك وتفتح ألقاباً.",
+  aboutShareLbl: "لتشرحه لأصدقائك:", aboutCopy: "انسخ الشرح", aboutCopied: "تم نسخ الشرح",
+  aboutText: "🌙 نجوم: سماء نجوم لرأس السنة.\n1. أنشئ سماءك (حساب Google، دقيقة واحدة)\n2. أرسل رمزك لأصدقائك\n3. يكتبون لك نجوماً سرّية\n4. تُفتح كلها ليلة 31 ديسمبر عند منتصف الليل 🎆", inviteBtn: "📨 ادعُ أصدقاءك لإنشاء سمائهم", inviteNote: "هذا الرابط يفتح Nujoum بدون سمائك: كل واحد ينشئ سماءه.",
   inviteText: "أنشئ سماء نجومك على Nujoum ✨ يترك فيها أصدقاؤك رسائل تُفتح ليلة 31 ديسمبر عند منتصف الليل 🌙",
   md_r: "النجوم المُستلَمة: {n}", md_r1: "أول نجمة تصلك", md_m: "التبادلات: {n}", md_m1: "أول تبادل", md_g: "النجوم المُرسَلة: {n}", md_g1: "أول نجمة ترسلها",
   hide: "إزالة من سمائي", confirmHide: "إزالة هذه النجمة؟ ستحتفظ بنقاطك.", hidden: "أُزيلت النجمة من سمائك",
@@ -992,10 +1014,10 @@ Object.assign(T.ar, {
   editAvatar: "تعديل شخصيتي", editAvatarBtn: "🎨 تخصيص شخصيتي",
   collection: "المتجر والمجموعة", tab_shop: "نجوم خاصة",
   shopHint: "🛍️ نقاطك هي عملتك: اشترِ ما تريد من المتجر.", shopHint_f: "🛍️ نقاطك هي عملتك: اشتري ما تريدين من المتجر.",
-  howPoints: "نجمة تصلك = 2 ⭐ · تبادل مع صديق = ‎+1 ⭐ لكلٍّ منكما",
+  howPoints: "نجمة تصلك = 2 ⭐ · تبادل مع صديق = نقطة ⭐ إضافية لكلٍّ منكما",
   basket: "سلّتك", missing: "ينقصك {k} ⭐", buySave: "شراء ({n} ⭐) وحفظ", bought: "تمّ الشراء ✨",
   loginToBuy: "سجّل الدخول للشراء", loginToBuy_f: "سجّلي الدخول للشراء", balance: "لديك {p} للإنفاق 🛍️", goShop: "🛍️ إلى المتجر",
-  gained: "+{n} ⭐: وصلتك نجوم جديدة!", afterSendSpecial: "أُرسلت النجمة الخاصة 🌟", afterSendSwap: "تبادل! ‎+1 ⭐ أحسنت!",
+  gained: "+{n} ⭐: وصلتك نجوم جديدة!", afterSendSpecial: "أُرسلت النجمة الخاصة 🌟", afterSendSwap: "تبادل! ⁦+1⁩ ⭐ أحسنت!",
   canEdit: "تمّ إرسال نجمتك ✨ الوقت المتبقي لتعديلها: {m} د.",
   sentLocked: "نجمتك في مكانها ✨ ستُفتح ليلة 31 ديسمبر عند منتصف الليل.",
   editClosed: "مرّت الـ15 دقيقة: لم يعد بالإمكان تعديل نجمتك.",
@@ -2528,13 +2550,27 @@ function renderError(detail) {
 }
 
 const siteHome = () => (CONFIG.siteUrl ? CONFIG.siteUrl.replace(/\/$/, "") + "/" : location.origin + location.pathname);
+function aboutShareText() { return t("aboutText") + "\n" + siteHome(); }
+function openAbout() {
+  const my = mine()[0], txt = aboutShareText();
+  openSheet(t("aboutTitle"),
+    h("p", { class: "muted", style: "margin:0" }, t("aboutIntro")),
+    h("ol", { class: "about" }, [["🌙", 1], ["📨", 2], ["✨", 3], ["🔒", 4], ["⭐", 5]].map(([e, n]) =>
+      h("li", {}, h("span", { class: "ic" }, e), h("div", {}, h("b", {}, t("about" + n)), h("span", { class: "d" }, t("about" + n + "d")))))),
+    h("p", { class: "muted small-t", style: "margin:14px 0 0" }, t("aboutShareLbl")),
+    h("a", { class: "btn wa", href: "https://wa.me/?text=" + encodeURIComponent(txt), target: "_blank", rel: "noopener" }, t("shareWA")),
+    h("button", { class: "btn ghost", type: "button", onclick: () => copy(txt, t("aboutCopied")) }, t("aboutCopy")),
+    my || state.id ? null : h("button", { class: "btn primary", type: "button", onclick: () => { closeSheet(); setTimeout(() => { $("#createForm")?.scrollIntoView({ behavior: "smooth", block: "start" }); }, 250); } }, t("homeCreate")));
+}
+const aboutBtn = () => h("button", { class: "link", type: "button", style: "margin-top:12px", onclick: openAbout }, t("aboutLink"));
 function inviteEl() {
-  const url = siteHome(), text = t("inviteText");
+  const url = siteHome(), text = t("aboutText");
   return h("div", { style: "margin-top:14px" },
     h("button", { class: "btn ghost", type: "button", onclick: () => navigator.share
       ? navigator.share({ title: "Nujoum", text, url }).catch(() => {})
-      : copy(text + " " + url) }, t("inviteBtn")),
-    h("p", { class: "muted small-t center", style: "margin:6px 0 0" }, t("inviteNote")));
+      : copy(text + "\n" + url, t("aboutCopied")) }, t("inviteBtn")),
+    h("p", { class: "muted small-t center", style: "margin:6px 0 0" }, t("inviteNote")),
+    h("div", { class: "center" }, aboutBtn()));
 }
 function shareButtons(id) {
   const url = shareUrl(id), code = fmtCode(id);
@@ -2802,6 +2838,7 @@ function renderHome() {
         open ? null : h("div", { class: "hero-btns" },
           h("button", { class: "btn primary", type: "button", onclick: jump("#createForm", "#name") }, t("homeCreate")),
           h("button", { class: "btn ghost", type: "button", onclick: jump("#writeCard", "#writeCode") }, t("homeWrite"))),
+        h("div", { class: "center" }, aboutBtn()),
         api.uid ? null : h("button", { class: "link", type: "button", style: "margin-top:10px", onclick: () => openSignIn("general") }, t("haveSky"))),
       open ? null : h("div", { class: "card" }, form, h("p", { class: "muted small-t center" }, t("privacy"))),
       open ? null : writeToCard(),
@@ -3230,7 +3267,8 @@ function renderSky() {
         h("div", {}, h("h2", {}, t("collection")), h("div", { class: "muted small-t" }, t("howPoints")))),
       h("div", { id: "progress" }),
       h("button", { class: "btn ghost", type: "button", onclick: () => openCollection(sky.id) }, "🛍️ ", t("collection")),
-      open ? null : h("button", { class: "btn ghost", type: "button", onclick: () => go(null, "write") }, t("homeWrite"))));
+      open ? null : h("button", { class: "btn ghost", type: "button", onclick: () => go(null, "write") }, t("homeWrite")),
+      h("div", { class: "center" }, aboutBtn())));
   } else {
     if (open) info.append(h("div", { class: "banner gold" }, "🌙", h("span", {}, t("openedVisitor", { n: sky.name }))), h("p", { class: "muted small-t" }, t("closed")));
     else {
@@ -3250,7 +3288,8 @@ function renderSky() {
       mine().length ? h("button", { class: "btn ghost", type: "button", onclick: () => go(mine()[0].id) }, t("mySkyBtn"))
         : h("button", { class: "btn ghost", type: "button", onclick: () => go(null) }, "🌙 ", t("createOwn")),
       open ? null : h("button", { class: "btn ghost", type: "button", onclick: () => go(null, "write") }, t("writeAnother")),
-      api.uid ? null : h("button", { class: "link", type: "button", onclick: () => openSignIn("claim") }, t("claimSignIn"))));
+      api.uid ? null : h("button", { class: "link", type: "button", onclick: () => openSignIn("claim") }, t("claimSignIn")),
+      h("div", {}, aboutBtn())));
   }
   show(...parts);
   const skyBox = $("#sky");
