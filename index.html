@@ -166,6 +166,24 @@ footer{text-align:center;color:var(--muted);font-size:13px;margin-top:24px}
 .bar{height:10px;border-radius:6px;background:rgba(255,255,255,.08);overflow:hidden;margin-top:8px}
 .bar i{display:block;height:100%;background:linear-gradient(90deg,#f6c453,#f39ac0);border-radius:6px}
 .next{font-size:13px;color:var(--muted);margin-top:6px}
+.rankline{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 8px;margin-top:8px}
+.rankline b{font-size:14px;color:#ffe39a}
+.rankline small{font-size:12px;color:var(--muted)}
+.medals{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 8px;margin-top:12px}
+.mdl{display:grid;justify-items:center;align-content:start;gap:2px;text-align:center;font-size:11px;line-height:1.25;color:var(--muted)}
+.mdl b{color:var(--ink);font-size:12px;margin-top:2px}
+.mdl .medal{display:block;transition:transform .2s}
+.mdl.on .medal{filter:drop-shadow(0 4px 10px rgba(246,196,83,.35))}
+.mdl.on.t3 .medal{filter:drop-shadow(0 0 12px rgba(120,205,250,.6));animation:mdlGlow 3s ease-in-out infinite}
+@keyframes mdlGlow{50%{transform:translateY(-2px) scale(1.04)}}
+@media (prefers-reduced-motion:reduce){.mdl.on.t3 .medal{animation:none}}
+.mdl.off .medal{filter:grayscale(1) brightness(.5);opacity:.55}
+.mdl.off b{color:var(--muted)}
+.mdl .bar{display:block;width:72%;height:4px;border-radius:4px;background:rgba(255,255,255,.1);overflow:hidden;margin-top:4px}
+.mdl .bar i{display:block;height:100%;background:linear-gradient(90deg,#f6c453,#ffe39a)}
+.mdl-mini{display:inline-block;vertical-align:-5px;margin-inline-end:5px}
+.mdl-mini .medal{display:block}
+.ttl.t3{color:#d6f6ff;border-color:rgba(120,205,250,.55);background:linear-gradient(90deg,rgba(120,205,250,.22),rgba(120,205,250,.05))}
 .badges{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:10px}
 .badge{display:grid;justify-items:center;gap:4px;text-align:center;font-size:11px;line-height:1.2;color:var(--muted)}
 .badge b{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;font-size:24px;
@@ -664,8 +682,8 @@ const T = {
     keepDone: "C'est bon, je l'ai gardé",
     waSelf: "Mon code secret Nujoum (à ne donner à personne) : {code} — mon ciel : {url}",
     almostTime: "Encore quelques secondes… 🌙 Réessaie dans un instant.",
-    deleteStar: "🗑️ Supprimer cette étoile",
-    starDeleted: "Étoile supprimée",
+    deleteStar: "🗑️ Retirer de mon ciel",
+    starDeleted: "Étoile retirée de ton ciel",
     openedStar: "Étoile de {f}. Son message est réservé à {n} 🔒",
     creating: "Création…",
     slowNet: "Connexion lente… on réessaie 🌙",
@@ -803,8 +821,8 @@ const T = {
     keepDone: "حسناً، احتفظت به",
     waSelf: "رمزي السري في Nujoum (لا أعطيه لأحد): {code} — سمائي: {url}",
     almostTime: "بضع ثوانٍ فقط… 🌙 أعد المحاولة بعد قليل.",
-    deleteStar: "🗑️ احذف هذه النجمة",
-    starDeleted: "تم حذف النجمة",
+    deleteStar: "🗑️ إزالة من سمائي",
+    starDeleted: "أُزيلت النجمة من سمائك",
     openedStar: "نجمة من {f}. لا أحد غير {n} يستطيع قراءتها.",
     creating: "جارٍ الإنشاء…",
     slowNet: "الاتصال بطيء… نعيد المحاولة 🌙",
@@ -925,6 +943,24 @@ Object.assign(T.ar, {
 T.fr.chatEmpty = "Pas encore de discussion. Quand un ami et toi vous êtes écrit une étoile chacun, appuie sur 💬 à côté de son nom.";
 T.ar.chatEmpty = "لا توجد محادثات بعد. عندما يكتب كل واحد منكما نجمة للآخر، اضغط على 💬 بجانب اسم صديقك.";
 T.fr.nextReward = "Prochaine récompense : {item} à {n} ⭐";
+Object.assign(T.fr, {
+  howPoints: "Étoile reçue = 2 ⭐ · Échange avec un ami (chacun écrit dans le ciel de l'autre) = +1 ⭐ chacun. Envoyer sans retour ne rapporte rien.",
+  badges: "Médailles", swap1: "échange", swaps: "échanges",
+  rankIs: "Rang : {n}", rankNext: "Encore {k} étoiles reçues pour devenir {n}", rankNext1: "Encore 1 étoile reçue pour devenir {n}", rankTop: "Rang maximum 👑",
+  rankNeed: "Réservé au rang {n} ({k} étoiles reçues)",
+  mutualGain: "Échange d'étoiles avec {n} ! +1 ⭐ pour toi et pour {n}",
+  md_r: "{n} étoiles reçues", md_r1: "1 étoile reçue", md_m: "{n} échanges", md_m1: "1 échange", md_g: "{n} étoiles envoyées", md_g1: "1 étoile envoyée",
+  hide: "Retirer de mon ciel", confirmHide: "Retirer cette étoile ? Tu gardes tes points.", hidden: "Étoile retirée de ton ciel",
+});
+Object.assign(T.ar, {
+  howPoints: "نجمة تصلك = 2 ⭐ · تبادل مع صديق (كلٌّ يكتب في سماء الآخر) = ‎+1 ⭐ لكلٍّ منكما. الإرسال دون ردّ لا يربح شيئاً.",
+  badges: "الميداليات", swap1: "تبادل", swaps: "تبادلات",
+  rankIs: "الرتبة: {n}", rankNext: "بقي {k} نجوم مُستلَمة لتصل إلى {n}", rankNext1: "بقيت نجمة واحدة لتصل إلى {n}", rankTop: "أعلى رتبة 👑",
+  rankNeed: "مخصّص لرتبة {n} ({k} نجمة مُستلَمة)",
+  mutualGain: "تبادل نجوم مع {n}! ‎+1 ⭐ لك ولـ{n}",
+  md_r: "النجوم المُستلَمة: {n}", md_r1: "أول نجمة تصلك", md_m: "التبادلات: {n}", md_m1: "أول تبادل", md_g: "النجوم المُرسَلة: {n}", md_g1: "أول نجمة ترسلها",
+  hide: "إزالة من سمائي", confirmHide: "إزالة هذه النجمة؟ ستحتفظ بنقاطك.", hidden: "أُزيلت النجمة من سمائك",
+});
 // Boutique, étoiles spéciales, modification pendant 15 minutes
 Object.assign(T.fr, {
   editAvatar: "Modifier mon avatar", editAvatarBtn: "🎨 Personnaliser mon avatar",
@@ -1387,7 +1423,7 @@ async function makeFirebase(cfg) {
     async createSky(name, avatar) {
       const uid = need(), id = rid(6), ts = fs.serverTimestamp();
       const b = fs.writeBatch(db);
-      b.set(d("skies", id), { name, ownerUid: uid, createdAt: ts, avatar: avatar || DEFAULT_AV, theme: "night" });
+      b.set(d("skies", id), { name, ownerUid: uid, createdAt: ts, avatar: wearable(avatar, []), theme: "night" });
       b.set(d("accounts", uid), { sky: id, createdAt: ts });              // un seul ciel par compte (vérifié par les règles)
       try { await withTimeout(b.commit(), 60000); }
       catch (e) {
@@ -1416,9 +1452,15 @@ async function makeFirebase(cfg) {
         () => cb(null));
     },
     async myMessage(id) { const uid = user()?.uid; if (!uid) return null; try { const s = await withTimeout(fs.getDoc(d("skies", id, "messages", uid)), 10000); return s.exists() ? s.data() : null; } catch { return null; } },
+    async ownedList() {
+      const uid = user()?.uid; if (!uid) return [];
+      try { const w = await withTimeout(fs.getDoc(d("users", uid, "private", "wallet")), 15000); return w.exists() && Array.isArray(w.data().owned) ? w.data().owned : []; }
+      catch { return []; }
+    },
     async saveStar(id, m) {
       const uid = need();
       const b = fs.writeBatch(db), ts = fs.serverTimestamp();
+      m = { ...m, av: wearable(m.av, m.wallet?.owned || await api.ownedList()) };
       if (m.edit) {                                               // modification (15 min) : la date d'envoi ne change pas
         b.update(d("skies", id, "stars", uid), { from: m.from, kind: m.kind, color: m.color, av: m.av || DEFAULT_AV, ...(m.sky ? { sky: m.sky } : {}) });
         b.update(d("skies", id, "messages", uid), { from: m.from, kind: m.kind, text: m.text });
@@ -1428,17 +1470,29 @@ async function makeFirebase(cfg) {
       b.set(d("skies", id, "messages", uid), { from: m.from, kind: m.kind, text: m.text, createdAt: ts });
       b.set(d("users", uid, "given", id), { at: ts });
       if (m.style && m.price) b.set(d("users", uid, "private", "wallet"), { owned: m.wallet?.owned || [], spent: (m.wallet?.wSpent | 0) + m.price, at: ts });
+      // Points : première étoile de ce compte dans ce ciel (+2 pour l'ami), et échange si l'ami m'avait déjà écrit (+1 chacun)
+      const own = m.owner && m.owner !== uid ? m.owner : null, pairRef = own ? d("pairs", pairId(uid, own)) : null;
+      const [first, back, pairDone] = await Promise.all([
+        fs.getDoc(d("skies", id, "givers", uid)).then((x) => !x.exists()).catch(() => true),
+        m.sky && own ? fs.getDoc(d("skies", m.sky, "stars", own)).then((x) => x.exists() && !x.data().anon).catch(() => false) : false,
+        pairRef && m.sky ? fs.getDoc(pairRef).then((x) => x.exists()).catch(() => true) : true]);
+      const mutual = !!(back && !pairDone);
+      const up = {}, mineUp = {};
+      if (first) { b.set(d("skies", id, "givers", uid), {}); up.recv = fs.increment(1); if (m.sky) { mineUp.gave = fs.increment(1); mineUp.gaveTo = id; } }
+      if (mutual) { b.set(pairRef, { m: [uid, own].sort() }); up.mut = fs.increment(1); up.mutWith = uid; mineUp.mut = fs.increment(1); mineUp.mutWith = own; }
+      if (Object.keys(up).length) b.update(d("skies", id), up);
+      if (Object.keys(mineUp).length) b.update(d("skies", m.sky), mineUp);
       await withTimeout(b.commit(), 45000);
       if (state.givenCache?.uid === uid && !state.givenCache.ids.includes(id)) state.givenCache.ids.push(id);
+      return { mutual };
     },
-    async counts(skyId) {
-      const n = async (q) => { try { return (await fs.getCountFromServer(q)).data().count; } catch { return 0; } };
+    async counts(skyId) {                                         // compteurs du ciel (tenus par le serveur) + porte-monnaie
       const uid = user()?.uid;
-      const [r, g, an, w] = await Promise.all([skyId ? n(fs.collection(db, "skies", skyId, "stars")) : 0, uid ? n(fs.collection(db, "users", uid, "given")) : 0,
+      const [sk, an, w] = await Promise.all([skyId ? withTimeout(fs.getDoc(d("skies", skyId)), 15000).then((x) => (x.exists() ? x.data() : null)) : null,
         uid ? fs.getDoc(d("users", uid, "private", "anon")).then((x) => x.exists()).catch(() => false) : false,
         uid ? fs.getDoc(d("users", uid, "private", "wallet")).then((x) => (x.exists() ? x.data() : null)).catch(() => null) : null]);
       const ws = w?.spent | 0;
-      return { r, g, spent: (an ? ANON_COST : 0) + ws, wSpent: ws, owned: Array.isArray(w?.owned) ? w.owned : [], anonUsed: an };
+      return { ...skyStats(sk), spent: (an ? ANON_COST : 0) + ws, wSpent: ws, owned: Array.isArray(w?.owned) ? w.owned : [], anonUsed: an };
     },
     async buy(keys, cost) {                                       // achat : ajoute les objets et retire les points
       const uid = need(), ref = d("users", uid, "private", "wallet");
@@ -1455,6 +1509,8 @@ async function makeFirebase(cfg) {
       b.set(sref, { from: "?", kind: m.kind, color: m.color, anon: true, createdAt: ts });
       b.set(d("skies", id, "messages", aid), { from: "?", kind: m.kind, text: m.text, anon: true, createdAt: ts });
       b.set(d("users", uid, "private", "anon"), { sky: id, aid, createdAt: ts });
+      b.set(d("skies", id, "givers", aid), {});                    // +2 points pour l'ami
+      b.update(d("skies", id), { recv: fs.increment(1) });
       await withTimeout(b.commit(), 45000);
     },
     async skyOf(uid) { const a = await withTimeout(fs.getDoc(d("accounts", uid)), 15000); return a.exists() ? a.data().sky : null; },
@@ -1556,6 +1612,10 @@ function makeDemo() {
   const KEY = "nujoum_demo_v2";
   let uid = ls.get("nujoum_demo_user", null);
   const db = ls.get(KEY, { skies: {}, accounts: {}, given: {} });
+  const walletOf = (u) => ({ owned: [], spent: 0, ...(db.wallet?.[u] || {}) });
+  const anonOf = (u) => (db.anon?.[u] ? ANON_COST : 0);
+  const earnedOf = (u) => earned(skyStats(db.skies[db.accounts[u]?.sky]));
+  const STYLE_PRICE = Object.fromEntries(SPECIAL_STARS.map((x) => [x.k, x.price]));
   db.accounts = db.accounts || {}; db.given = db.given || {};
   const subs = new Set(), authSubs = new Set();
   const save = () => { ls.set(KEY, db); subs.forEach((f) => f()); };
@@ -1595,7 +1655,7 @@ function makeDemo() {
       const a = db.accounts[uid] = db.accounts[uid] || { email: "", sky: null };
       if (a.sky && db.skies[a.sky]) return { id: a.sky, existed: true };
       const id = rid(6);
-      db.skies[id] = { name, ownerUid: uid, createdAt: Date.now(), stars: {}, messages: {}, avatar: avatar || DEFAULT_AV, theme: "night" };
+      db.skies[id] = { name, ownerUid: uid, createdAt: Date.now(), stars: {}, messages: {}, avatar: wearable(avatar, []), theme: "night" };
       a.sky = id; save(); return { id, existed: false };
     },
     async exampleSky() {
@@ -1606,9 +1666,10 @@ function makeDemo() {
         db.skies[id].stars[u] = { from, kind, color, av, createdAt: at };
         db.skies[id].messages[u] = { from, kind, text, createdAt: at };
       });
+      db.skies[id].recv = EXAMPLE.length;
       ls.set("nujoum_example", id); save(); return id;
     },
-    async getSky(id) { const s = db.skies[id]; return s ? { id, name: s.name, ownerUid: s.ownerUid, avatar: s.avatar, theme: s.theme, title: s.title || "", lastSeen: s.lastSeen || 0 } : null; },
+    async getSky(id) { const s = db.skies[id]; return s ? { id, name: s.name, ownerUid: s.ownerUid, avatar: s.avatar, theme: s.theme, title: s.title || "", lastSeen: s.lastSeen || 0, recv: s.recv | 0, mut: s.mut | 0, gave: s.gave | 0 } : null; },
     async givenIds() { return uid ? Object.keys(db.given[uid] || {}) : []; },
     async stars(id) { const s = db.skies[id]; return s ? Object.entries(s.stars).map(([u, v]) => ({ uid: u, ...v })) : []; },
     async heartbeat(id) { if (db.skies[id]) { db.skies[id].lastSeen = Date.now(); ls.set(KEY, db); } },
@@ -1626,33 +1687,44 @@ function makeDemo() {
       if (s.ownerUid === uid || s.blocked?.[uid]) throw Object.assign(new Error("own"), { code: "permission-denied" });
       if (m.sky && db.skies[m.sky]?.ownerUid !== uid) throw Object.assign(new Error("sky"), { code: "permission-denied" });
       const old = s.stars[uid];
+      m = { ...m, av: wearable(m.av, walletOf(uid).owned) };
       if (m.edit) {
         if (!old || at > old.createdAt + EDIT_MS) throw Object.assign(new Error("late"), { code: "permission-denied" });
         Object.assign(s.stars[uid], { from: m.from, kind: m.kind, color: m.color, av: m.av, sky: m.sky });
         Object.assign(s.messages[uid], { from: m.from, kind: m.kind, text: m.text }); save(); return;
       }
+      if (m.style && walletOf(uid).spent + anonOf(uid) + (STYLE_PRICE[m.style] | 0) > earnedOf(uid)) throw Object.assign(new Error("pts"), { code: "permission-denied" });
+      const mySk = m.sky ? db.skies[m.sky] : null, pid = pairId(uid, s.ownerUid);
+      const first = !(s.givers = s.givers || {})[uid];
+      const mutual = !!(mySk && mySk.stars[s.ownerUid] && !mySk.stars[s.ownerUid].anon && !(db.pairs = db.pairs || {})[pid]);
       s.stars[uid] = { from: m.from, kind: m.kind, color: m.color, av: m.av, sky: m.sky, createdAt: at, ...(m.style ? { style: m.style } : {}) };
       s.messages[uid] = { from: m.from, kind: m.kind, text: m.text, createdAt: at };
       (db.given[uid] = db.given[uid] || {})[id] = at;
-      if (m.style && m.price) { db.wallet = db.wallet || {}; const w = db.wallet[uid] || { owned: [], spent: 0 }; w.spent += m.price; db.wallet[uid] = w; }
-      save();
+      if (m.style && m.price) { db.wallet = db.wallet || {}; const w = walletOf(uid); w.spent += STYLE_PRICE[m.style]; db.wallet[uid] = w; }
+      if (first) { s.givers[uid] = 1; s.recv = (s.recv | 0) + 1; if (mySk) mySk.gave = (mySk.gave | 0) + 1; }
+      if (mutual) { db.pairs[pid] = 1; s.mut = (s.mut | 0) + 1; mySk.mut = (mySk.mut | 0) + 1; }
+      save(); return { mutual };
     },
     async counts(skyId) {
       const an = !!(uid && db.anon?.[uid]), w = (uid && db.wallet?.[uid]) || { owned: [], spent: 0 };
-      return { r: skyId && db.skies[skyId] ? Object.keys(db.skies[skyId].stars).length : 0, g: uid ? Object.keys(db.given[uid] || {}).length : 0,
-        spent: (an ? ANON_COST : 0) + w.spent, wSpent: w.spent, owned: [...w.owned], anonUsed: an };
+      return { ...skyStats(skyId ? db.skies[skyId] : null), spent: (an ? ANON_COST : 0) + w.spent, wSpent: w.spent, owned: [...w.owned], anonUsed: an };
     },
-    async buy(keys, cost) {
+    async buy(keys, cost) {                                          // mêmes vérifications que le serveur
       need(); db.wallet = db.wallet || {};
-      const w = db.wallet[uid] || { owned: [], spent: 0 };
-      db.wallet[uid] = { owned: [...new Set([...w.owned, ...keys])], spent: w.spent + cost }; save();
+      const w = walletOf(uid), r = skyStats(db.skies[db.accounts[uid]?.sky]).r;
+      const fresh = keys.filter((k) => !w.owned.includes(k)), price = fresh.reduce((n, k) => n + (ECON[k]?.[0] | 0), 0);
+      const bad = fresh.some((k) => !ECON[k] || (ECON[k][1] | 0) > r) || fresh.length > 6 || cost < price || w.spent + cost + anonOf(uid) > earnedOf(uid);
+      if (bad) throw Object.assign(new Error("wallet"), { code: "permission-denied" });
+      db.wallet[uid] = { owned: [...w.owned, ...fresh], spent: w.spent + cost }; save();
     },
     async anonUsed() { return !!(uid && db.anon?.[uid]); },
     async saveAnon(id, m) {
       need(); db.anon = db.anon || {};
       const s = db.skies[id];
       if (!s || s.ownerUid === uid || db.anon[uid] || api.now() >= REVEAL) throw Object.assign(new Error("denied"), { code: "permission-denied" });
+      if (walletOf(uid).spent + ANON_COST > earnedOf(uid)) throw Object.assign(new Error("pts"), { code: "permission-denied" });
       const aid = "a" + rid(19), at = Date.now();
+      (s.givers = s.givers || {})[aid] = 1; s.recv = (s.recv | 0) + 1;
       s.stars[aid] = { from: "?", kind: m.kind, color: m.color, anon: true, createdAt: at };
       s.messages[aid] = { from: "?", kind: m.kind, text: m.text, anon: true, createdAt: at };
       db.anon[uid] = { sky: id, aid }; save();
@@ -1766,16 +1838,80 @@ const CAT = {
     { k: "lanterns", fr: "Nuit des lanternes", ar: "ليلة الفوانيس", need: 8 },
   ],
 };
-const BADGES = [
-  { k: "g1", e: "🌟", fr: "Première étoile envoyée", ar: "أول نجمة أرسلتها", ok: (s) => s.g >= 1 },
-  { k: "r1", e: "✨", fr: "Première étoile reçue", ar: "أول نجمة وصلتك", ok: (s) => s.r >= 1 },
-  { k: "g3", e: "💛", fr: "Cœur d'or · 3 envoyées", ar: "قلب من ذهب · 3 نجوم مُرسَلة", ok: (s) => s.g >= 3 },
-  { k: "r5", e: "🌌", fr: "Constellation · 5 reçues", ar: "كوكبة · 5 نجوم مُستلَمة", ok: (s) => s.r >= 5 },
-  { k: "g6", e: "☄️", fr: "Étoile filante · 6 envoyées", ar: "شهاب · 6 نجوم مُرسَلة", ok: (s) => s.g >= 6 },
-  { k: "r12", e: "🪐", fr: "Galaxie · 12 reçues", ar: "مجرّة · 12 نجمة مُستلَمة", ok: (s) => s.r >= 12 },
-  { k: "g12", e: "🤝", fr: "Cœur de la classe · 12 envoyées", ar: "قلب القسم · 12 نجمة مُرسَلة", ok: (s) => s.g >= 12 },
-  { k: "leg", e: "🌙", fr: "Légende du ciel · 20 reçues + 10 envoyées", ar: "أسطورة السماء · 20 مُستلَمة + 10 مُرسَلة", ok: (s) => s.r >= 20 && s.g >= 10 },
+// Prix et rang minimum (étoiles reçues) de chaque objet : la même table est vérifiée par le serveur
+const ECON = {"eyes:stars":[6,0],"outfit:djellaba":[6,0],"outfit:jersey":[8,0],"outfit:teddy":[10,0],"outfit:puffer":[12,0],"outfit:festive":[20,12],"acc:glasses":[4,0],"acc:scarf":[4,0],"acc:cap":[6,0],"acc:beanie":[6,0],"acc:headphones":[8,0],"acc:sunglasses":[8,0],"acc:fez":[12,0],"acc:crown":[24,12],"acc:lantern":[28,20],"acc:wings":[34,20],"acc:orbit":[40,30],"acc:buddy":[45,30],"acc:aura":[50,30],"theme:aurora":[8,0],"theme:desert":[10,0],"theme:ocean":[10,0],"theme:lanterns":[22,12],"title:montante":[4,0],"title:chasseur":[6,0],"title:gardien":[8,0],"title:voyageur":[10,0],"title:sage_atlas":[12,0],"title:polaire":[16,12],"title:architecte":[20,12],"title:prince_desert":[28,20],"title:legendaire":[36,20],"title:legende":[45,30]};
+for (const [cat, list] of Object.entries(CAT)) for (const it of list) {
+  delete it.need; delete it.rank;
+  const e = ECON[cat + ":" + it.k]; if (e) { it.need = e[0]; if (e[1]) it.rank = e[1]; }
+}
+// Rangs : selon les étoiles reçues
+const RANKS = [
+  { r: 0, fr: "Étincelle", ar: "شرارة" }, { r: 5, fr: "Lueur", ar: "بريق" }, { r: 12, fr: "Constellation", ar: "كوكبة" },
+  { r: 20, fr: "Galaxie", ar: "مجرّة" }, { r: 30, fr: "Légende", ar: "أسطورة" },
 ];
+const rankAt = (n) => RANKS.filter((x) => (n | 0) >= x.r).pop();
+const rankNm = (x) => (lang === "ar" ? x.ar : x.fr);
+const rankOk = (it, st) => !it.rank || (st?.r | 0) >= it.rank;
+// Médailles : bronze (0), argent (1), or (2), diamant (3)
+const MEDALS = [
+  { k: "r1", fam: "recv", tier: 0, goal: { r: 1 }, fr: "Premier éclat", ar: "أول بريق" },
+  { k: "r5", fam: "recv", tier: 0, goal: { r: 5 }, fr: "Lueur", ar: "بريق" },
+  { k: "r12", fam: "recv", tier: 1, goal: { r: 12 }, fr: "Constellation", ar: "كوكبة" },
+  { k: "r20", fam: "recv", tier: 2, goal: { r: 20 }, fr: "Galaxie", ar: "مجرّة" },
+  { k: "r30", fam: "recv", tier: 3, goal: { r: 30 }, fr: "Légende du ciel", ar: "أسطورة السماء" },
+  { k: "m1", fam: "mut", tier: 0, goal: { m: 1 }, fr: "Premier échange", ar: "أول تبادل" },
+  { k: "m5", fam: "mut", tier: 1, goal: { m: 5 }, fr: "Cœur partagé", ar: "قلب مشترك" },
+  { k: "m12", fam: "mut", tier: 2, goal: { m: 12 }, fr: "Âme de la bande", ar: "روح الأصدقاء" },
+  { k: "g3", fam: "gave", tier: 0, goal: { g: 3 }, fr: "Messager", frF: "Messagère", ar: "ساعي النجوم", arF: "ساعية النجوم" },
+  { k: "g10", fam: "gave", tier: 1, goal: { g: 10 }, fr: "Cœur généreux", ar: "قلب كريم" },
+  { k: "g20", fam: "gave", tier: 2, goal: { g: 20 }, fr: "Pluie d'étoiles", ar: "مطر النجوم" },
+  { k: "crown", fam: "crown", tier: 3, goal: { r: 30, m: 12, g: 20 }, fr: "Astre absolu", ar: "النجم المطلق" },
+];
+const FAM_ORDER = ["crown", "recv", "mut", "gave"];
+const skyStats = (sk) => ({ r: sk?.recv | 0, m: sk?.mut | 0, g: sk?.gave | 0 });
+const medalProg = (md, st) => Math.min(...Object.entries(md.goal).map(([k, v]) => Math.min(1, (st?.[k] | 0) / v)));
+function bestMedal(st) {
+  const got = MEDALS.filter((md) => medalProg(md, st) >= 1);
+  got.sort((a, b) => b.tier - a.tier || FAM_ORDER.indexOf(a.fam) - FAM_ORDER.indexOf(b.fam));
+  return got[0] || null;
+}
+const medalName = (md, av) => { const f = parseAv(av || DEFAULT_AV).g === 1; return lang === "ar" ? (f && md.arF) || md.ar : (f && md.frF) || md.fr; };
+const medalDesc = (md) => Object.entries(md.goal).map(([k, v]) => t("md_" + k + (v === 1 ? "1" : ""), { n: v })).join(" · ");
+const METAL = [   // bord foncé, bord clair, face, reflet, motif
+  ["#7a3c16", "#f0b07a", "#c27236", "#ffd2a8", "#6a3110"],
+  ["#5f6978", "#f7f9fc", "#b8c2ce", "#ffffff", "#465061"],
+  ["#8f5e0c", "#ffe7a3", "#e6af36", "#fff5cf", "#744a05"],
+  ["#2756a8", "#eafcff", "#78cdfa", "#ffffff", "#1c478f"],
+];
+const RIBBON = { recv: ["#22337a", "#3d5bc4"], mut: ["#962c50", "#de5c85"], gave: ["#176b5e", "#2fb39a"], crown: ["#46299a", "#8059e0"] };
+function starPathD(cx, cy, R, r) {
+  let d = "";
+  for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + i * Math.PI / 5, q = i % 2 ? r : R; d += (i ? "L" : "M") + (cx + q * Math.cos(a)).toFixed(2) + " " + (cy + q * Math.sin(a)).toFixed(2); }
+  return d + "Z";
+}
+const MGLYPH = {
+  recv: starPathD(32, 48, 11.5, 4.9),
+  mut: "M32 57c-7-4.9-11.2-8.6-11.2-13.3 0-3.2 2.5-5.6 5.5-5.6 2.4 0 4.4 1.3 5.7 3.3 1.3-2 3.3-3.3 5.7-3.3 3 0 5.5 2.4 5.5 5.6 0 4.7-4.2 8.4-11.2 13.3z",
+  gave: "M37.6 43.2a5.6 5.6 0 1 1-.1 11.2 5.6 5.6 0 0 1 .1-11.2zM33.4 45.6 19.2 36.8l3 5.2-3.8.6 13.8 7.6zM21.5 52.2l2.8 1.4-2.1 2.3 9.6-3.6-1.2-2.1z",
+  crown: "M20.4 53h23.2l2.2-14.2-7.6 6L32 36l-6.2 8.8-7.6-6zM20.4 55.2h23.2v3.2H20.4z",
+};
+function medalSvg(md, size = 56) {
+  const [rd, rl, fc, fl, gl] = METAL[md.tier], [r1, r2] = RIBBON[md.fam], id = "mdl" + md.tier;
+  return `<svg class="medal" viewBox="0 0 64 76" width="${size}" height="${Math.round(size * 76 / 64)}" aria-hidden="true">
+<defs><linearGradient id="${id}r" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${rl}"/><stop offset=".55" stop-color="${rd}"/><stop offset="1" stop-color="${rl}"/></linearGradient>
+<radialGradient id="${id}f" cx=".36" cy=".3" r=".85"><stop offset="0" stop-color="${fl}"/><stop offset=".55" stop-color="${fc}"/><stop offset="1" stop-color="${rd}"/></radialGradient></defs>
+<path d="M17 0h11.5l7.5 27H24.5z" fill="${r1}"/><path d="M47 0H35.5L28 27h11.5z" fill="${r2}"/>
+<path d="M17 0h11.5l1 3.6H18z" fill="#000" opacity=".18"/>
+<circle cx="32" cy="48" r="24.5" fill="url(#${id}r)"/>
+<circle cx="32" cy="48" r="19.6" fill="url(#${id}f)"/>
+<circle cx="32" cy="48" r="22" fill="none" stroke="${fl}" stroke-opacity=".6" stroke-width="1.1" stroke-dasharray="1.3 2.7"/>
+${md.tier === 3 ? `<path d="M32 30.5 44 48 32 65.5 20 48z" fill="#fff" opacity=".18"/>` : ""}
+<path d="${MGLYPH[md.fam]}" fill="${fl}" transform="translate(0 -.9)" opacity=".85"/>
+<path d="${MGLYPH[md.fam]}" fill="${gl}"/>
+<path d="M16.5 42a16.5 16.5 0 0 1 21-12.4" stroke="#fff" stroke-opacity=".6" stroke-width="2.3" fill="none" stroke-linecap="round"/>
+${md.tier === 3 ? `<path d="M51.5 27.5l1.4 3.4 3.4 1.4-3.4 1.4-1.4 3.4-1.4-3.4-3.4-1.4 3.4-1.4z" fill="#fff"/><path d="M12 60l.9 2.2 2.2.9-2.2.9-.9 2.2-.9-2.2-2.2-.9 2.2-.9z" fill="#fff" opacity=".85"/>` : ""}
+</svg>`;
+}
 const itemName = (it, boy) => (lang === "ar" ? (boy && it.arB) || (boy === false && it.arF) || it.ar : (boy && it.frB) || (boy === false && it.frF) || it.fr);
 // Code avatar : genre.peau.cheveux.couleurCheveux.yeux.couleurYeux.bouche.tenue.couleurTenue.accessoire
 const AV_KEYS = ["g", "skin", "hair", "hc", "eyes", "ec", "mouth", "outfit", "oc", "acc"];
@@ -2122,9 +2258,16 @@ ${[[60, 40], [150, 62], [250, 34], [330, 56]].map(([x, l]) => `<g class="lt"><pa
 function skylineFor(theme) { return SKYLINES[theme] || SKYLINE; }
 const validTheme = (k) => (CAT.theme.some((x) => x.k === k) ? k : "night");
 
-/* Points et boutique : chaque étoile reçue ou envoyée = 1 point, que l'on dépense comme on veut */
+/* Points : 2 par étoile reçue + 1 par échange d'étoiles avec un ami ; envoyer seul ne rapporte rien */
 const ANON_COST = 5, EDIT_MS = 15 * 60e3;
-const pts = (s) => Math.max(0, (s?.r || 0) + (s?.g || 0) - (s?.spent || 0));
+const earned = (s) => 2 * (s?.r || 0) + (s?.m || 0);
+const pts = (s) => Math.max(0, earned(s) - (s?.spent || 0));
+// Un avatar ne porte que des objets achetés (sinon on remet l'objet de base)
+function wearable(code, owned) {
+  const o = parseAv(code || DEFAULT_AV);
+  for (const k of ["eyes", "outfit", "acc"]) { const it = CAT[k][o[k]]; if (it?.need && !(owned || []).includes(itemKey(k, it))) o[k] = 0; }
+  return avCode(o);
+}
 const fromOf = (s) => (s?.anon ? t("mystery") : cleanName(s?.from));
 const itemKey = (cat, it) => cat + ":" + it.k;
 const owns = (st, cat, it) => !it.need || !!st?.owned?.includes(itemKey(cat, it));
@@ -2144,10 +2287,11 @@ const TITLES = [
   {"k": "prince_desert", "e": "👑", "fr_m": "Prince du désert", "fr_f": "Princesse du désert", "ar_m": "أمير الصحراء", "ar_f": "أميرة الصحراء", "need": 12},
   {"k": "legendaire", "e": "🌟", "fr_m": "Astre légendaire", "fr_f": "Astre légendaire", "ar_m": "نجم أسطوري", "ar_f": "نجمة أسطورية", "need": 15},
   {"k": "legende", "e": "🏆", "fr_m": "Légende du ciel", "fr_f": "Légende du ciel", "ar_m": "أسطورة السماء", "ar_f": "أسطورة السماء", "need": 20},
-  {"k": "genereux", "e": "💛", "fr_m": "Cœur généreux", "fr_f": "Cœur généreux", "ar_m": "كريم القلب", "ar_f": "كريمة القلب", "special": true, "ok": (s)=>s.g>=10, "desc_fr": "10 étoiles envoyées", "desc_ar": "إرسال 10 نجوم"},
-  {"k": "star_bande", "e": "🤩", "fr_m": "Star de la bande", "fr_f": "Star de la bande", "ar_m": "نجم الأصدقاء", "ar_f": "نجمة الأصدقاء", "special": true, "ok": (s)=>s.r>=10, "desc_fr": "10 étoiles reçues", "desc_ar": "تلقّي 10 نجوم"},
-  {"k": "fidele", "e": "🤝", "fr_m": "Ami fidèle", "fr_f": "Amie fidèle", "ar_m": "صديق وفيّ", "ar_f": "صديقة وفيّة", "special": true, "ok": (s)=>s.r>=5&&s.g>=5, "desc_fr": "5 étoiles reçues et 5 envoyées", "desc_ar": "تلقّي 5 نجوم وإرسال 5"}
+  {"k": "genereux", "e": "💛", "fr_m": "Cœur généreux", "fr_f": "Cœur généreux", "ar_m": "كريم القلب", "ar_f": "كريمة القلب", "special": true, "ok": (s)=>s.g>=10, "desc_fr": "10 étoiles envoyées", "desc_ar": "النجوم المُرسَلة: 10"},
+  {"k": "star_bande", "e": "🤩", "fr_m": "Star de la bande", "fr_f": "Star de la bande", "ar_m": "نجم الأصدقاء", "ar_f": "نجمة الأصدقاء", "special": true, "ok": (s)=>s.r>=15, "desc_fr": "15 étoiles reçues", "desc_ar": "النجوم المُستلَمة: 15"},
+  {"k": "fidele", "e": "🤝", "fr_m": "Ami fidèle", "fr_f": "Amie fidèle", "ar_m": "صديق وفيّ", "ar_f": "صديقة وفيّة", "special": true, "ok": (s)=>(s.m|0)>=5, "desc_fr": "5 échanges d'étoiles", "desc_ar": "التبادلات: 5"}
 ];
+for (const ti of TITLES) if (!ti.special) { const e = ECON["title:" + ti.k]; ti.need = e ? e[0] : 0; ti.rank = e?.[1] || 0; }
 const titleOk = (ti, st) => (ti.special ? !!st && ti.ok(st) : !ti.need || !!st?.owned?.includes("title:" + ti.k));
 const titleText = (ti, av) => { const f = parseAv(av).g === 1; return ti.e + "\u00a0" + (lang === "ar" ? (f ? ti.ar_f : ti.ar_m) : (f ? ti.fr_f : ti.fr_m)); };
 const titleOf = (k) => TITLES.find((x) => x.k === k) || null;
@@ -2555,13 +2699,15 @@ function renderHome() {
     parts.push(h("div", { class: "card" },
       h("div", { class: "me" }, h("button", { class: "me-av", type: "button", "aria-label": t("editAvatar"), onclick: () => openCollection(my.id) },
         h("div", { html: avatarSvg(myAv()) })),
-        h("div", {}, h("h1", { class: "title", style: "font-size:26px" }, t("skyOf", { n: my.name })), titleEl({ title: my.title, avatar: myAv() }), h("div", { class: "muted small-t" }, t("writeFriends")))),
+        h("div", {}, h("h1", { class: "title", style: "font-size:26px" }, t("skyOf", { n: my.name })), h("span", { id: "meTtl" }, titleEl({ title: my.title, avatar: myAv(), ...(state.myStats ? { recv: state.myStats.r, mut: state.myStats.m, gave: state.myStats.g } : {}) })), h("div", { class: "muted small-t" }, t("writeFriends")))),
       statBox,
       h("button", { class: "btn primary", type: "button", onclick: () => go(my.id) }, "🌙 ", t("goMySky")),
       h("button", { class: "btn ghost", type: "button", onclick: () => openCollection(my.id) }, "🛍️ ", t("collection")),
       h("button", { class: "btn ghost", type: "button", onclick: () => goChat("list") }, "💬 ", t("chats")),
       open ? null : [h("p", { class: "muted small-t", style: "margin:16px 0 0" }, t("shareMine")), shareButtons(my.id)]));
     api.counts(my.id).then((st) => {
+      state.myStats = st;
+      const tb = $("#meTtl"); if (tb) { const n = titleEl({ title: my.title, avatar: myAv(), recv: st.r, mut: st.m, gave: st.g }); tb.replaceChildren(...(n ? [n] : [])); }
       if (state.id) return;
       statBox.replaceChildren(progressEl(st));
       noteGain(st);
@@ -2948,7 +3094,12 @@ function avatarImg(code, cls = "av") {
   if (!u) { u = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(avatarSvg(k).replace("<svg ", '<svg xmlns="http://www.w3.org/2000/svg" ')); avCache.set(k, u); }
   return h("img", { class: cls, src: u, alt: "", decoding: "async", style: "aspect-ratio:100/112" });
 }
-function titleEl(sk) { const ti = sk && titleOf(sk.title); return ti ? h("span", { class: "ttl" }, titleText(ti, sk.avatar || DEFAULT_AV)) : null; }
+function titleEl(sk) {
+  const ti = sk && titleOf(sk.title), md = sk && bestMedal(skyStats(sk)), av = sk?.avatar || DEFAULT_AV;
+  if (!ti && !md) return null;
+  return h("span", { class: "ttl" + (md ? " t" + md.tier : "") }, md ? h("span", { class: "mdl-mini", title: medalName(md, av), html: medalSvg(md, 17) }) : null,
+    ti ? titleText(ti, av) : medalName(md, av));
+}
 
 /* Présence : la propriétaire signale qu'elle est là, toutes les minutes */
 let hbId = null;
@@ -2971,18 +3122,20 @@ const plural = (n, one, many) => t(n <= 1 ? one : many);
 const arN = (n) => { const m = n % 100; return n === 1 ? "1" : n === 2 ? "2" : m >= 3 && m <= 10 ? "3" : ""; };
 const ptsLabel = (n) => (lang === "ar" ? t("needPts" + arN(n), { n }) : n === 1 ? t("needPts1", { n }) : t("needPts", { n }));
 function progressEl(st) {
-  const p = pts(st);
+  const p = pts(st), r = st.r | 0, m = st.m | 0, rk = rankAt(r), nx = RANKS.find((x) => x.r > r);
   return h("div", {},
+    h("div", { class: "rankline" }, h("b", {}, "🏅 " + t("rankIs", { n: rankNm(rk) })),
+      h("small", {}, nx ? t(nx.r - r === 1 ? "rankNext1" : "rankNext", { k: nx.r - r, n: rankNm(nx) }) : t("rankTop"))),
     h("div", { class: "stats" },
-      h("div", {}, h("b", {}, st.r), h("span", {}, "✨ " + plural(st.r, "received1", "received"))),
-      h("div", {}, h("b", {}, st.g), h("span", {}, "💫 " + plural(st.g, "given1", "given"))),
+      h("div", {}, h("b", {}, r), h("span", {}, "✨ " + plural(r, "received1", "received"))),
+      h("div", {}, h("b", {}, m), h("span", {}, "🤝 " + plural(m, "swap1", "swaps"))),
       h("div", {}, h("b", {}, p), h("span", {}, "⭐ " + plural(p, "point1", "points")))),
     h("div", { class: "next" }, t("shopHint")));
 }
 const ptsWord = (p) => p + " ⭐";
 // Points gagnés depuis la dernière visite (étoiles reçues ou envoyées)
 function noteGain(st) {
-  const key = "nujoum_earn_" + (api.uid || "x"), earn = (st?.r || 0) + (st?.g || 0), last = ls.get(key, null);
+  const key = "nujoum_earn_" + (api.uid || "x"), earn = earned(st), last = ls.get(key, null);
   if (last != null && earn > last) toast(t("gained", { n: earn - last }));
   ls.set(key, earn);
 }
@@ -3165,16 +3318,16 @@ function openDeposit() {
       const before = isNew ? await api.counts(mySky).catch(() => null) : null;
       const ss = isNew && style ? SPECIAL_STARS.find((x) => x.k === style) : null;
       if (ss && (!before || pts(before) < ss.price)) { err.textContent = t("styleNeed", { k: ss.price - pts(before) }); btn.disabled = false; return; }
-      await api.saveStar(skyAtSubmit, { from, kind, color, text, av: myAv(), sky: mySky || undefined, edit: isEdit,
+      const res = await api.saveStar(skyAtSubmit, { from, kind, color, text, av: myAv(), sky: mySky || undefined, edit: isEdit, owner: state.sky?.ownerUid,
         ...(ss ? { style: ss.k, price: ss.price, wallet: before } : {}) });
       ls.set("nujoum_from", from);
       if (state.sky?.id !== skyAtSubmit) return;                   // l'utilisateur a changé de page entre-temps
       state.myMsg = { from, kind, text };
       closeSheet(); renderSky(); window.scrollTo({ top: 0, behavior: "smooth" });
       if (before) {
-        const after = { ...before, g: before.g + 1, spent: (before.spent || 0) + (ss ? ss.price : 0) };
-        ls.set("nujoum_earn_" + (api.uid || "x"), after.r + after.g);
-        setTimeout(() => afterSend(after, !!ss), 1100);
+        const after = { ...before, g: (before.g | 0) + 1, m: (before.m | 0) + (res?.mutual ? 1 : 0), spent: (before.spent || 0) + (ss ? ss.price : 0) };
+        ls.set("nujoum_earn_" + (api.uid || "x"), earned(after));
+        setTimeout(() => { afterSend(after, !!ss); if (res?.mutual) toast(t("mutualGain", { n: cleanName(skyName) })); }, 1100);
       }
       else toast(t("edited"));
     } catch (e2) { console.error(e2); err.textContent = isOpen() ? t("closed") : e2?.code === "permission-denied" ? (isEdit ? t("editClosed") : t("blockedMsg")) : errMsg(e2); btn.disabled = false; }
@@ -3257,7 +3410,7 @@ function afterSend(st, spentNow) {
 async function openCollection(skyId, onSaved, tryItem, startTab) {
   if (state.collLoading) return; state.collLoading = true;
   openSheet(t("collection"), h("div", { class: "spin" }));
-  const st = await api.counts(skyId || mine()[0]?.id || null).catch(() => ({ r: 0, g: 0, owned: [] }));
+  const st = await api.counts(skyId || mine()[0]?.id || null).catch(() => ({ r: 0, m: 0, g: 0, owned: [] }));
   st.owned = st.owned || [];
   state.collLoading = false;
   const cur = parseAv(tryItem ? wearing(tryItem) : myAv());
@@ -3270,19 +3423,20 @@ async function openCollection(skyId, onSaved, tryItem, startTab) {
   // Panier : objets choisis mais pas encore achetés
   const basket = () => {
     const out = [];
-    for (const k of ["eyes", "outfit", "acc"]) { const it = CAT[k][cur[k]]; if (it && !owns(st, k, it)) out.push({ key: itemKey(k, it), name: itemName(it, cur.g === 0), price: it.need }); }
-    const th = CAT.theme.find((x) => x.k === theme); if (th && !owns(st, "theme", th)) out.push({ key: itemKey("theme", th), name: itemName(th), price: th.need });
-    const ti = TITLES.find((x) => x.k === title); if (ti && !ti.special && !titleOk(ti, st)) out.push({ key: "title:" + ti.k, name: titleText(ti, avCode(cur)), price: ti.need });
+    for (const k of ["eyes", "outfit", "acc"]) { const it = CAT[k][cur[k]]; if (it && !owns(st, k, it)) out.push({ key: itemKey(k, it), name: itemName(it, cur.g === 0), price: it.need, rank: it.rank | 0 }); }
+    const th = CAT.theme.find((x) => x.k === theme); if (th && !owns(st, "theme", th)) out.push({ key: itemKey("theme", th), name: itemName(th), price: th.need, rank: th.rank | 0 });
+    const ti = TITLES.find((x) => x.k === title); if (ti && !ti.special && !titleOk(ti, st)) out.push({ key: "title:" + ti.k, name: titleText(ti, avCode(cur)), price: ti.need, rank: ti.rank | 0 });
     return out;
   };
   const paintBasket = () => {
-    const b = basket(), total = b.reduce((n, x) => n + x.price, 0), p = pts(st);
+    const b = basket(), total = b.reduce((n, x) => n + x.price, 0), p = pts(st), rk = b.find((x) => x.rank > (st.r | 0));
     basketBox.replaceChildren(...(b.length ? [h("div", { class: "basket" },
       h("div", { class: "bhead" }, "🛍️ " + t("basket")),
-      b.map((x) => h("div", { class: "bline" }, h("span", {}, x.name), h("b", {}, "⭐ " + x.price))),
-      total > p ? h("div", { class: "bmiss" }, t("missing", { k: total - p })) : null)] : []));
+      b.map((x) => h("div", { class: "bline" }, h("span", {}, x.name), h("b", {}, x.rank > (st.r | 0) ? "🔒 " + rankNm(rankAt(x.rank)) : "⭐ " + x.price))),
+      rk ? h("div", { class: "bmiss" }, t("rankNeed", { n: rankNm(rankAt(rk.rank)), k: rk.rank }))
+        : total > p ? h("div", { class: "bmiss" }, t("missing", { k: total - p })) : null)] : []));
     saveBtn.textContent = b.length ? t("buySave", { n: total }) : t("save");
-    saveBtn.disabled = !!b.length && total > p;
+    saveBtn.disabled = !!b.length && (total > p || !!rk);
   };
   const paintPreview = () => { preview.innerHTML = avatarSvg(avCode(cur)); paintBasket(); };
   const tabs = ["g", "title", "skin", "hair", "eyes", "mouth", "outfit", "acc", "theme", "shop"];
@@ -3293,7 +3447,7 @@ async function openCollection(skyId, onSaved, tryItem, startTab) {
     h("button", { class: "opt", type: "button", style: `background:${c}`, "aria-label": c, "aria-pressed": String(cur[key] === i), onclick: () => { cur[key] = i; paintPreview(); drawOpts(); } })));
   const ORDER = { eyes: ["round", "dark", "sharp", "side", "raised", "soft", "shine", "sleepy", "happy", "wink", "stars"] };
   const order = (key) => (ORDER[key] ? ORDER[key].map((k) => CAT[key].findIndex((it) => it.k === k)).filter((i) => i >= 0) : CAT[key].map((_, i) => i));
-  const priceTag = (it, ok) => (ok ? null : "⭐ " + it.need);
+  const priceTag = (it, ok) => (ok ? null : !rankOk(it, st) ? "🔒 " + rankNm(rankAt(it.rank)) : "⭐ " + it.need);
   const grid = (key) => h("div", { class: "opts" }, order(key).map((i) => {
     const it = CAT[key][i];
     if (key === "hair" && !hairFor(cur.g, it.k)) return null;
@@ -3325,7 +3479,7 @@ async function openCollection(skyId, onSaved, tryItem, startTab) {
           h("button", { class: "tpick", type: "button", "aria-pressed": String(!title), onclick: () => { title = ""; drawOpts(); } }, t("titleNone")),
           TITLES.map((ti) => {
             const ok = titleOk(ti, st);
-            const sub = ok ? null : ti.special ? "🔒 " + (lang === "ar" ? ti.desc_ar : ti.desc_fr) : "⭐ " + ti.need;
+            const sub = ok ? null : ti.special ? "🔒 " + (lang === "ar" ? ti.desc_ar : ti.desc_fr) : !rankOk(ti, st) ? "🔒 " + rankNm(rankAt(ti.rank)) : "⭐ " + ti.need;
             return h("button", { class: "tpick" + (ok ? "" : " locked"), type: "button", "aria-pressed": String(title === ti.k),
               onclick: () => { if (!ok && ti.special) return toast(sub.slice(3)); title = ti.k; drawOpts(); } },
               h("span", {}, titleText(ti, avCode(cur))), sub ? h("small", {}, sub) : null);
@@ -3353,8 +3507,10 @@ async function openCollection(skyId, onSaved, tryItem, startTab) {
         if (!api.uid) { saveBtn.disabled = false; return toast(t("loginToBuy")); }
         const fresh = await api.counts(skyId || mine()[0]?.id || null);
         if (pts(fresh) < total) { Object.assign(st, fresh); paintStats(); paintBasket(); return toast(t("missing", { k: total - pts(fresh) })); }
+        const rk = b.find((x) => x.rank > (fresh.r | 0));
+        if (rk) { Object.assign(st, fresh); paintStats(); paintBasket(); return toast(t("rankNeed", { n: rankNm(rankAt(rk.rank)), k: rk.rank })); }
         await api.buy(b.map((x) => x.key), total);
-        st.owned = [...new Set([...(fresh.owned || []), ...b.map((x) => x.key)])]; st.spent = (fresh.spent || 0) + total; st.r = fresh.r; st.g = fresh.g;
+        st.owned = [...new Set([...(fresh.owned || []), ...b.map((x) => x.key)])]; st.spent = (fresh.spent || 0) + total; st.r = fresh.r; st.g = fresh.g; st.m = fresh.m;
       }
       const code = avCode(cur);
       ls.set("nujoum_avatar", code); ls.set("nujoum_theme", theme); ls.set("nujoum_title", title);
@@ -3373,7 +3529,12 @@ async function openCollection(skyId, onSaved, tryItem, startTab) {
     h("div", { class: "editor-top" }, h("div", { class: "editor-row" }, preview, statBox), tabsBox),
     optsBox, h("div", { class: "save-bar" }, basketBox, saveBtn),
     h("h2", { style: "margin-top:22px" }, t("badges")),
-    h("div", { class: "badges" }, BADGES.map((b) => h("div", { class: "badge " + (b.ok(st) ? "on" : "off") }, h("b", {}, b.e), h("span", {}, lang === "ar" ? b.ar : b.fr)))),
+    h("div", { class: "medals" }, MEDALS.map((md) => {
+      const pr = medalProg(md, st);
+      return h("div", { class: "mdl t" + md.tier + (pr >= 1 ? " on" : " off") }, h("div", { html: medalSvg(md, 52) }),
+        h("b", {}, medalName(md, myAv())), h("small", {}, medalDesc(md)),
+        pr < 1 ? h("i", { class: "bar" }, h("i", { style: `width:${Math.round(pr * 100)}%` })) : null);
+    })),
     h("p", { class: "muted small-t" }, t("howPoints")));
 }
 

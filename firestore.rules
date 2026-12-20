@@ -10,6 +10,85 @@ rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
 
+
+    // ---------- Économie (vérifiée par le serveur) ----------
+    // Points gagnés = 2 par étoile reçue + 1 par échange d'étoiles ; dépensés dans la boutique.
+    function PRICE() { return {'eyes:stars': 6, 'outfit:djellaba': 6, 'outfit:jersey': 8, 'outfit:teddy': 10, 'outfit:puffer': 12, 'outfit:festive': 20, 'acc:glasses': 4, 'acc:scarf': 4, 'acc:cap': 6, 'acc:beanie': 6, 'acc:headphones': 8, 'acc:sunglasses': 8, 'acc:fez': 12, 'acc:crown': 24, 'acc:lantern': 28, 'acc:wings': 34, 'acc:orbit': 40, 'acc:buddy': 45, 'acc:aura': 50, 'theme:aurora': 8, 'theme:desert': 10, 'theme:ocean': 10, 'theme:lanterns': 22, 'title:montante': 4, 'title:chasseur': 6, 'title:gardien': 8, 'title:voyageur': 10, 'title:sage_atlas': 12, 'title:polaire': 16, 'title:architecte': 20, 'title:prince_desert': 28, 'title:legendaire': 36, 'title:legende': 45, 'title:genereux': 9999, 'title:star_bande': 9999, 'title:fidele': 9999}; }
+    function RANK() { return {'outfit:festive': 12, 'acc:crown': 12, 'acc:lantern': 20, 'acc:wings': 20, 'acc:orbit': 30, 'acc:buddy': 30, 'acc:aura': 30, 'theme:lanterns': 12, 'title:polaire': 12, 'title:architecte': 12, 'title:prince_desert': 20, 'title:legendaire': 20, 'title:legende': 30}; }
+    function SPRICE() { return {'heart': 2, 'crescent': 3, 'lantern': 3, 'comet': 4, 'khatam': 5, 'galaxy': 6}; }
+    function EYES() { return ['round', 'soft', 'happy', 'wink', 'stars', 'shine', 'dark', 'sharp', 'side', 'raised', 'sleepy']; }
+    function OUTF() { return ['tshirt', 'hoodie', 'track', 'shirt', 'sweater', 'djellaba', 'jersey', 'festive', 'teddy', 'puffer']; }
+    function ACC() { return ['none', 'glasses', 'scarf', 'cap', 'beanie', 'headphones', 'sunglasses', 'fez', 'crown', 'wings', 'orbit', 'lantern', 'buddy', 'aura']; }
+    function giverDoc(s, g) { return /databases/$(database)/documents/skies/$(s)/givers/$(g); }
+    function pairDoc(p) { return /databases/$(database)/documents/pairs/$(p); }
+    function walletDoc(u) { return /databases/$(database)/documents/users/$(u)/private/wallet; }
+    function pid(a, b) { return a < b ? a + '_' + b : b + '_' + a; }
+    function cnt(d, k) { return d.get(k, 0); }
+    function mySkyCounts() { return getAfter(skyDoc(get(acctDoc(me())).data.sky)).data; }
+    function earnedMe() { let c = mySkyCounts(); return cnt(c, 'recv') * 2 + cnt(c, 'mut'); }
+    function spentBefore() { return exists(walletDoc(me())) ? get(walletDoc(me())).data.spent : 0; }
+    function ownedNow() { return existsAfter(walletDoc(me())) ? getAfter(walletDoc(me())).data.owned : []; }
+    function paid(k, o) { return PRICE().get(k, 0) == 0 || k in o; }
+    function avOk(av, o) {
+      let p = av.split('[.]');
+      return p.size() == 10 && paid('eyes:' + EYES()[int(p[4])], o)
+        && paid('outfit:' + OUTF()[int(p[7])], o) && paid('acc:' + ACC()[int(p[9])], o);
+    }
+    function titleWearOk(t, o, c) {
+      return t == '' || paid('title:' + t, o)
+        || (t == 'genereux' && cnt(c, 'gave') >= 10)
+        || (t == 'star_bande' && cnt(c, 'recv') >= 15)
+        || (t == 'fidele' && cnt(c, 'mut') >= 5);
+    }
+    function wearOk(d) {
+      let o = ownedNow();
+      return avOk(d.get('avatar', '1.1.4.1.0.0.0.0.1.0'), o) && paid('theme:' + d.get('theme', 'night'), o)
+        && titleWearOk(d.get('title', ''), o, d);
+    }
+    // Une nouvelle étoile (première fois pour ce compte dans ce ciel)
+    function newGiverIn(s, g) { return !exists(giverDoc(s, g)) && existsAfter(giverDoc(s, g)); }
+    function newGiver(s) {
+      return newGiverIn(s, me())
+        || (!exists(anonDoc(me())) && existsAfter(anonDoc(me())) && newGiverIn(s, getAfter(anonDoc(me())).data.aid));
+    }
+    function newPair(a, b) {
+      return (me() == a || me() == b) && a != b && !exists(pairDoc(pid(a, b))) && existsAfter(pairDoc(pid(a, b)));
+    }
+    // Compteurs publics d'un ciel : ne montent que de 1, et seulement avec la preuve qui va avec
+    function counterUpdate(skyId) {
+      let n = request.resource.data;
+      let o = resource.data;
+      return signedIn()
+        && n.diff(o).affectedKeys().hasOnly(['recv', 'mut', 'gave', 'mutWith', 'gaveTo'])
+        && (cnt(n, 'recv') == cnt(o, 'recv') || (cnt(n, 'recv') == cnt(o, 'recv') + 1 && newGiver(skyId)))
+        && (cnt(n, 'mut') == cnt(o, 'mut') || (cnt(n, 'mut') == cnt(o, 'mut') + 1 && newPair(o.ownerUid, n.mutWith)))
+        && (cnt(n, 'gave') == cnt(o, 'gave') || (cnt(n, 'gave') == cnt(o, 'gave') + 1 && o.ownerUid == me() && newGiverIn(n.gaveTo, me())));
+    }
+    // Porte-monnaie : les objets ajoutés à la fin, payés au bon prix, au bon rang, sans dépasser les points gagnés
+    function itemOk(l, i, n, r) { return i >= n || (PRICE().get(l[i], 0) > 0 && PRICE().get(l[i], 0) < 9999 && RANK().get(l[i], 0) <= r); }
+    function ip(l, i, n) { return i < n ? PRICE().get(l[i], 0) : 0; }
+    function walletOk(d, os, ospent) {
+      let osz = os.size();
+      let n = d.owned.size() - osz;
+      let nw = d.owned[osz:d.owned.size()];
+      let r = cnt(mySkyCounts(), 'recv');
+      return d.keys().hasOnly(['owned', 'spent', 'at'])
+        && d.owned is list && d.owned.size() <= 200
+        && d.spent is int && d.at == request.time
+        && n >= 0 && n <= 6 && d.owned[0:osz] == os
+        && itemOk(nw, 0, n, r) && itemOk(nw, 1, n, r) && itemOk(nw, 2, n, r)
+        && itemOk(nw, 3, n, r) && itemOk(nw, 4, n, r) && itemOk(nw, 5, n, r)
+        && d.spent - ospent >= ip(nw, 0, n) + ip(nw, 1, n) + ip(nw, 2, n) + ip(nw, 3, n) + ip(nw, 4, n) + ip(nw, 5, n)
+        && d.spent + (existsAfter(anonDoc(me())) ? 5 : 0) <= earnedMe();
+    }
+    // Étoile spéciale : son prix est ajouté aux dépenses dans le même envoi
+    function stylePaid(d) {
+      return !('style' in d) || (existsAfter(walletDoc(me()))
+        && getAfter(walletDoc(me())).data.spent >= spentBefore() + SPRICE()[d.style]
+        && getAfter(walletDoc(me())).data.owned.size() == (exists(walletDoc(me())) ? get(walletDoc(me())).data.owned.size() : 0));
+    }
+    function anonAffordable() { return spentBefore() + 5 <= earnedMe(); }
+
     function signedIn() {
       return request.auth != null && request.auth.token.firebase.sign_in_provider == 'google.com';
     }
@@ -39,7 +118,7 @@ service cloud.firestore {
     function anonDoc(u) { return /databases/$(database)/documents/users/$(u)/private/anon; }
     function canWriteAnon(skyId, aid) {
       return signedIn() && !opened() && exists(skyDoc(skyId)) && !isOwner(skyId)
-        && !exists(anonDoc(me()))
+        && !exists(anonDoc(me())) && anonAffordable()
         && getAfter(anonDoc(me())).data.aid == aid
         && getAfter(anonDoc(me())).data.sky == skyId;
     }
@@ -73,9 +152,10 @@ service cloud.firestore {
         && validName(request.resource.data.from)
         && validKind(request.resource.data.kind)
         && validColor(request.resource.data.color)
-        && validAv(request.resource.data.get('av', ''));
+        && validAv(request.resource.data.get('av', ''))
+        && (!('av' in request.resource.data) || avOk(request.resource.data.av, ownedNow()));
     }
-    function validStar() { return validStarBody() && request.resource.data.createdAt == request.time; }
+    function validStar() { return validStarBody() && request.resource.data.createdAt == request.time && stylePaid(request.resource.data); }
     function validMessageBody() {
       return request.resource.data.keys().hasOnly(['from', 'kind', 'text', 'createdAt'])
         && validName(request.resource.data.from)
@@ -114,17 +194,20 @@ service cloud.firestore {
         && request.resource.data.createdAt == request.time
         && validAv(request.resource.data.get('avatar', ''))
         && validTheme(request.resource.data.get('theme', 'night'))
+        && avOk(request.resource.data.get('avatar', '1.1.4.1.0.0.0.0.1.0'), [])
+        && paid('theme:' + request.resource.data.get('theme', 'night'), [])
         && !exists(acctDoc(me()))
         && getAfter(acctDoc(me())).data.sky == skyId;
       // Le propriétaire peut changer son avatar, le décor de son ciel et signaler sa présence
-      allow update: if isOwner(skyId)
+      allow update: if counterUpdate(skyId) || (isOwner(skyId)
         && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['avatar', 'theme', 'title', 'lastSeen'])
+        && (!request.resource.data.diff(resource.data).affectedKeys().hasAny(['avatar', 'theme', 'title']) || wearOk(request.resource.data))
         && validAv(request.resource.data.get('avatar', ''))
         && request.resource.data.get('title', '') is string && request.resource.data.get('title', '').size() <= 24
         && validTheme(request.resource.data.get('theme', 'night'))
         && (!request.resource.data.diff(resource.data).affectedKeys().hasAny(['lastSeen'])
             || (request.resource.data.lastSeen == request.time
-                && request.time > resource.data.get('lastSeen', timestamp.value(0)) + duration.value(60, 's')));
+                && request.time > resource.data.get('lastSeen', timestamp.value(0)) + duration.value(60, 's'))));
       // Suppression du ciel seulement avec le compte (bouton « Supprimer mon compte et mon ciel »)
       allow delete: if isOwner(skyId) && !existsAfter(acctDoc(me()));
 
@@ -132,12 +215,25 @@ service cloud.firestore {
       match /stars/{uid} {
         allow read: if true;
         allow create: if (canWriteOwn(skyId, uid) && validStar()
-            && existsAfter(/databases/$(database)/documents/skies/$(skyId)/messages/$(uid)))
+            && existsAfter(/databases/$(database)/documents/skies/$(skyId)/messages/$(uid))
+            && existsAfter(giverDoc(skyId, uid)))
           || (canWriteAnon(skyId, uid) && validAnonStar()
-            && existsAfter(/databases/$(database)/documents/skies/$(skyId)/messages/$(uid)));
+            && existsAfter(/databases/$(database)/documents/skies/$(skyId)/messages/$(uid))
+            && existsAfter(giverDoc(skyId, uid)));
         allow update: if canWriteOwn(skyId, uid) && validStarBody() && editWindow()
           && request.resource.data.get('style', '') == resource.data.get('style', '');
         allow delete: if canDelete(skyId, uid);
+      }
+
+      // Donneurs : preuve qu'une étoile a été reçue une première fois de ce compte (jamais effacée)
+      match /givers/{gid} {
+        allow get: if signedIn() && me() == gid;
+        allow list: if false;
+        allow create: if signedIn() && request.resource.data.size() == 0
+          && existsAfter(/databases/$(database)/documents/skies/$(skyId)/stars/$(gid))
+          && (gid == me() || (!exists(anonDoc(me())) && getAfter(anonDoc(me())).data.aid == gid))
+          && cnt(getAfter(skyDoc(skyId)).data, 'recv') == cnt(get(skyDoc(skyId)).data, 'recv') + 1;
+        allow update, delete: if false;
       }
 
       // Auteurs bloqués (étoile supprimée par le propriétaire)
@@ -226,13 +322,29 @@ service cloud.firestore {
       }
     }
 
-    // Données privées : étoile mystère (une seule par compte) et porte-monnaie de la boutique
-    function validWallet(d) {
-      return d.keys().hasOnly(['owned', 'spent', 'at'])
-        && d.owned is list && d.owned.size() <= 200
-        && d.spent is int && d.spent >= 0 && d.spent <= 100000
-        && d.at == request.time;
+    // Échange d'étoiles entre deux amis (chacun a écrit dans le ciel de l'autre) : +1 point chacun, une seule fois
+    function pairOk(m) {
+      let o = m[0] == me() ? m[1] : m[0];
+      let so = get(acctDoc(o)).data.sky;
+      let sm = get(acctDoc(me())).data.sky;
+      return existsAfter(/databases/$(database)/documents/skies/$(so)/stars/$(me()))
+        && existsAfter(/databases/$(database)/documents/skies/$(sm)/stars/$(o))
+        && cnt(getAfter(skyDoc(so)).data, 'mut') == cnt(get(skyDoc(so)).data, 'mut') + 1
+        && cnt(getAfter(skyDoc(sm)).data, 'mut') == cnt(get(skyDoc(sm)).data, 'mut') + 1;
     }
+    match /pairs/{p} {
+      allow get: if signedIn() && me() in p.split('_');
+      allow list: if false;
+      allow create: if signedIn() && request.resource.data.keys().hasOnly(['m'])
+        && request.resource.data.m is list && request.resource.data.m.size() == 2
+        && request.resource.data.m[0] < request.resource.data.m[1]
+        && p == request.resource.data.m[0] + '_' + request.resource.data.m[1]
+        && me() in request.resource.data.m
+        && pairOk(request.resource.data.m);
+      allow update, delete: if false;
+    }
+
+    // Données privées : étoile mystère (une seule par compte) et porte-monnaie de la boutique
     match /users/{uid}/private/{docId} {
       allow get: if signedIn() && me() == uid;
       allow create: if signedIn() && me() == uid && (
@@ -241,11 +353,10 @@ service cloud.firestore {
             && request.resource.data.createdAt == request.time
             && request.resource.data.sky is string && request.resource.data.aid is string
             && getAfter(/databases/$(database)/documents/skies/$(request.resource.data.sky)/stars/$(request.resource.data.aid)).data.anon == true)
-          || (docId == 'wallet' && validWallet(request.resource.data)));
+          || (docId == 'wallet' && walletOk(request.resource.data, [], 0)));
       // Le porte-monnaie ne fait que grandir : on ne rend pas d'objet et les points dépensés ne reviennent pas
-      allow update: if signedIn() && me() == uid && docId == 'wallet' && validWallet(request.resource.data)
-        && request.resource.data.spent >= resource.data.spent
-        && request.resource.data.owned.hasAll(resource.data.owned);
+      allow update: if signedIn() && me() == uid && docId == 'wallet'
+        && walletOk(request.resource.data, resource.data.owned, resource.data.spent);
       allow delete: if false;
     }
 
