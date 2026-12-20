@@ -13,7 +13,6 @@
 <meta property="og:description" content="Laisse-moi un vœu, une dou'a ou un souvenir. Les étoiles s'ouvrent le 31 décembre à minuit 🌙">
 <meta property="og:image" content="https://pipfisher.github.io/nujoum/og-image.png">
 <meta property="og:type" content="website">
-<meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-512.png">
@@ -382,6 +381,8 @@ const T = {
     why4: "Nujoum garde seulement ton adresse e-mail, pour te reconnaître. Tes amis ne la voient jamais.",
     popupBlocked: "La fenêtre Google ne s'est pas ouverte. Réessaie, ou ouvre Nujoum dans Safari ou Chrome.",
     authFailed: "La connexion n'a pas marché. Réessaie.",
+    storageBlocked: "Ton navigateur bloque les cookies. Sur iPhone : Réglages › Safari › décoche « Bloquer tous les cookies », puis réessaie.",
+    netFailed: "Pas de connexion internet stable. Réessaie dans un instant.",
     inAppTitle: "Ouvre Nujoum dans ton navigateur",
     inAppText: "Google ne permet pas de se connecter depuis WhatsApp, Instagram ou Snapchat. Ouvre Nujoum dans Safari ou Chrome, puis reconnecte-toi.",
     openBrowser: "🌐 Ouvrir dans le navigateur",
@@ -514,6 +515,12 @@ const T = {
     why4: "يحتفظ تطبيق «نجوم» ببريدك الإلكتروني فقط ليتعرّف عليك. أصدقاؤك لا يرونه أبداً.",
     popupBlocked: "لم تُفتح نافذة Google. أعد المحاولة، أو افتح «نجوم» في Safari أو Chrome.",
     authFailed: "لم ينجح تسجيل الدخول. أعد المحاولة.",
+    storageBlocked: "متصفحك يمنع ملفات تعريف الارتباط. على iPhone: الإعدادات › Safari › ألغِ «حظر كل ملفات تعريف الارتباط»، ثم أعد المحاولة.",
+    netFailed: "الاتصال بالإنترنت غير مستقر. أعد المحاولة بعد لحظة.",
+    storageBlocked_f: "متصفحك يمنع ملفات تعريف الارتباط. على iPhone: الإعدادات › Safari › ألغي «حظر كل ملفات تعريف الارتباط»، ثم أعيدي المحاولة.",
+    netFailed_f: "الاتصال بالإنترنت غير مستقر. أعيدي المحاولة بعد لحظة.",
+    popupBlocked_f: "لم تُفتح نافذة Google. أعيدي المحاولة، أو افتحي «نجوم» في Safari أو Chrome.",
+    authFailed_f: "لم ينجح تسجيل الدخول. أعيدي المحاولة.",
     inAppTitle: "افتح «نجوم» في المتصفح",
     inAppText: "لا يسمح Google بتسجيل الدخول من داخل واتساب أو إنستغرام أو سناب شات. افتح «نجوم» في Safari أو Chrome ثم سجّل الدخول.",
     openBrowser: "🌐 افتح في المتصفح",
@@ -699,7 +706,7 @@ T.ar.chatEmpty = "لا توجد محادثات بعد. عندما يكتب كل 
 T.fr.nextReward = "Prochaine récompense : {item} à {n} ⭐";
 T.fr.chatHint = "💬 La discussion s'ouvre quand vous vous êtes écrit une étoile chacun.";
 T.ar.chatHint = "💬 تُفتح الدردشة عندما يكتب كل واحد منكما نجمة للآخر.";
-const USER_F = new Set(["typeMsg", "needSky", "msgFiltered", "blockConfirm", "tooFast", "safetyNote", "titlePick"]);   // accord avec l'utilisateur (arabe)
+const USER_F = new Set(["storageBlocked", "netFailed", "popupBlocked", "authFailed", "typeMsg", "needSky", "msgFiltered", "blockConfirm", "tooFast", "safetyNote", "titlePick"]);   // accord avec l'utilisateur (arabe)
 const KINDS = { wish: "✨", doua: "🤲", memory: "📸", thanks: "💛" };
 const COLORS = { gold: "#f6c453", silver: "#dfe6f5", rose: "#f39ac0", turquoise: "#46d1c9", mint: "#9be7a5" };
 const MAX_NAME = 24, MAX_TEXT = 400;
@@ -830,7 +837,23 @@ async function makeFirebase(cfg) {
     warmAuth() { if (warmed) return; warmed = true; authM.getRedirectResult(auth, authM.browserPopupRedirectResolver).catch(() => { warmed = false; }); },
     signIn() {                                                    // à appeler directement dans l'appui (sans attente avant)
       const p = new authM.GoogleAuthProvider(); p.setCustomParameters({ prompt: "select_account" });
-      return authM.signInWithPopup(auth, p, authM.browserPopupRedirectResolver);
+      // Safari (iPhone) bloque toute fenêtre ouverte après une attente. On ouvre donc l'onglet tout de suite,
+      // pendant l'appui, et Firebase y charge la page Google dès qu'elle est prête.
+      let pre = null;
+      try { pre = window.open("", "nujoum_google", "popup,width=500,height=600"); } catch {}
+      if (!pre) return authM.signInWithPopup(auth, p, authM.browserPopupRedirectResolver);
+      try { pre.document.title = "Google"; pre.document.body.style.cssText = "background:#0b1030;margin:0"; } catch {}
+      const realOpen = window.open; let used = false;
+      window.open = function (url, ...rest) {
+        if (used || !url) return realOpen.call(window, url, ...rest);
+        used = true; window.open = realOpen;
+        try { pre.location.href = url; } catch { return realOpen.call(window, url, ...rest); }
+        return pre;
+      };
+      const done = () => { if (window.open !== realOpen && !used) window.open = realOpen; };
+      return authM.signInWithPopup(auth, p, authM.browserPopupRedirectResolver)
+        .then((r) => { done(); return r; },
+          (e) => { done(); if (!used) { try { pre.close(); } catch {} } throw e; });
     },
     signOut() { return authM.signOut(auth); },
     onAuth(cb) { return authM.onAuthStateChanged(auth, (u) => cb(u && !u.isAnonymous ? u.uid : null)); },
@@ -1159,14 +1182,21 @@ const CAT = {
     { k: "bun", fr: "Chignon", ar: "كعكة" }, { k: "braids", fr: "Tresses", ar: "ضفائر" }, { k: "bob", fr: "Carré", ar: "كاريه" },
     { k: "hijab", fr: "Hijab", ar: "حجاب" },
     { k: "curtains", fr: "Raie au milieu", ar: "مفروق من الوسط" }, { k: "spacebuns", fr: "Deux chignons", ar: "كعكتان" },
+    { k: "crop", fr: "Frange courte", ar: "غُرّة قصيرة" }, { k: "curlyfade", fr: "Boucles et dégradé", ar: "مجعّد ومتدرّج" },
+    { k: "buzz", fr: "Rasé court", ar: "محلوق قصير" }, { k: "wavy", fr: "Longs ondulés", ar: "طويل مموّج" },
+    { k: "halfup", fr: "Demi-queue", ar: "نصف مرفوع" },
   ],
   eyes: [
     { k: "round", fr: "Ronds", ar: "مستديرة" }, { k: "soft", fr: "Doux", ar: "هادئة" }, { k: "happy", fr: "Joyeux", ar: "سعيدة" },
     { k: "wink", fr: "Clin d'œil", ar: "غمزة" }, { k: "stars", fr: "Yeux étoilés", ar: "عيون نجمية", need: 9 },
     { k: "shine", fr: "Yeux brillants", ar: "عيون لامعة" },
+    { k: "dark", fr: "Regard ténébreux", ar: "نظرة غامضة" }, { k: "sharp", fr: "Regard perçant", ar: "نظرة ثاقبة" },
+    { k: "side", fr: "Regard en coin", ar: "نظرة جانبية" }, { k: "raised", fr: "Sourcil levé", ar: "حاجب مرفوع" },
+    { k: "sleepy", fr: "Regard blasé", ar: "نظرة لا مبالية" },
   ],
   mouth: [{ k: "smile", fr: "Sourire", ar: "ابتسامة" }, { k: "grin", fr: "Grand sourire", ar: "ابتسامة عريضة" }, { k: "tongue", fr: "Langue tirée", ar: "لسان ظاهر" },
-    { k: "smirk", fr: "Sourire en coin", ar: "ابتسامة جانبية" }],
+    { k: "smirk", fr: "Sourire en coin", ar: "ابتسامة جانبية" }, { k: "calm", fr: "Air calme", ar: "ملامح هادئة" },
+    { k: "serious", fr: "Air sérieux", ar: "ملامح جادّة" }, { k: "oh", fr: "Étonné", frF: "Étonnée", ar: "مندهش", arF: "مندهشة" }],
   outfit: [
     { k: "tshirt", fr: "T-shirt", ar: "تيشيرت" }, { k: "hoodie", fr: "Sweat à capuche", ar: "هودي" }, { k: "track", fr: "Survêtement", ar: "بدلة رياضية" },
     { k: "shirt", fr: "Chemise", ar: "قميص" }, { k: "sweater", fr: "Pull", ar: "كنزة" },
@@ -1199,7 +1229,7 @@ const BADGES = [
   { k: "g12", e: "🤝", fr: "Cœur de la classe · 12 envoyées", ar: "قلب القسم · 12 نجمة مُرسَلة", ok: (s) => s.g >= 12 },
   { k: "leg", e: "🌙", fr: "Légende du ciel · 20 reçues + 10 envoyées", ar: "أسطورة السماء · 20 مُستلَمة + 10 مُرسَلة", ok: (s) => s.r >= 20 && s.g >= 10 },
 ];
-const itemName = (it, boy) => (lang === "ar" ? (boy && it.arB) || it.ar : (boy && it.frB) || it.fr);
+const itemName = (it, boy) => (lang === "ar" ? (boy && it.arB) || (boy === false && it.arF) || it.ar : (boy && it.frB) || (boy === false && it.frF) || it.fr);
 // Code avatar : genre.peau.cheveux.couleurCheveux.yeux.couleurYeux.bouche.tenue.couleurTenue.accessoire
 const AV_KEYS = ["g", "skin", "hair", "hc", "eyes", "ec", "mouth", "outfit", "oc", "acc"];
 const AV_MAX = { g: 2, skin: SKINS.length, hair: CAT.hair.length, hc: HIJABC.length, eyes: CAT.eyes.length, ec: EYEC.length, mouth: CAT.mouth.length, outfit: CAT.outfit.length, oc: OUTC.length, acc: CAT.acc.length };
@@ -1211,10 +1241,13 @@ function parseAv(code) {
   return o;
 }
 const avCode = (o) => AV_KEYS.map((k) => o[k] | 0).join(".");
-const GIRL_HAIR = ["long", "pony", "bun", "braids", "bob", "hijab", "spacebuns"], BOY_HAIR = ["short", "fade", "curly", "swept", "curtains"];
+const GIRL_HAIR = ["long", "pony", "bun", "braids", "bob", "hijab", "spacebuns", "wavy", "halfup"], BOY_HAIR = ["short", "fade", "curly", "swept", "curtains", "crop", "curlyfade", "buzz"];
+const GIRL_OC = [1, 10];                         // roses : seulement pour les filles
+const hairFor = (g, k) => (g === 1 ? GIRL_HAIR : BOY_HAIR).includes(k);
 function withGender(o, g) {                     // fille/garçon : coiffure et tenue cohérentes
   const n = { ...o, g }, hk = CAT.hair[o.hair].k;
-  if (g === 0 && GIRL_HAIR.includes(hk)) { n.hair = 0; n.hc = Math.min(o.hc, HAIRC.length - 1); if (o.oc === 1) n.oc = 0; }
+  if (g === 0 && GIRL_HAIR.includes(hk)) { n.hair = 0; n.hc = Math.min(o.hc, HAIRC.length - 1); }
+  if (g === 0 && GIRL_OC.includes(o.oc)) n.oc = 0;
   if (g === 1 && BOY_HAIR.includes(hk)) { n.hair = 4; if (o.oc === 0) n.oc = 1; }
   return n;
 }
@@ -1241,7 +1274,7 @@ function avatarSvg(code, cls = "av") {
   const P = (d, f, x = "") => `<path d="${d}" fill="${f}"${x}/>`, S = (d, c, w, x = "") => `<path d="${d}" fill="none"${ln(c, w)}${x}/>`;
   const Hp = (d, w = 0.9, x = "") => P(d, H, ln(hcO, w) + x), hl = (d, w = 1.3) => S(d, hcL, w, op(.7)), gold = "#f6c453", GO = "#b07a1c";
   const op = (v) => ` opacity="${v}"`, glow = (s, o = 0.7) => `<g filter="${u("g")}" opacity="${o}">${s}</g>`;
-  let defs = `<radialGradient id="${id}f" cx=".4" cy=".36" r=".72"><stop offset="0" stop-color="${mix(skin, "w", 0.16)}"/><stop offset=".7" stop-color="${skin}"/><stop offset="1" stop-color="${skD}"/></radialGradient>`
+  let defs = `<radialGradient id="${id}f" gradientUnits="userSpaceOnUse" cx="44.8" cy="39.4" r="37"><stop offset="0" stop-color="${mix(skin, "w", 0.16)}"/><stop offset=".7" stop-color="${skin}"/><stop offset="1" stop-color="${skD}"/></radialGradient>`
     + `<linearGradient id="${id}h" x1="0" y1="0" x2=".3" y2="1"><stop offset="0" stop-color="${mix(hc, "w", 0.2)}"/><stop offset=".5" stop-color="${hc}"/><stop offset="1" stop-color="${mix(hc, "b", 0.28)}"/></linearGradient>`
     + `<linearGradient id="${id}b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${mix(oc, "w", 0.14)}"/><stop offset="1" stop-color="${ocD}"/></linearGradient>`
     + `<linearGradient id="${id}s"><stop offset="0" stop-opacity=".28"/><stop offset=".3" stop-opacity="0"/><stop offset=".72" stop-opacity="0"/><stop offset="1" stop-opacity=".3"/></linearGradient>`
@@ -1315,7 +1348,25 @@ function avatarSvg(code, cls = "av") {
     hairF = Hp("M18.5 54C17 30 32 14 50 14C68 14 83 30 81.5 54C81 64 78.5 72 75 78C68 82 32 82 25 78C21.5 72 19 64 18.5 54ZM50 26C62.5 26 71 35 71 47C71 60 64 73.5 50 75.5C36 73.5 29 60 29 47C29 35 37.5 26 50 26Z", 1, ' fill-rule="evenodd"')
       + S("M30.3 45C30.3 33.5 38.5 27.6 50 27.6C61.5 27.6 69.7 33.5 69.7 45", under, 2.4) + S("M22 60C23 68 26 74 30 78M78 60C77 68 74 74 70 78M24 40C24 34 26 29 29 25", hcO, 1, op(.45)) + S("M30 23C37 17.5 46 16 56 17", "#fff", 2, op(.35));
   } else {
+    const fadeSides = () => (defs += `<linearGradient id="${id}z" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${hc}" stop-opacity=".85"/><stop offset="1" stop-color="${hc}" stop-opacity=".05"/></linearGradient>`, "")
+      + avMir(P("M24.5 52C24 43 25.5 35 29.5 30.5L31.5 31.5C29.8 36 29.2 44 29.6 52C28 52.5 26 52.5 24.5 52Z", u("z"))) + S("M25.6 41L28.8 38.6", skin, 0.9);
+    const longBack = "M21 50C18 29 32 13.5 50 13.5C68 13.5 82 29 79 50C80 66 82 82 85 98C76 102 24 102 15 98C18 82 20 66 21 50Z";
+    const longTop = "M23.5 50C21.5 29 35 16.5 50 16.5C65 16.5 78.5 29 76.5 50C74.5 41 69 34 61 30.5C56 37 45 39.5 36 38.5C30 41 26 45 23.5 50Z";
     const F = {
+      crop: () => [fadeSides(), Hp("M25.5 44C23.5 27 35 14.5 50 14.5C65 14.5 76.5 27 74.5 44C73.5 40 72 37.5 70 36L66.5 37.2L63 35.4L59.5 37.4L55.5 35.6L51.5 37.4L47.5 35.5L43.5 37.4L39.5 35.5L35.5 37.3L31 35.8C28.5 37.8 26.8 40.5 25.5 44Z")
+        + S("M35 22l1.6 -3.4M42 19l1.4 -3.6M50 18l.4 -3.8M57 19l-1 -3.6M64 22l-1.6 -3.4M38 29l1.4 -3.6M46 27l.8 -3.8M54 27l-.6 -3.8M62 29l-1.4 -3.4", hcO, 1, op(.55))
+        + hl("M33 21Q43 15 56 16M40 31l1.2 -3M50 30l.4 -3.2M60 31l-1 -3", 1.3)],
+      curlyfade: () => [fadeSides(), Hp("M29.5 37C28.5 24 38 16 50 16C62 16 71.5 24 70.5 37C64 33.5 36 33.5 29.5 37Z")
+        + [[32, 33, 5], [36.5, 26.5, 6], [43.5, 20.5, 6.6], [56.5, 20.5, 6.6], [63.5, 26.5, 6], [68, 33, 5], [50, 16.5, 6.4], [41, 31.5, 5.2], [50, 28.5, 6], [59, 31.5, 5.2], [35.5, 36.5, 4], [64.5, 36.5, 4]].map((c) => curl(...c)).join("")],
+      buzz: () => ["", P("M24.5 47C23 29 35 17.5 50 17.5C65 17.5 77 29 75.5 47C74 41.5 72 37.5 69 35.2Q50 30.6 31 35.2C28 37.5 26 41.5 24.5 47Z", hc, ln(hcO, 0.5) + op(.78))
+        + `<g fill="${hcO}" opacity=".35">${[[34, 26], [40, 22], [47, 21], [54, 21], [61, 23], [66, 28], [37, 31], [44, 28], [52, 27], [59, 29], [30, 38], [70, 38], [27, 43], [73, 43]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r=".7"/>`).join("")}</g>`
+        + S("M34 23Q43 18 55 19", "#fff", 1.4, op(.18))],
+      wavy: () => [Hp("M21 50C18 29 32 13.5 50 13.5C68 13.5 82 29 79 50C81 58 76.5 64 79.5 72C82.5 80 78.5 88 84 97C76 101.5 24 101.5 16 97C21.5 88 17.5 80 20.5 72C23.5 64 19 58 21 50Z", 1),
+        Hp(longTop) + avMir(Hp("M24.5 42C21 50 25.5 56 22.5 64C19.5 72 24.5 78 21.5 86C20 93 24 99 29.5 101.5C28 94 31.5 88 29.5 81C27.5 73 32.5 67 30.5 59C28.8 53 30.8 48 29.5 44Z") + hl("M25.5 50C24 56 27 60 25 66C23 72 26.5 78 24.5 86"))
+        + hl("M33 23C42 18 56 18 64 22M59 32C53 36 45 37.5 38 37")],
+      halfup: () => [Hp(longBack, 1) + bunAt(50, 12, 7.2),
+        Hp(longTop) + avMir(Hp("M24.5 42C21.5 56 21.5 72 20 86C19.5 94 23 100 29 102C29.5 93 30.5 84 32.5 76C31 66 29.5 56 29.5 46Z") + hl("M25 56C24 68 24 80 24.5 92"))
+        + hl("M33 23C42 18 56 18 64 22M59 32C53 36 45 37.5 38 37") + scr(50, 18.6, 0, 5.6, 2.4)],
       short: () => [dome(), Hp("M23.5 48C21.5 30 33 15.5 50 15.5C67 15.5 78.5 30 76.5 48C75 43 73 40 71 38L67.5 39L64 34.5L59.5 37.5L55 33.5L50 37L45.5 33L41 36.5L36.5 33.5L32 38C28.5 40 25.5 43 23.5 48Z") + hl("M33 23Q42 17.5 53 18.5M60 20Q67 22.5 71 28M42 30l2 -4M52 30l2 -4M62 31l2 -3.5") + S("M37 26q3 -3 6 -1M48 22q3 -3 6 -1M58 26q3 -2.5 5 0", hcO, 0.9, op(.5))],
       fade: () => ["", (defs += `<linearGradient id="${id}z" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${hc}" stop-opacity=".85"/><stop offset="1" stop-color="${hc}" stop-opacity=".05"/></linearGradient>`, "") + avMir(P("M24.5 52C24 43 25.5 35 29.5 30.5L31.5 31.5C29.8 36 29.2 44 29.6 52C28 52.5 26 52.5 24.5 52Z", u("z"))) + S("M25.6 41L28.8 38.6", skin, 0.9)
         + Hp("M27.5 41C24.5 25 35 12 51 12C67 12 76.5 24 72.5 41C70.5 35 67 32 62 31C57 33.5 45 34 39 31.5C34 32 30 35.5 27.5 41Z") + S("M34 23q3 -3.4 6 -1.2M45 19q3 -3.4 6 -1.2M57 20q3 -3.4 6 -1.2M39 28q3 -3.4 6 -1.2M51 25q3 -3.4 6 -1.2M63 26q2.6 -3 5 -.6", hcO, 1.1, op(.6)) + hl("M33 20Q43 13.5 58 15M36 26q3 -3.4 6 -1.2M48 22q3 -3.4 6 -1.2", 1.4)],
@@ -1339,7 +1390,7 @@ function avatarSvg(code, cls = "av") {
         Hp("M23.5 52C21.5 29 35 16.5 50 16.5C65 16.5 78.5 29 76.5 52C75.5 45 74 40.5 71.5 37.5C64 36 36 36 28.5 37.5C26 40.5 24.5 45 23.5 52Z") + S("M36 33.5V37M44 33V36.6M52 33V36.6M60 33.5V37", hcO, 0.9, op(.6))
         + avMir(Hp("M24 44C23 56 23.5 67 26.5 75C29.5 77 33 75.5 32.5 72C29.5 64 28.5 54 28.5 44Z")) + S("M31 24Q50 17 69 24", hcL, 2, op(.55))],
     };
-    [hairB, hairF] = F[hair](); if ((hair === "bun" && ["cap", "beanie", "fez"].includes(acc)) || (hair === "spacebuns" && ["cap", "beanie"].includes(acc))) hairB = "";
+    [hairB, hairF] = F[hair](); if ((["bun", "halfup"].includes(hair) && ["cap", "beanie", "fez"].includes(acc)) || (hair === "spacebuns" && ["cap", "beanie"].includes(acc))) hairB = "";
   }
   /* --- Visage --- */
   let face = hij ? "" : avMir(`<ellipse cx="24.4" cy="50" rx="4.2" ry="5.6" fill="${skin}"${ln(skO, 0.9)}/>` + S("M23.2 47.5Q25.6 50 23.6 53", skO, 0.9, op(.6)));
@@ -1347,7 +1398,15 @@ function avatarSvg(code, cls = "av") {
     + `<g fill="${u("k")}" opacity="${girl ? 0.9 : 0.55}"><ellipse cx="33.5" cy="58" rx="5" ry="3.4"/><ellipse cx="66.5" cy="58" rx="5" ry="3.4"/></g>`
     + S("M48.6 56.2Q50 57.6 51.4 56.2", skO, 1.2, op(.85)) + `<circle cx="49.4" cy="54.4" r=".8" fill="#fff" opacity=".5"/>`;
   const bc = mix(hij ? "#3b2417" : hc, "b", lum(hc) > 150 && !hij ? 0.45 : 0.12);
-  face += avMir(girl ? S("M34.5 41Q39.8 37.8 45.6 39.4", bc, 1.7) : S("M33.5 41.5Q39.5 37.2 46 39.6", bc, 2.7));
+  const bw = girl ? 1.8 : 2.8, BR = {
+    dark: girl ? "M34 41.6Q38.5 39.2 46.2 42.4" : "M33 42Q37.6 39.2 46.6 42.8",
+    sharp: girl ? "M34.2 41.4Q38.2 37.6 45.8 40.6" : "M33.2 41.8Q37.8 37.4 46.4 40.8",
+    sleepy: girl ? "M34.5 40.6Q39.8 39.4 45.6 40.2" : "M33.5 41Q39.5 39.6 46 40.4",
+    side: girl ? "M34.5 40.6Q39.8 37.6 45.6 39.6" : "M33.5 41Q39.5 37 46 39.8",
+  };
+  face += eyes === "raised"
+    ? S(girl ? "M34.2 38.6Q39.6 33.6 45.6 37" : "M33.4 39Q39.4 33.8 46 37.4", bc, bw) + `<g transform="matrix(-1 0 0 1 100 0)">${S(girl ? "M34.4 42Q39.8 40.6 45.8 41.8" : "M33.4 42.4Q39.4 40.6 46.2 42.2", bc, bw)}</g>`
+    : avMir(S(BR[eyes] || (girl ? "M34.5 41Q39.8 37.8 45.6 39.4" : "M33.5 41.5Q39.5 37.2 46 39.6"), bc, girl ? 1.7 : 2.7));
   const lash = "#22150f", ew = (x) => `M${x - 5} 49C${x - 5} 45 ${x - 2.6} 43.4 ${x} 43.4C${x + 2.6} 43.4 ${x + 5} 45 ${x + 5} 49C${x + 5} 53 ${x + 2.6} 55 ${x} 55C${x - 2.6} 55 ${x - 5} 53 ${x - 5} 49Z`;
   const flick = (x) => { const s = x < 50 ? -1 : 1; return girl ? S(`M${x + 5 * s} 46.6l${2.2 * s} -1.5M${x + 4.2 * s} 44.8l${1.8 * s} -1.9`, lash, 1.1) : ""; };
   const lashT = (x) => S(`M${x - 5.3} 48.5C${x - 5} 44.8 ${x - 2.6} 43.2 ${x} 43.2C${x + 2.6} 43.2 ${x + 5} 44.8 ${x + 5.3} 48.5`, lash, girl ? 1.9 : 1.5) + flick(x);
@@ -1356,7 +1415,37 @@ function avatarSvg(code, cls = "av") {
     + (big ? P(avSpk(x + 2.6, 52, 1.3), "#fff") : "") + (lid ? P(`M${x - 5.4} 49C${x - 5.4} 44.6 ${x - 2.6} 42.9 ${x} 42.9C${x + 2.6} 42.9 ${x + 5.4} 44.6 ${x + 5.4} 49C${x + 3} 46.6 ${x - 3} 46.6 ${x - 5.4} 49Z`, skin)
       + S(`M${x - 5.4} 49.2C${x - 3} 46.7 ${x + 3} 46.7 ${x + 5.4} 49.2`, lash, girl ? 1.9 : 1.5) + (girl ? S(`M${x + (x < 50 ? -5.2 : 5.2)} 48.6l${x < 50 ? -2 : 2} -.8`, lash, 1.1) : "") : lashT(x));
   const shut = (x) => S(`M${x - 5} 50.5Q${x} 44 ${x + 5} 50.5`, lash, 2.3) + flick(x);
+  // Œil réglable : forme en amande, paupière lourde, regard sur le côté, liner pour les filles
+  const eyeX = (x, o = {}) => {
+    const s = x < 50 ? -1 : 1, ox = avR(x + 5.5 * s), ix = avR(x - 5.5 * s), oy = o.oy ?? 47.4, iy = o.iy ?? 49.8, tp = o.top ?? 43.6, bt = o.bot ?? 53.2;
+    const upper = o.almond ? `M${ox} ${oy}C${avR(x + 2.6 * s)} ${tp} ${avR(x - 2.4 * s)} ${tp} ${ix} ${iy}` : `M${x - 5} 49C${x - 5} 45 ${x - 2.6} 43.4 ${x} 43.4C${x + 2.6} 43.4 ${x + 5} 45 ${x + 5} 49`;
+    const lower = o.almond ? `M${ox} ${oy}C${avR(x + 3 * s)} ${bt} ${avR(x - 2 * s)} ${bt} ${ix} ${iy}` : `M${x - 5} 49C${x - 5} 53 ${x - 2.6} 55 ${x} 55C${x + 2.6} 55 ${x + 5} 53 ${x + 5} 49`;
+    const shape = o.almond ? upper + `C${avR(x - 2 * s)} ${bt} ${avR(x + 3 * s)} ${bt} ${ox} ${oy}Z` : ew(x);
+    const cid = `${id}e${x}`, dx = o.dx || 0, ir = o.ir || 3.8, cy = o.cy || 49.8, cx = avR(x + dx), hasLid = o.lid != null;
+    const lo = hasLid ? o.lid + (o.tilt || 0) : 0, li = hasLid ? o.lid - (o.tilt || 0) : 0, mid = avR((lo + li) / 2 - (o.arc ?? 0.9));
+    const a = avR(ox + s * 2), b = avR(ix - s * 2), edge = `M${a} ${lo}Q${x} ${mid} ${b} ${li}`;
+    defs += `<clipPath id="${cid}"><path d="${shape}"/></clipPath>` + (hasLid ? `<clipPath id="${cid}l"><path d="${edge}L${b} 62L${a} 62Z"/></clipPath>` : "");
+    const inLid = (z) => (hasLid ? `<g clip-path="url(#${cid}l)">${z}</g>` : z);
+    let g = inLid(P(shape, "#fff", hasLid ? "" : ln(skO, 0.6))) + (hasLid ? inLid(S(lower, skO, 0.6)) : "")
+      + `<g clip-path="url(#${cid})">` + inLid(`<circle cx="${cx}" cy="${cy}" r="${ir}" fill="${u("i")}"/><circle cx="${cx}" cy="${avR(cy + 0.2)}" r="${avR(ir * 0.5)}" fill="#120c08"/>`
+      + `<circle cx="${avR(cx + 1.3)}" cy="${avR(cy - 1.7)}" r="${o.hi || 1.3}" fill="#fff"/>` + (o.hi2 === false ? "" : `<circle cx="${avR(cx - 1.3)}" cy="${avR(cy + 1.8)}" r=".6" fill="#fff" opacity=".8"/>`)
+      + (hasLid ? S(`M${a} ${avR(lo + 1.1)}Q${x} ${avR(mid + 1.1)} ${b} ${avR(li + 1.1)}`, skD, 1.8, op(.45)) : ""));
+    if (hasLid) g += S(edge, lash, girl ? 2.4 : 2);
+    g += "</g>";
+    if (!hasLid) g += S(upper, lash, girl ? 2 : 1.6);
+    if (o.under) g += S(o.almond ? `M${ox} ${avR(oy + 1)}C${avR(x + 3 * s)} ${avR(bt + 1.4)} ${avR(x - 2 * s)} ${avR(bt + 1.4)} ${ix} ${avR(iy + 1)}` : `M${x - 4.6} 53.4Q${x} 57 ${x + 4.6} 53.4`, skD, 1.3, op(.7));
+    if (girl) {                                 // liner : petite aile au coin extérieur
+      const ly = hasLid ? lo : oy;
+      g += o.almond || hasLid ? P(`M${avR(ox - s * 1.6)} ${avR(ly - 0.2)}L${avR(ox + s * 2.8)} ${avR(ly - 2.6)}L${avR(ox + s * 0.4)} ${avR(ly + 1)}Z`, lash) : flick(x);
+    }
+    return g;
+  };
   const E = {
+    dark: () => [40, 60].map((x) => eyeX(x, { almond: 1, oy: 48, iy: 49.6, top: 43.8, bot: 53.4, lid: 47, tilt: 0.35, cy: 50.6, ir: 3.7, hi: 1, hi2: false, under: 1 })).join(""),
+    sharp: () => [40, 60].map((x) => eyeX(x, { almond: 1, oy: 46.2, iy: 50.4, top: 44, bot: 52.8, cy: 49.6, ir: 3.6, hi: 1.1 })).join(""),
+    side: () => [40, 60].map((x) => eyeX(x, { lid: 46.4, dx: 2, cy: 50, ir: 3.6, hi: 1.1 })).join(""),
+    raised: () => eyeX(40, { cy: 49.6 }) + eyeX(60, { lid: 47.2, cy: 50.2, hi: 1.1 }),
+    sleepy: () => [40, 60].map((x) => eyeX(x, { lid: 48.6, cy: 51, ir: 3.8, hi: 1, hi2: false })).join(""),
     round: () => eye(40) + eye(60),
     soft: () => eye(40, 0, 1) + eye(60, 0, 1),
     happy: () => shut(40) + shut(60),
@@ -1371,6 +1460,9 @@ function avatarSvg(code, cls = "av") {
     grin: () => P("M42.5 60.5Q50 61.5 57.5 60.5Q56.5 69 50 69Q43.5 69 42.5 60.5Z", "#6e2430", ln(lip, 0.8)) + P("M44 61.1Q50 62 56 61.1L55.5 63.2Q50 64 44.5 63.2Z", "#fff") + `<ellipse cx="50" cy="67.2" rx="3.6" ry="1.6" fill="#ef7c8e"/>`,
     tongue: () => P("M47.2 63.2h5.6v2.8a2.8 2.8 0 0 1 -5.6 0Z", "#ef7c8e", ln("#c4566a", 0.6)) + S("M50 63.6V66", "#c4566a", 0.6) + S("M44 61.5Q50 66 56 61.5", lip, 2),
     smirk: () => S("M44.5 63Q51 65.5 56.5 60.6", lip, 2) + S("M56.8 59.4l.9 2.2", lip, 1),
+    calm: () => S("M45.4 62.4Q50 64.4 54.6 62.4", lip, 2),
+    serious: () => S("M45.2 63.6Q50 62.2 54.8 63.6", lip, 2.1),
+    oh: () => `<ellipse cx="50" cy="63.4" rx="2.6" ry="3" fill="#6e2430"${ln(lip, 1.2)}/><ellipse cx="50" cy="64.6" rx="1.4" ry=".9" fill="#ef7c8e"/>`,
   };
   face += M[mouth]();
   /* --- Accessoires --- */
@@ -1734,8 +1826,10 @@ function openSignIn(why, then) {
       btn.disabled = false; btn.querySelector("span").textContent = t("signInBtn");
       const c = e?.code || "";
       if (c === "auth/popup-closed-by-user" || c === "auth/cancelled-popup-request" || c === "auth/user-cancelled") return;
-      err.textContent = c === "auth/popup-blocked" || c === "auth/web-storage-unsupported" || c === "auth/operation-not-supported-in-this-environment"
-        ? t("popupBlocked") : t("authFailed") + (c ? " (" + t("errCode", { c }) + ")" : "");
+      err.textContent = c === "auth/web-storage-unsupported" ? t("storageBlocked")
+        : c === "auth/popup-blocked" || c === "auth/operation-not-supported-in-this-environment" ? t("popupBlocked")
+        : c === "auth/network-request-failed" ? t("netFailed")
+        : t("authFailed") + (c ? " (" + t("errCode", { c }) + ")" : "");
     });
   };
   openSheet(t("signInTitle"),
@@ -2505,6 +2599,7 @@ async function openCollection(skyId, onSaved, tryItem) {
   const st = await api.counts(skyId).catch(() => ({ r: 0, g: 0 }));
   state.collLoading = false;
   const cur = parseAv(tryItem ? wearing(tryItem) : myAv());
+  Object.assign(cur, withGender(cur, cur.g));       // une ancienne coiffure de l'autre genre est remplacée
   let theme = validTheme(skyId && state.sky?.id === skyId ? state.sky.theme : ls.get("nujoum_theme", "night"));
   let title = (skyId && state.sky?.id === skyId ? state.sky.title : null) ?? mine()[0]?.title ?? ls.get("nujoum_title", "");
   let tab = tryItem ? (CAT.acc.includes(tryItem) ? "acc" : CAT.eyes.includes(tryItem) ? "eyes" : "outfit") : "g";
@@ -2514,10 +2609,13 @@ async function openCollection(skyId, onSaved, tryItem) {
   const tabs = ["g", "title", "skin", "hair", "eyes", "mouth", "outfit", "acc", "theme"];
   const drawTabs = () => tabsBox.replaceChildren(...tabs.map((k) =>
     h("button", { class: "chip", type: "button", "aria-pressed": String(k === tab), onclick: () => { tab = k; drawTabs(); drawOpts(); } }, (k === "title" ? t("titleTab") : t("tab_" + k)) + (k === "acc" || k === "theme" || k === "title" ? " 🎁" : ""))));
-  const swatches = (key, pal) => h("div", { class: "swatch-row", style: "margin-top:14px" }, pal.map((c, i) =>
+  const swatches = (key, pal) => h("div", { class: "swatch-row", style: "margin-top:14px" }, pal.map((c, i) => key === "oc" && cur.g === 0 && GIRL_OC.includes(i) ? null :
     h("button", { class: "opt", type: "button", style: `background:${c}`, "aria-label": c, "aria-pressed": String(cur[key] === i), onclick: () => { cur[key] = i; paintPreview(); drawOpts(); } })));
-  const grid = (key) => h("div", { class: "opts" }, CAT[key].map((it, i) => {
-    if (key === "hair" && it.k === "hijab" && cur.g === 0) return null;
+  const ORDER = { eyes: ["round", "dark", "sharp", "side", "raised", "soft", "shine", "sleepy", "happy", "wink", "stars"] };
+  const order = (key) => (ORDER[key] ? ORDER[key].map((k) => CAT[key].findIndex((it) => it.k === k)).filter((i) => i >= 0) : CAT[key].map((_, i) => i));
+  const grid = (key) => h("div", { class: "opts" }, order(key).map((i) => {
+    const it = CAT[key][i];
+    if (key === "hair" && !hairFor(cur.g, it.k)) return null;
     const ok = isUnlocked(it, st);
     let test = { ...cur, [key]: i };
     if (key === "g") test = withGender(cur, i);
