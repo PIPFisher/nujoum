@@ -336,6 +336,51 @@ const IS_ANDROID = /Android/i.test(UA);
 const IN_APP = /FBAN|FBAV|FB_IAB|Instagram|Snapchat|musical_ly|Bytedance|TikTok|WhatsApp|Line\/|MicroMessenger|; wv\)/i.test(UA)
   || (IS_IOS && !/Safari\//.test(UA) && !/CriOS|FxiOS|EdgiOS|OPiOS/.test(UA));
 
+/* ---------- Connexion Google par redirection (sans fenêtre ni iframe) ----------
+   Safari (iPhone) isole le stockage des sites tiers : la fenêtre Firebase (nujoum-7b641.firebaseapp.com)
+   se fermait sans rendre le résultat. On passe donc par la page Google elle-même, en pleine page :
+   Google revient sur Nujoum avec un jeton (#id_token=…), que Firebase échange contre une session. */
+const GOOGLE_CLIENT_ID = "692049513746-kt83tamgk389025r2keph904gm7j9pc4.apps.googleusercontent.com";
+const GAUTH_KEY = "nujoum_gauth";
+const gRedirectUri = () => {
+  const site = (CONFIG.siteUrl || "").replace(/\/+$/, "");
+  return site && location.origin === new URL(site).origin ? site + "/" : location.origin + location.pathname;
+};
+// Retour de Google : on lit le jeton puis on remet tout de suite l'adresse d'avant (sans le jeton)
+const G_RETURN = (() => {
+  if (TEST_MODE || !/^#(.*&)?(id_token|error|state)=/.test(location.hash)) return null;
+  const q = new URLSearchParams(location.hash.slice(1));
+  let saved = null;
+  try { saved = JSON.parse(localStorage.getItem(GAUTH_KEY) || "null"); localStorage.removeItem(GAUTH_KEY); } catch {}
+  try { history.replaceState(null, "", saved?.back || location.pathname + location.search); } catch { location.hash = ""; }
+  const out = { why: saved?.why || "general", resume: saved?.resume || null, idToken: null, code: "" };
+  if (!saved || !saved.state || q.get("state") !== saved.state || Date.now() - (saved.at || 0) > 30 * 60e3) { out.code = "auth/invalid-state"; return out; }
+  const err = q.get("error");
+  if (err) { out.code = err === "access_denied" ? "auth/user-cancelled" : "auth/" + err; return out; }
+  const tok = q.get("id_token") || "";
+  try {
+    const p = JSON.parse(decodeURIComponent(escape(atob(tok.split(".")[1].replace(/-/g, "+").replace(/_/g, "/")))));
+    if (p.nonce !== saved.nonce || p.aud !== GOOGLE_CLIENT_ID || p.exp * 1000 < Date.now()) { out.code = "auth/invalid-credential"; return out; }
+  } catch { out.code = "auth/invalid-credential"; return out; }
+  out.idToken = tok;
+  return out;
+})();
+// La redirection a besoin du stockage local (pour retrouver la demande au retour)
+function gCanRedirect() {
+  try { localStorage.setItem(GAUTH_KEY + "_t", "1"); localStorage.removeItem(GAUTH_KEY + "_t"); return !!(window.crypto && crypto.getRandomValues); }
+  catch { return false; }
+}
+function startGoogleRedirect({ why = "general", resume = null } = {}) {
+  const rnd = () => Array.from(crypto.getRandomValues(new Uint8Array(16)), (b) => b.toString(16).padStart(2, "0")).join("");
+  const st = rnd(), nonce = rnd();
+  localStorage.setItem(GAUTH_KEY, JSON.stringify({ state: st, nonce, why, resume, at: Date.now(), back: location.pathname + location.search }));
+  const u = new URL("https://accounts.google.com/o/oauth2/v2/auth");
+  u.search = new URLSearchParams({ client_id: GOOGLE_CLIENT_ID, redirect_uri: gRedirectUri(), response_type: "id_token",
+    scope: "openid email profile", nonce, state: st, prompt: "select_account" }).toString();
+  location.assign(u.href);
+  return new Promise(() => {});                                   // la page s'en va chez Google
+}
+
 /* ---------- Textes FR / AR ---------- */
 const T = {
   fr: {
@@ -834,8 +879,17 @@ async function makeFirebase(cfg) {
     get uid() { return user()?.uid || null; },
     email() { return user()?.email || ""; },
     now: () => Date.now(),
-    warmAuth() { if (warmed) return; warmed = true; authM.getRedirectResult(auth, authM.browserPopupRedirectResolver).catch(() => { warmed = false; }); },
-    signIn() {                                                    // à appeler directement dans l'appui (sans attente avant)
+    // Secours (fenêtre Firebase) seulement si la redirection est impossible : on ne charge l'iframe que dans ce cas
+    warmAuth() { if (warmed || gCanRedirect()) return; warmed = true; authM.getRedirectResult(auth, authM.browserPopupRedirectResolver).catch(() => { warmed = false; }); },
+    // Connexion normale : la page part chez Google et revient avec le jeton (voir G_RETURN / finishGoogle)
+    signIn(opts = {}) {                                           // à appeler directement dans l'appui (sans attente avant)
+      if (gCanRedirect()) return startGoogleRedirect(opts);
+      return api.signInPopup();
+    },
+    finishGoogle(idToken) {
+      return withTimeout(authM.signInWithCredential(auth, authM.GoogleAuthProvider.credential(idToken)), 30000);
+    },
+    signInPopup() {
       const p = new authM.GoogleAuthProvider(); p.setCustomParameters({ prompt: "select_account" });
       // Safari (iPhone) bloque toute fenêtre ouverte après une attente. On ouvre donc l'onglet tout de suite,
       // pendant l'appui, et Firebase y charge la page Google dès qu'elle est prête.
@@ -1800,36 +1854,61 @@ function shareButtons(id) {
 }
 const GOOGLE_G = '<svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>';
 // Après la connexion, on fait ce que la personne voulait faire (créer, écrire…)
-function requireUser(why, then) {
+// resume : la même action sous forme de données, pour la refaire au retour de la page Google
+function requireUser(why, then, resume) {
   if (api.uid) return then && then();
-  openSignIn(why, then);
+  openSignIn(why, then, resume);
 }
-function openSignIn(why, then) {
-  if (IN_APP && api.mode === "live" && !state.tryInApp) return openInApp(why, then);
+const RESUME = {
+  create: (r) => () => doCreate(r.name),
+  chat: (r) => () => startChatWith(r.uid),
+  deposit: (r) => () => { if (state.sky?.id === r.sky) { state.intent = "deposit"; mount(); } else go(r.sky, "deposit"); },
+  mystery: (r) => () => { const run = () => { if (state.sky?.id === r.sky) openMystery(); };
+    if (state.sky?.id === r.sky) { mount(); setTimeout(run, 600); } else { go(r.sky); setTimeout(run, 1500); } },
+};
+const authErrText = (c) => c === "auth/web-storage-unsupported" ? t("storageBlocked")
+  : c === "auth/popup-blocked" || c === "auth/operation-not-supported-in-this-environment" ? t("popupBlocked")
+  : c === "auth/network-request-failed" ? t("netFailed")
+  : t("authFailed") + (c ? " (" + t("errCode", { c }) + ")" : "");
+const isAuthCancel = (c) => c === "auth/popup-closed-by-user" || c === "auth/cancelled-popup-request" || c === "auth/user-cancelled";
+// Retour de la page Google : on ouvre la session Firebase, puis on refait ce que la personne voulait faire
+async function finishGoogleReturn(r) {
+  if (!r || api.mode !== "live") return;
+  if (!r.idToken) { if (!isAuthCancel(r.code)) openSignIn(r.why, null, r.resume, authErrText(r.code)); return; }
+  const mk = r.resume && RESUME[r.resume.a];
+  state.afterAuth = mk ? mk(r.resume) : null;
+  toast(t("signingIn"));
+  try { await api.finishGoogle(r.idToken); }
+  catch (e) {
+    console.error(e); state.afterAuth = null;
+    const c = e?.code || "";
+    openSignIn(r.why, mk ? mk(r.resume) : null, r.resume, authErrText(c === "auth/network-request-failed" || c === "timeout" ? "auth/network-request-failed" : c));
+  }
+}
+function openSignIn(why, then, resume, errText) {
+  if (IN_APP && api.mode === "live" && !state.tryInApp) return openInApp(why, then, resume);
   api.warmAuth?.();
-  const err = h("div", { class: "err" });
+  const err = h("div", { class: "err" }, errText || "");
   const btn = h("button", { class: "btn google", type: "button", html: GOOGLE_G + "<span></span>" });
   btn.querySelector("span").textContent = t("signInBtn");
+  const reset = () => { if (btn.isConnected && btn.disabled) { btn.disabled = false; btn.querySelector("span").textContent = t("signInBtn"); } };
   btn.onclick = () => {
     state.afterAuth = then || null;
     let p;
-    try { p = api.signIn(); } catch (e) { p = Promise.reject(e); }   // la fenêtre Google s'ouvre ici, sans attente
+    try { p = api.signIn({ why, resume: resume || null }); } catch (e) { p = Promise.reject(e); }   // la page (ou fenêtre) Google s'ouvre ici, sans attente
     btn.disabled = true; btn.querySelector("span").textContent = t("signingIn"); err.textContent = "";
-    const re = () => { if (document.visibilityState !== "visible") return;
-      setTimeout(() => { if (btn.isConnected && btn.disabled) { btn.disabled = false; btn.querySelector("span").textContent = t("signInBtn"); } }, 1500); };
-    document.addEventListener("visibilitychange", re);
-    p.finally(() => document.removeEventListener("visibilitychange", re));
+    const re = () => { if (document.visibilityState !== "visible") return; setTimeout(reset, 1500); };
+    const back = (e) => { if (e.persisted) reset(); };             // bouton « Retour » depuis Google (page gardée en cache)
+    document.addEventListener("visibilitychange", re); window.addEventListener("pageshow", back);
+    p.finally(() => { document.removeEventListener("visibilitychange", re); window.removeEventListener("pageshow", back); });
     p.then(() => { if (btn.isConnected) closeSheet(); }).catch((e) => {
       console.error(e);
       state.afterAuth = null;
       if (!btn.isConnected) return;
       btn.disabled = false; btn.querySelector("span").textContent = t("signInBtn");
       const c = e?.code || "";
-      if (c === "auth/popup-closed-by-user" || c === "auth/cancelled-popup-request" || c === "auth/user-cancelled") return;
-      err.textContent = c === "auth/web-storage-unsupported" ? t("storageBlocked")
-        : c === "auth/popup-blocked" || c === "auth/operation-not-supported-in-this-environment" ? t("popupBlocked")
-        : c === "auth/network-request-failed" ? t("netFailed")
-        : t("authFailed") + (c ? " (" + t("errCode", { c }) + ")" : "");
+      if (isAuthCancel(c)) return;
+      err.textContent = authErrText(c);
     });
   };
   openSheet(t("signInTitle"),
@@ -1837,7 +1916,7 @@ function openSignIn(why, then) {
     h("ul", { class: "why" }, ["🌙", "🔒", "📱", "🙈"].map((e, i) => h("li", {}, h("span", {}, e), h("span", { class: "muted" }, t("why" + (i + 1)))))),
     btn, err);
 }
-function openInApp(why, then) {
+function openInApp(why, then, resume) {
   const url = location.href.replace(/#.*$/, "");
   const noProto = url.replace(/^https?:\/\//, "");
   const target = IS_ANDROID ? `intent://${noProto}#Intent;scheme=https;S.browser_fallback_url=${encodeURIComponent(url)};end`
@@ -1847,7 +1926,7 @@ function openInApp(why, then) {
     h("a", { class: "btn primary", href: target, target: IS_IOS || IS_ANDROID ? null : "_blank", rel: "noopener" }, t("openBrowser")),
     h("button", { class: "btn ghost", type: "button", onclick: () => copy(url) }, t("copy")),
     h("p", { class: "muted small-t" }, IS_ANDROID ? t("inAppAndroid") : t("inAppIos")),
-    h("button", { class: "link", type: "button", onclick: () => { state.tryInApp = true; openSignIn(why, then); } }, t("tryAnyway")));
+    h("button", { class: "link", type: "button", onclick: () => { state.tryInApp = true; openSignIn(why, then, resume); } }, t("tryAnyway")));
 }
 function paintAcct() {
   const b = $("#acct"); if (!b || !api) return;
@@ -1932,6 +2011,27 @@ function genderPicker(onPick) {
   draw();
   return box;
 }
+async function doCreate(name) {          // aussi appelée au retour de la page Google
+  if (state.me?.sky) { toast(t("alreadySky")); return go(state.me.sky.id); }
+  const b = $("#createForm button[type=submit]"), er = $("#createForm .err");
+  if (b) { b.disabled = true; b.textContent = t("creating"); }
+  const slow = setTimeout(() => { if (er) er.textContent = t("slowNet"); }, 8000);
+  try {
+    const { id, existed } = await api.createSky(name, myAv());
+    clearTimeout(slow);
+    if (existed) { await refreshMe(); toast(t("alreadySky")); return go(id); }
+    const ttl = ls.get("nujoum_title", "");
+    setMySky({ id, name, avatar: myAv(), theme: "night", title: ttl }, true); ls.set("nujoum_from", name);
+    if (ttl) api.updateSky(id, { title: ttl }).catch(() => {});
+    go(id); startHeartbeat(); paintAcct();
+    setTimeout(() => openSheet(t("readyTitle"), h("p", { class: "muted", style: "margin-top:0" }, t("readyText")), ...shareButtons(id),
+      h("button", { class: "btn primary", type: "button", onclick: closeSheet }, t("letsGo"))), 700);
+  } catch (e2) {
+    clearTimeout(slow); console.error(e2);
+    if (er && er.isConnected) er.textContent = errMsg(e2); else toast(errMsg(e2));
+    if (b && b.isConnected) { b.disabled = false; b.textContent = t("create"); }
+  }
+}
 function renderHome() {
   const owned = mine();
   const my = owned[0];
@@ -1962,27 +2062,6 @@ function renderHome() {
     const err = h("div", { class: "err" });
     const btn = h("button", { class: "btn primary", type: "submit" }, t("create"));
     const avBox = h("div", { html: avatarSvg(myAv()) });
-    const doCreate = async (name) => {
-      if (state.me?.sky) { toast(t("alreadySky")); return go(state.me.sky.id); }
-      const b = $("#createForm button[type=submit]"), er = $("#createForm .err");
-      if (b) { b.disabled = true; b.textContent = t("creating"); }
-      const slow = setTimeout(() => { if (er) er.textContent = t("slowNet"); }, 8000);
-      try {
-        const { id, existed } = await api.createSky(name, myAv());
-        clearTimeout(slow);
-        if (existed) { await refreshMe(); toast(t("alreadySky")); return go(id); }
-        const ttl = ls.get("nujoum_title", "");
-        setMySky({ id, name, avatar: myAv(), theme: "night", title: ttl }, true); ls.set("nujoum_from", name);
-        if (ttl) api.updateSky(id, { title: ttl }).catch(() => {});
-        go(id); startHeartbeat(); paintAcct();
-        setTimeout(() => openSheet(t("readyTitle"), h("p", { class: "muted", style: "margin-top:0" }, t("readyText")), ...shareButtons(id),
-          h("button", { class: "btn primary", type: "button", onclick: closeSheet }, t("letsGo"))), 700);
-      } catch (e2) {
-        clearTimeout(slow); console.error(e2);
-        if (er && er.isConnected) er.textContent = errMsg(e2); else toast(errMsg(e2));
-        if (b && b.isConnected) { b.disabled = false; b.textContent = t("create"); }
-      }
-    };
     const form = h("form", { id: "createForm", onsubmit: async (e) => {
       e.preventDefault();
       const name = cleanName(nameIn.value);
@@ -1990,7 +2069,7 @@ function renderHome() {
       if (!name) { err.textContent = t("nameNeeded"); nameIn.focus(); return; }
       if (isRude(name)) { err.textContent = t("filterName"); return; }
       err.textContent = "";
-      requireUser("create", () => doCreate(name));
+      requireUser("create", () => doCreate(name), { a: "create", name });
     } },
       h("h2", {}, t("homeCreate")),
       h("label", { class: "l" }, t("pickG")),
@@ -2180,7 +2259,7 @@ function dayLabel(ms) {
   return d.toLocaleDateString(lang === "ar" ? "ar-MA" : "fr-FR", { weekday: "long", day: "numeric", month: "long" });
 }
 async function startChatWith(otherUid) {
-  if (!api.uid) return requireUser("general", () => startChatWith(otherUid));
+  if (!api.uid) return requireUser("general", () => startChatWith(otherUid), { a: "chat", uid: otherUid });
   if (!mine().length) return toast(t("needSky"));
   try { const cid = await api.openChat(otherUid); goChat(cid); }
   catch (e) { console.error(e); toast(e.code === "nosky" ? t("needSky") : e.code === "locked" ? t("chatLocked") : errMsg(e)); }
@@ -2464,7 +2543,7 @@ function openDeposit() {
   if (isOpen()) return toast(t("closed"));
   if (state.owner) return toast(t("selfWrite"));
   const skyId = state.sky?.id;
-  if (!api.uid) return requireUser("write", () => { if (state.sky?.id === skyId) { state.intent = "deposit"; mount(); } else go(skyId, "deposit"); });
+  if (!api.uid) return requireUser("write", RESUME.deposit({ sky: skyId }), { a: "deposit", sky: skyId });
   if (devBlocked(skyId)) { renderSky(); return toast(t("deviceSelf", { n: cleanName(state.sky.name) })); }
   const prev = state.myMsg || {};
   let kind = KINDS[prev.kind] ? prev.kind : "wish";
@@ -2523,7 +2602,7 @@ async function openMystery() {
   if (isOpen()) return toast(t("closed"));
   if (state.owner) return toast(t("selfWrite"));
   const skyId = state.sky?.id;
-  if (!api.uid) return requireUser("write", () => { if (state.sky?.id === skyId) { mount(); setTimeout(openMystery, 600); } });
+  if (!api.uid) return requireUser("write", () => { if (state.sky?.id === skyId) { mount(); setTimeout(openMystery, 600); } }, { a: "mystery", sky: skyId });
   if (devBlocked(skyId)) return toast(t("deviceSelf", { n: cleanName(state.sky.name) }));
   openSheet(t("mysteryTitle"), h("div", { class: "spin", style: "margin:20px auto" }));
   const st = await api.counts(mine()[0]?.id).catch(() => null);
@@ -2766,6 +2845,7 @@ $("#view").replaceChildren(h("div", { class: "spin" }), h("p", { class: "center 
   startChatWatch();
   if (api.uid) refreshMe().then(() => { paintAcct(); startHeartbeat(); if (!state.id) render(); });
   api.onAuth((uid) => onAuthChange(uid));
+  finishGoogleReturn(G_RETURN);
   setTimeout(() => api.warmAuth?.(), 1500);
 })();
 </script>
