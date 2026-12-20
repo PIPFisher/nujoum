@@ -1476,14 +1476,24 @@ async function makeFirebase(cfg) {
         fs.getDoc(d("skies", id, "givers", uid)).then((x) => !x.exists()).catch(() => true),
         m.sky && own ? fs.getDoc(d("skies", m.sky, "stars", own)).then((x) => x.exists() && !x.data().anon).catch(() => false) : false,
         pairRef && m.sky ? fs.getDoc(pairRef).then((x) => x.exists()).catch(() => true) : true]);
-      const mutual = !!(back && !pairDone);
-      const up = {}, mineUp = {};
-      if (first) { b.set(d("skies", id, "givers", uid), {}); up.recv = fs.increment(1); if (m.sky) { mineUp.gave = fs.increment(1); mineUp.gaveTo = id; } }
-      if (mutual) { b.set(pairRef, { m: [uid, own].sort() }); up.mut = fs.increment(1); up.mutWith = uid; mineUp.mut = fs.increment(1); mineUp.mutWith = own; }
-      if (Object.keys(up).length) b.update(d("skies", id), up);
-      if (Object.keys(mineUp).length) b.update(d("skies", m.sky), mineUp);
+      if (first) {
+        b.set(d("skies", id, "givers", uid), {});
+        b.update(d("skies", id), { recv: fs.increment(1) });
+        if (m.sky) b.update(d("skies", m.sky), { gave: fs.increment(1), gaveTo: id });
+      }
       await withTimeout(b.commit(), 45000);
       if (state.givenCache?.uid === uid && !state.givenCache.ids.includes(id)) state.givenCache.ids.push(id);
+      // Échange (l'ami m'avait déjà écrit) : écrit à part, après l'étoile ; s'il échoue, l'étoile reste envoyée
+      let mutual = false;
+      if (back && !pairDone) {
+        try {
+          const e = fs.writeBatch(db);
+          e.set(pairRef, { m: [uid, own].sort() });
+          e.update(d("skies", id), { mut: fs.increment(1), mutWith: uid });
+          e.update(d("skies", m.sky), { mut: fs.increment(1), mutWith: own });
+          await withTimeout(e.commit(), 30000); mutual = true;
+        } catch (e2) { console.warn("échange", e2); }
+      }
       return { mutual };
     },
     async counts(skyId) {                                         // compteurs du ciel (tenus par le serveur) + porte-monnaie

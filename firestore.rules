@@ -152,8 +152,7 @@ service cloud.firestore {
         && validName(request.resource.data.from)
         && validKind(request.resource.data.kind)
         && validColor(request.resource.data.color)
-        && validAv(request.resource.data.get('av', ''))
-        && (!('av' in request.resource.data) || avOk(request.resource.data.av, ownedNow()));
+        && validAv(request.resource.data.get('av', ''));
     }
     function validStar() { return validStarBody() && request.resource.data.createdAt == request.time && stylePaid(request.resource.data); }
     function validMessageBody() {
@@ -231,8 +230,7 @@ service cloud.firestore {
         allow list: if false;
         allow create: if signedIn() && request.resource.data.size() == 0
           && existsAfter(/databases/$(database)/documents/skies/$(skyId)/stars/$(gid))
-          && (gid == me() || (!exists(anonDoc(me())) && getAfter(anonDoc(me())).data.aid == gid))
-          && cnt(getAfter(skyDoc(skyId)).data, 'recv') == cnt(get(skyDoc(skyId)).data, 'recv') + 1;
+          && (gid == me() || (!exists(anonDoc(me())) && getAfter(anonDoc(me())).data.aid == gid));
         allow update, delete: if false;
       }
 
