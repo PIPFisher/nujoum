@@ -286,6 +286,12 @@ body:has(.cta-bar) .sheet-wrap.on ~ .toast{bottom:auto}
 .tpick.locked{opacity:.55}
 .tpick small{font-weight:400;font-size:12px;color:var(--muted)}
 .chatbtn{position:relative;font-size:19px;padding:0}
+.ptsbtn{color:var(--gold,#f5c84b);gap:4px;padding:0 11px;font-size:15px;white-space:nowrap}
+.ptsbtn.bump{animation:ptsBump .6s ease}
+@keyframes ptsBump{40%{transform:scale(1.18)}}
+header.top{gap:8px}.brand{min-width:0;flex:none}
+@media (max-width:400px){.top-r{gap:5px}.top-r .acct{height:40px;min-width:40px;padding:0 9px}.top-r .chatbtn{padding:0}.top-r .lang{min-width:40px;height:40px;padding:0 9px}.brand{font-size:22px;gap:6px}.ptsbtn{font-size:14px}}
+@media (max-width:350px){.brand{font-size:0;gap:0}}
 .ubadge{min-width:20px;height:20px;border-radius:10px;background:#e5484d;color:#fff;font-size:11px;font-weight:700;font-style:normal;display:inline-flex;align-items:center;justify-content:center;padding:0 5px;line-height:1}
 .chatbtn .ubadge{position:absolute;top:-4px;inset-inline-end:-4px;border:2px solid var(--bg)}
 .chat-head{position:sticky;top:0;z-index:6;display:flex;align-items:center;gap:10px;padding:8px 2px;margin:0 -2px 6px;background:rgba(7,11,31,.94);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
@@ -492,7 +498,7 @@ body.in-chat .toast{bottom:auto;top:calc(14px + env(safe-area-inset-top))}
 <div id="app">
   <header class="top">
     <button class="brand" id="brand" type="button"><svg viewBox="0 0 100 100"><use href="#moon"/></svg><span>Nujoum</span></button>
-    <div class="top-r"><button class="acct chatbtn" id="chatBtn" type="button" hidden aria-label="Messages">💬<i class="ubadge" hidden></i></button><button class="acct" id="acct" type="button" hidden></button><button class="lang" id="lang" type="button"></button></div>
+    <div class="top-r"><button class="acct chatbtn" id="chatBtn" type="button" hidden aria-label="Messages">💬<i class="ubadge" hidden></i></button><button class="acct ptsbtn" id="ptsBtn" type="button" hidden></button><button class="acct" id="acct" type="button" hidden></button><button class="lang" id="lang" type="button"></button></div>
   </header>
   <main id="view"></main>
   <footer id="foot"></footer>
@@ -949,6 +955,8 @@ Object.assign(T.fr, {
   rankIs: "Rang : {n}", rankNext: "Encore {k} étoiles reçues pour devenir {n}", rankNext1: "Encore 1 étoile reçue pour devenir {n}", rankTop: "Rang maximum 👑",
   rankNeed: "Réservé au rang {n} ({k} étoiles reçues)",
   mutualGain: "Échange d'étoiles avec {n} ! +1 ⭐ pour toi et pour {n}",
+  myPts: "Mes points : {n}", inviteBtn: "📨 Inviter à créer son ciel", inviteNote: "Ce lien ouvre Nujoum sans ton ciel : chacun crée le sien.",
+  inviteText: "Crée ton ciel d'étoiles Nujoum ✨ Tes amis y déposent des messages qui s'ouvrent le 31 décembre à minuit 🌙",
   md_r: "{n} étoiles reçues", md_r1: "1 étoile reçue", md_m: "{n} échanges", md_m1: "1 échange", md_g: "{n} étoiles envoyées", md_g1: "1 étoile envoyée",
   hide: "Retirer de mon ciel", confirmHide: "Retirer cette étoile ? Tu gardes tes points.", hidden: "Étoile retirée de ton ciel",
 });
@@ -958,6 +966,8 @@ Object.assign(T.ar, {
   rankIs: "الرتبة: {n}", rankNext: "بقي {k} نجوم مُستلَمة لتصل إلى {n}", rankNext1: "بقيت نجمة واحدة لتصل إلى {n}", rankTop: "أعلى رتبة 👑",
   rankNeed: "مخصّص لرتبة {n} ({k} نجمة مُستلَمة)",
   mutualGain: "تبادل نجوم مع {n}! ‎+1 ⭐ لك ولـ{n}",
+  myPts: "نقاطي: {n}", inviteBtn: "📨 ادعُ أصدقاءك لإنشاء سمائهم", inviteNote: "هذا الرابط يفتح Nujoum بدون سمائك: كل واحد ينشئ سماءه.",
+  inviteText: "أنشئ سماء نجومك على Nujoum ✨ يترك فيها أصدقاؤك رسائل تُفتح ليلة 31 ديسمبر عند منتصف الليل 🌙",
   md_r: "النجوم المُستلَمة: {n}", md_r1: "أول نجمة تصلك", md_m: "التبادلات: {n}", md_m1: "أول تبادل", md_g: "النجوم المُرسَلة: {n}", md_g1: "أول نجمة ترسلها",
   hide: "إزالة من سمائي", confirmHide: "إزالة هذه النجمة؟ ستحتفظ بنقاطك.", hidden: "أُزيلت النجمة من سمائك",
 });
@@ -2425,6 +2435,7 @@ async function mount() {
         const prev = state.stats;
         state.stats = await api.counts(sky.id);
         if (seq !== mountSeq) return;
+        if (sky.id === mine()[0]?.id) paintPts(state.stats);
         paintProgress();
         if (prev && stars.length > before) noteGain(state.stats);
       }
@@ -2516,6 +2527,15 @@ function renderError(detail) {
     detail || lastErr ? h("p", { class: "muted small-t", dir: "ltr", style: "margin-top:10px;opacity:.7" }, "(" + (detail || lastErr) + ")") : null));
 }
 
+const siteHome = () => (CONFIG.siteUrl ? CONFIG.siteUrl.replace(/\/$/, "") + "/" : location.origin + location.pathname);
+function inviteEl() {
+  const url = siteHome(), text = t("inviteText");
+  return h("div", { style: "margin-top:14px" },
+    h("button", { class: "btn ghost", type: "button", onclick: () => navigator.share
+      ? navigator.share({ title: "Nujoum", text, url }).catch(() => {})
+      : copy(text + " " + url) }, t("inviteBtn")),
+    h("p", { class: "muted small-t center", style: "margin:6px 0 0" }, t("inviteNote")));
+}
 function shareButtons(id) {
   const url = shareUrl(id), code = fmtCode(id);
   return [
@@ -2611,6 +2631,23 @@ function paintAcct() {
     b.setAttribute("aria-label", t("account")); b.onclick = openAccount;
   }
   else { b.textContent = t("signIn"); b.removeAttribute("aria-label"); b.onclick = () => openSignIn("general"); }
+  paintPts();
+}
+// Compteur de points toujours visible en haut (si on a un ciel)
+let ptsAt = 0, ptsLast = null;
+function paintPts(st) {
+  const b = $("#ptsBtn"), my = mine()[0]; if (!b) return;
+  if (!api?.uid || !my) { b.hidden = true; return; }
+  if (st) {
+    const n = pts(st); b.hidden = false;
+    b.textContent = "⭐ " + n; b.setAttribute("aria-label", t("myPts", { n }));
+    b.onclick = () => openCollection(my.id);
+    if (ptsLast != null && n > ptsLast) { b.classList.remove("bump"); void b.offsetWidth; b.classList.add("bump"); }
+    ptsLast = n; return;
+  }
+  if (Date.now() - ptsAt < 4000) return;
+  ptsAt = Date.now();
+  api.counts(my.id).then(paintPts).catch(() => {});
 }
 function openAccount() {
   const me = state.me || {};
@@ -2725,9 +2762,10 @@ function renderHome() {
       h("button", { class: "btn primary", type: "button", onclick: () => go(my.id) }, "🌙 ", t("goMySky")),
       h("button", { class: "btn ghost", type: "button", onclick: () => openCollection(my.id) }, "🛍️ ", t("collection")),
       h("button", { class: "btn ghost", type: "button", onclick: () => goChat("list") }, "💬 ", t("chats")),
-      open ? null : [h("p", { class: "muted small-t", style: "margin:16px 0 0" }, t("shareMine")), shareButtons(my.id)]));
+      open ? null : [h("p", { class: "muted small-t", style: "margin:16px 0 0" }, t("shareMine")), shareButtons(my.id)],
+      inviteEl()));
     api.counts(my.id).then((st) => {
-      state.myStats = st;
+      state.myStats = st; paintPts(st);
       const tb = $("#meTtl"); if (tb) { const n = titleEl({ title: my.title, avatar: myAv(), recv: st.r, mut: st.m, gave: st.g }); tb.replaceChildren(...(n ? [n] : [])); }
       if (state.id) return;
       statBox.replaceChildren(progressEl(st));
@@ -3416,6 +3454,7 @@ function wearing(it) {
   return avCode(o);
 }
 function afterSend(st, spentNow, mutual) {
+  if (st) paintPts(st);
   const my = mine()[0];
   openSheet(mutual ? t("afterSendSwap") : spentNow ? t("afterSendSpecial") : t("afterSend"),
     h("div", { class: "celebrate" }, h("div", { html: avatarSvg(myAv()) }),
@@ -3542,7 +3581,7 @@ async function openCollection(skyId, onSaved, tryItem, startTab) {
         if (mine()[0]?.id === target) setMySky({ ...mine()[0], avatar: code, theme, title });
         friendCache.delete(target);
       }
-      toast(b.length ? t("bought") : t("saved")); closeSheet(); paintAcct(); onSaved ? onSaved() : render();
+      toast(b.length ? t("bought") : t("saved")); closeSheet(); ptsAt = 0; paintAcct(); onSaved ? onSaved() : render();
     } catch (e) { console.error(e); toast(t("errGeneric")); paintBasket(); }
   } }, t("save"));
   paintStats(); paintPreview(); drawTabs(); drawOpts();
