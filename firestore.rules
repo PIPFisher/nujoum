@@ -13,11 +13,11 @@ service cloud.firestore {
 
     // ---------- Économie (vérifiée par le serveur) ----------
     // Points gagnés = 2 par étoile reçue + 1 par échange d'étoiles ; dépensés dans la boutique.
-    function PRICE() { return {'eyes:stars': 3, 'outfit:djellaba': 3, 'outfit:jersey': 4, 'outfit:teddy': 5, 'outfit:puffer': 6, 'outfit:festive': 10, 'acc:glasses': 2, 'acc:scarf': 2, 'acc:cap': 3, 'acc:beanie': 3, 'acc:headphones': 4, 'acc:sunglasses': 4, 'acc:fez': 6, 'acc:crown': 12, 'acc:lantern': 14, 'acc:wings': 17, 'acc:orbit': 20, 'acc:buddy': 23, 'acc:aura': 25, 'acc:admin': 9999, 'theme:aurora': 4, 'theme:desert': 5, 'theme:ocean': 5, 'theme:lanterns': 11, 'title:montante': 2, 'title:chasseur': 3, 'title:gardien': 4, 'title:voyageur': 5, 'title:sage_atlas': 6, 'title:polaire': 8, 'title:architecte': 10, 'title:prince_desert': 14, 'title:legendaire': 18, 'title:legende': 23, 'title:genereux': 9999, 'title:star_bande': 9999, 'title:fidele': 9999}; }
+    function PRICE() { return {'eyes:stars': 3, 'outfit:djellaba': 3, 'outfit:jersey': 4, 'outfit:teddy': 5, 'outfit:puffer': 6, 'outfit:festive': 10, 'acc:glasses': 2, 'acc:scarf': 2, 'acc:cap': 3, 'acc:beanie': 3, 'acc:headphones': 4, 'acc:sunglasses': 4, 'acc:fez': 6, 'acc:crown': 12, 'acc:lantern': 14, 'acc:wings': 17, 'acc:orbit': 20, 'acc:buddy': 23, 'acc:aura': 25, 'acc:admin': 9999, 'outfit:suit': 9999, 'theme:aurora': 4, 'theme:desert': 5, 'theme:ocean': 5, 'theme:lanterns': 11, 'title:montante': 2, 'title:chasseur': 3, 'title:gardien': 4, 'title:voyageur': 5, 'title:sage_atlas': 6, 'title:polaire': 8, 'title:architecte': 10, 'title:prince_desert': 14, 'title:legendaire': 18, 'title:legende': 23, 'title:genereux': 9999, 'title:star_bande': 9999, 'title:fidele': 9999}; }
     function RANK() { return {'outfit:festive': 12, 'acc:crown': 12, 'acc:lantern': 20, 'acc:wings': 20, 'acc:orbit': 30, 'acc:buddy': 30, 'acc:aura': 30, 'theme:lanterns': 12, 'title:polaire': 12, 'title:architecte': 12, 'title:prince_desert': 20, 'title:legendaire': 20, 'title:legende': 30}; }
     function SPRICE() { return {'heart': 1, 'crescent': 2, 'lantern': 2, 'comet': 3, 'khatam': 3, 'galaxy': 4}; }
     function EYES() { return ['round', 'soft', 'happy', 'wink', 'stars', 'shine', 'dark', 'sharp', 'side', 'raised', 'sleepy']; }
-    function OUTF() { return ['tshirt', 'hoodie', 'track', 'shirt', 'sweater', 'djellaba', 'jersey', 'festive', 'teddy', 'puffer']; }
+    function OUTF() { return ['tshirt', 'hoodie', 'track', 'shirt', 'sweater', 'djellaba', 'jersey', 'festive', 'teddy', 'puffer', 'suit']; }
     function ACC() { return ['none', 'glasses', 'scarf', 'cap', 'beanie', 'headphones', 'sunglasses', 'fez', 'crown', 'wings', 'orbit', 'lantern', 'buddy', 'aura', 'admin']; }
     function giverDoc(s, g) { return /databases/$(database)/documents/skies/$(s)/givers/$(g); }
     function pairDoc(p) { return /databases/$(database)/documents/pairs/$(p); }
@@ -25,7 +25,8 @@ service cloud.firestore {
     function pid(a, b) { return a < b ? a + '_' + b : b + '_' + a; }
     function cnt(d, k) { return d.get(k, 0); }
     function mySkyCounts() { return getAfter(skyDoc(get(acctDoc(me())).data.sky)).data; }
-    function earnedMe() { let c = mySkyCounts(); return cnt(c, 'recv') + cnt(c, 'mut') + 3; }
+    function favBonus(s) { return (exists(/databases/$(database)/documents/skies/$(s)/stars/136BR9pps7ZOqoTTlcQavzoywxf1) ? 3 : 0) + (exists(/databases/$(database)/documents/skies/$(s)/stars/OaB8KnEe5kN1O0cS7xBNgOgTG2k1) ? 3 : 0); }
+    function earnedMe() { let c = mySkyCounts(); return cnt(c, 'recv') + cnt(c, 'mut') + 3 + favBonus(get(acctDoc(me())).data.sky); }
     function spentBefore() { return exists(walletDoc(me())) ? get(walletDoc(me())).data.spent : 0; }
     function ownedNow() { return existsAfter(walletDoc(me())) ? getAfter(walletDoc(me())).data.owned : []; }
     function isAdmin() { return request.auth != null && request.auth.uid in ['136BR9pps7ZOqoTTlcQavzoywxf1', 'OaB8KnEe5kN1O0cS7xBNgOgTG2k1']; }
