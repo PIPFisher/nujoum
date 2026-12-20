@@ -1078,7 +1078,7 @@ const withTimeout = (p, ms = 20000) => Promise.race([p, new Promise((_, r) => se
 const errMsg = (e) => t("errGeneric") + (e && (e.code || e.message) ? " (" + t("errCode", { c: e.code || e.message }) + ")" : "");
 let lang = ls.get("nujoum_lang", null) || ((navigator.language || "").toLowerCase().startsWith("ar") ? "ar" : "fr");
 // Compte administrateur (Fisher) : points illimités, étoile et tenue d'admin
-const ADMIN_UIDS = new Set(["136BR9pps7ZOqoTTlcQavzoywxf1"]);
+const ADMIN_UIDS = new Set(["136BR9pps7ZOqoTTlcQavzoywxf1", "OaB8KnEe5kN1O0cS7xBNgOgTG2k1"]);
 try { const x = localStorage.getItem("nj_test_admin"); if (x && /essai/.test(location.hash)) ADMIN_UIDS.add(x); } catch {}   // aperçu de test seulement
 const isAdminUid = (u) => !!u && ADMIN_UIDS.has(u);
 const meAdmin = () => isAdminUid(typeof api !== "undefined" && api ? api.uid : null);

@@ -28,7 +28,7 @@ service cloud.firestore {
     function earnedMe() { let c = mySkyCounts(); return cnt(c, 'recv') + cnt(c, 'mut') + 3; }
     function spentBefore() { return exists(walletDoc(me())) ? get(walletDoc(me())).data.spent : 0; }
     function ownedNow() { return existsAfter(walletDoc(me())) ? getAfter(walletDoc(me())).data.owned : []; }
-    function isAdmin() { return request.auth != null && request.auth.uid in ['136BR9pps7ZOqoTTlcQavzoywxf1']; }
+    function isAdmin() { return request.auth != null && request.auth.uid in ['136BR9pps7ZOqoTTlcQavzoywxf1', 'OaB8KnEe5kN1O0cS7xBNgOgTG2k1']; }
     function paid(k, o) { return PRICE().get(k, 0) == 0 || k in o || isAdmin(); }
     function avOk(av, o) {
       let p = av.split('[.]');
