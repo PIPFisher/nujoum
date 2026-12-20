@@ -494,6 +494,11 @@ body.in-chat .toast{bottom:auto;top:calc(14px + env(safe-area-inset-top))}
 .st-wrap > .st-adm{left:50%;top:calc(50% + var(--s) * .5);transform:translate(-50%,0);position:absolute;font:800 7px/1 system-ui,sans-serif;letter-spacing:.05em;color:#2a1650;background:linear-gradient(90deg,#ffe8a3,#f6c453);border-radius:5px;padding:1.5px 3px;white-space:nowrap;box-shadow:0 0 8px rgba(246,196,83,.7)}
 .ttl.admin-ttl{background:linear-gradient(90deg,rgba(124,78,255,.35),rgba(246,196,83,.35));border-color:#f6c453;color:#fff1c4;font-weight:800}
 .st-admin .st-halo{opacity:.55;transform:scale(.7)}
+.adm-card .adm-row{display:flex;gap:12px;align-items:center;margin-bottom:12px}
+.adm-av{width:64px;height:72px;flex:none}.adm-av svg,.adm-mini svg{width:100%;height:100%}
+.adm-list{display:grid;gap:6px;max-height:58vh;overflow:auto;margin-top:8px}
+.adm-item{display:flex;gap:10px;align-items:center;text-align:start;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);border-radius:14px;padding:6px 10px;color:inherit;font:inherit}
+.adm-mini{width:40px;height:44px;flex:none}.adm-txt{display:grid;gap:2px}.adm-txt small{opacity:.7}
 .adm-tools{margin-top:14px;padding:12px;border:1px solid rgba(246,196,83,.45);border-radius:16px;background:rgba(124,78,255,.1);display:grid;gap:8px}
 .adm-h{font-weight:800;color:#ffe7a8;font-size:14px}
 .ttl.fav-ttl{background:linear-gradient(90deg,rgba(255,143,177,.3),rgba(155,107,255,.35));border-color:#c9a3ff;color:#ffe3f0;font-weight:800;margin-inline-start:6px}
@@ -1070,18 +1075,24 @@ Object.assign(T.ar, {
 Object.assign(T.fr, { adminTag: "ADMIN", adminTitle: "Admin", adminStar: "Étoile d'admin",
   favAdmin: "Dans les favoris de l'admin", favTitle: "👑 Une étoile de l'admin !", favText: "{f} t'a envoyé son étoile d'admin. Ton ciel fait maintenant partie de ses favoris 💜",
   favPerk: "Cadeau : +{n} ⭐ ajoutées à tes points.", favOk: "Merci !",
+  admAllTitle: "Tous les profils", admAllHelp: "Tous les ciels inscrits, sans code.", admAllBtn: "Voir tous les profils", admSearch: "Chercher un prénom ou un code",
+  admCount: "{n} sur {t} ciels", admSkyTitle: "Le ciel de l'admin", admSkyHelp: "Viens voir le ciel de {n} et laisse-lui une étoile ✨", admSkyBtn: "Voir son ciel",
+  admAnyStyle: "Admin : toutes les étoiles sont à toi, gratuitement. L'étiquette ADMIN reste dessus.",
   admTools: "Outils d'admin", admDelete: "🗑️ Supprimer cette étoile", admDeleteConfirm: "Appuie encore pour supprimer", admDeleted: "Étoile supprimée : la personne peut en écrire une nouvelle.",
   admRedo: "✏️ Autoriser à modifier son étoile", admRedoOff: "✋ Retirer l'autorisation", admRedoOn: "C'est fait : la personne peut modifier son étoile une fois.", admRedoGone: "Autorisation retirée.",
   redoBanner: "L'admin t'autorise à modifier ton étoile, une fois.", favSent: "Étoile d'admin posée : ce ciel passe dans tes favoris 💜" });
 Object.assign(T.ar, { adminTag: "أدمن", adminTitle: "أدمن", adminStar: "نجمة الأدمن",
   favAdmin: "في مفضّلة الأدمن", favTitle: "👑 نجمة من الأدمن!", favText: "أرسل لك {f} نجمة الأدمن. سماؤك الآن من مفضّلاته 💜", favText_f: "أرسل لكِ {f} نجمة الأدمن. سماؤكِ الآن من مفضّلاته 💜",
   favPerk: "هدية: أُضيفت {n} ⭐ إلى نقاطك.",
+  admAllTitle: "كل الحسابات", admAllHelp: "كل السماوات المسجّلة، بدون رمز.", admAllBtn: "اعرض كل الحسابات", admSearch: "ابحث عن اسم أو رمز",
+  admCount: "{n} من {t} سماء", admSkyTitle: "سماء الأدمن", admSkyHelp: "تعال شاهد سماء {n} واترك له نجمة ✨", admSkyHelp_f: "تعالي شاهدي سماء {n} واتركي له نجمة ✨", admSkyBtn: "شاهد سماءه",
+  admAnyStyle: "أدمن: كل النجوم لك مجانًا، وتبقى عليها علامة الأدمن.",
   admTools: "أدوات الأدمن", admDelete: "🗑️ احذف هذه النجمة", admDeleteConfirm: "اضغط مرة أخرى للحذف", admDeleted: "حُذفت النجمة: يمكن لصاحبها كتابة نجمة جديدة.",
   admRedo: "✏️ اسمح له بتعديل نجمته", admRedoOff: "✋ ألغِ الإذن", admRedoOn: "تم: يمكنه تعديل نجمته مرة واحدة.", admRedoGone: "أُلغي الإذن.",
   redoBanner: "الأدمن يسمح لك بتعديل نجمتك مرة واحدة.", redoBanner_f: "الأدمن يسمح لكِ بتعديل نجمتكِ مرة واحدة.", favPerk_f: "هدية: أُضيفت {n} ⭐ إلى نقاطكِ.", favOk: "شكرًا!", favSent: "وُضعت نجمة الأدمن: هذه السماء الآن من مفضّلاتك 💜" });
 T.fr.chatHint = "💬 La discussion s'ouvre quand vous vous êtes écrit une étoile chacun.";
 T.ar.chatHint = "💬 تُفتح الدردشة عندما يكتب كل واحد منكما نجمة للآخر.";
-const USER_F = new Set(["redoBanner", "favText", "favPerk", "specialsIntro", "specialsWrite", "shopHint", "loginToBuy", "shopStarsInfo", "storageBlocked", "netFailed", "popupBlocked", "authFailed", "typeMsg", "needSky", "msgFiltered", "blockConfirm", "tooFast", "safetyNote", "titlePick"]);   // accord avec l'utilisateur (arabe)
+const USER_F = new Set(["admSkyHelp", "redoBanner", "favText", "favPerk", "specialsIntro", "specialsWrite", "shopHint", "loginToBuy", "shopStarsInfo", "storageBlocked", "netFailed", "popupBlocked", "authFailed", "typeMsg", "needSky", "msgFiltered", "blockConfirm", "tooFast", "safetyNote", "titlePick"]);   // accord avec l'utilisateur (arabe)
 const KINDS = { wish: "✨", doua: "🤲", memory: "📸", thanks: "💛" };
 const COLOR_NAMES = { fr: { gold: "Doré", silver: "Argenté", rose: "Rose", turquoise: "Turquoise", mint: "Menthe" }, ar: { gold: "ذهبي", silver: "فضي", rose: "وردي", turquoise: "فيروزي", mint: "نعناعي" } };
 const COLORS = { gold: "#f6c453", silver: "#dfe6f5", rose: "#f39ac0", turquoise: "#46d1c9", mint: "#9be7a5" };
@@ -1106,8 +1117,10 @@ const withTimeout = (p, ms = 20000) => Promise.race([p, new Promise((_, r) => se
 const errMsg = (e) => t("errGeneric") + (e && (e.code || e.message) ? " (" + t("errCode", { c: e.code || e.message }) + ")" : "");
 let lang = ls.get("nujoum_lang", null) || ((navigator.language || "").toLowerCase().startsWith("ar") ? "ar" : "fr");
 // Compte administrateur (Fisher) : points illimités, étoile et tenue d'admin
+let ADMIN_SKY = "qayhe3";                                       // le ciel de l'admin (Fisher), visible depuis l'accueil de tout le monde
 const ADMIN_UIDS = new Set(["136BR9pps7ZOqoTTlcQavzoywxf1", "OaB8KnEe5kN1O0cS7xBNgOgTG2k1"]);
-try { const x = localStorage.getItem("nj_test_admin"); if (x && /essai/.test(location.hash)) ADMIN_UIDS.add(x); } catch {}   // aperçu de test seulement
+try { const x = localStorage.getItem("nj_test_admin"); if (x && /essai/.test(location.hash)) ADMIN_UIDS.add(x); } catch {}
+try { const x = localStorage.getItem("nj_test_adminsky"); if (x && /essai/.test(location.hash)) ADMIN_SKY = x; } catch {}   // aperçu de test seulement
 const isAdminUid = (u) => !!u && ADMIN_UIDS.has(u);
 const meAdmin = () => isAdminUid(typeof api !== "undefined" && api ? api.uid : null);
 const t = (k, v = {}) => {
@@ -1295,7 +1308,7 @@ function specialTile(style, colorHex, lang, opts) {
 /* ---------- Étoile dans le ciel ---------- */
 function starClass(s, count) {
   const t = skyTier(count || 0), sp = s && s.style && SPECIAL_BY_KEY[s.style];
-  if (s && isAdminUid(s.uid)) return (t ? " tier-" + t : "") + " special admin-star";
+  if (s && isAdminUid(s.uid)) return (t ? " tier-" + t : "") + (s.style ? " special admin-styled" + (sp ? " sstar-in-" + sp.k : "") : " special admin-star");
   return (t ? " tier-" + t : "") + (sp ? " special sstar-in-" + sp.k : "");
 }
 function adminStarSvg() {
@@ -1307,6 +1320,10 @@ function adminStarSvg() {
     + `<circle cx="32" cy="7.2" r="1.5" fill="#ff5c7a"/></svg>`;
 }
 function starInner(s, colors) {
+  if (s && isAdminUid(s.uid) && s.style) {                      // l'admin a choisi un autre style : on le garde, avec l'étiquette ADMIN
+    const inner = starInner({ ...s, uid: "~" + s.uid, style: s.style === "plain" ? "" : s.style }, colors);
+    return inner.replace(/<\/span>$/, `<b class="st-adm">${t("adminTag")}</b></span>`);
+  }
   if (s && isAdminUid(s.uid)) return `<span class="st-wrap st-admin" style="--c:#f6c453;--s:30px"><i class="st-halo"></i>${adminStarSvg()}<i class="st-burst"></i><b class="st-adm">${t("adminTag")}</b></span>`;
   const pal = colors || (typeof COLORS !== "undefined" ? COLORS : SKY_COLORS);
   const hex = /^#/.test(s && s.color || "") ? s.color : pal[s && s.color] || pal.gold || SKY_COLORS.gold;
@@ -1719,6 +1736,10 @@ async function makeFirebase(cfg) {
       const s = await fs.getDocs(fs.query(fs.collection(db, "skies", id, "messages"), fs.orderBy("createdAt")));
       return s.docs.map((x) => ({ uid: x.id, ...x.data() }));
     },
+    async allSkies() {                                            // admin : tous les ciels inscrits
+      const q = await withTimeout(fs.getDocs(fs.collection(db, "skies")), 30000);
+      return q.docs.map((x) => ({ ...skyData(x.id, x.data()), createdAt: x.data().createdAt?.toMillis?.() || 0 }));
+    },
     async adminRemove(id, u) {                                    // admin : efface l'étoile et le message, la personne peut en réécrire une
       const b = fs.writeBatch(db);
       b.delete(d("skies", id, "messages", u)); b.delete(d("skies", id, "stars", u)); b.delete(d("skies", id, "redo", u));
@@ -1822,7 +1843,7 @@ function makeDemo() {
         Object.assign(s.stars[uid], { from: m.from, kind: m.kind, color: m.color, av: m.av, sky: m.sky });
         Object.assign(s.messages[uid], { from: m.from, kind: m.kind, text: m.text }); save(); return;
       }
-      if (m.style && walletOf(uid).spent + anonOf(uid) + (STYLE_PRICE[m.style] | 0) > earnedOf(uid)) throw Object.assign(new Error("pts"), { code: "permission-denied" });
+      if (m.style && !isAdminUid(uid) && walletOf(uid).spent + anonOf(uid) + (STYLE_PRICE[m.style] | 0) > earnedOf(uid)) throw Object.assign(new Error("pts"), { code: "permission-denied" });
       const mySk = m.sky ? db.skies[m.sky] : null, pid = pairId(uid, s.ownerUid);
       const first = !(s.givers = s.givers || {})[uid];
       const mutual = !!(mySk && mySk.stars[s.ownerUid] && !mySk.stars[s.ownerUid].anon && !(db.pairs = db.pairs || {})[pid]);
@@ -1903,6 +1924,7 @@ function makeDemo() {
       return Object.entries(s.messages).map(([u, v]) => ({ uid: u, ...v })).sort((a, b) => a.createdAt - b.createdAt);
     },
     async removeStar(id, u) { const s = db.skies[id]; delete s.stars[u]; delete s.messages[u]; (s.blocked = s.blocked || {})[u] = 1; save(); },
+    async allSkies() { if (!isAdminUid(uid)) throw Object.assign(new Error("adm"), { code: "permission-denied" }); return Object.entries(db.skies).map(([id, x]) => ({ id, name: x.name, ownerUid: x.ownerUid, avatar: x.avatar, title: x.title || "", recv: x.recv | 0, lastSeen: x.lastSeen || 0, createdAt: x.createdAt || 0 })); },
     async adminRemove(id, u) { if (!isAdminUid(uid)) throw Object.assign(new Error("adm"), { code: "permission-denied" }); const s = db.skies[id]; delete s.stars[u]; delete s.messages[u]; if (s.redo) delete s.redo[u]; save(); },
     async redoGet(id, u) { return !!db.skies[id]?.redo?.[u || uid]; },
     async redoSet(id, u, on) {
@@ -2945,6 +2967,7 @@ function renderHome() {
       noteGain(st);
     }).catch(() => {});
     if (!open) parts.push(writeToCard());
+    if (!open && my.id !== ADMIN_SKY || meAdmin()) parts.push(adminCard());
   } else {
     const nameIn = h("input", { id: "name", maxlength: MAX_NAME, autocomplete: "off", placeholder: t("yourName"), enterkeyhint: "go" });
     nameIn.value = ls.get("nujoum_from", "");
@@ -2979,6 +3002,7 @@ function renderHome() {
         api.uid ? null : h("button", { class: "link", type: "button", style: "margin-top:10px", onclick: () => openSignIn("general") }, t("haveSky"))),
       open ? null : h("div", { class: "card" }, form, h("p", { class: "muted small-t center" }, t("privacy"))),
       open ? null : writeToCard(),
+      open ? null : adminCard(),
       h("div", { class: "card" },
         h("ol", { class: "steps" }, [1, 2, 3].map((n) => h("li", {}, h("b", {}, n), t("step" + n)))),
         open ? null : countdownEl()));
@@ -2994,6 +3018,40 @@ function renderHome() {
     api.updateSky(my.id, { avatar: code }).then(() => { setMySky({ ...my, avatar: code }); render(); }).catch((e) => console.warn("tenue admin", e));
   }
   if (state.intent === "write") { state.intent = null; setTimeout(() => { $("#writeCard")?.scrollIntoView({ behavior: "smooth", block: "center" }); $("#writeCode")?.focus({ preventScroll: true }); }, 200); }
+}
+
+/* Accueil : le ciel de l'admin ouvert à tous ; pour l'admin, la liste de tous les profils */
+function adminCard() {
+  if (meAdmin()) return h("div", { class: "card adm-card" }, h("h2", {}, "👑 " + t("admAllTitle")), h("p", { class: "muted small-t", style: "margin:0 0 10px" }, t("admAllHelp")),
+    h("button", { class: "btn primary", type: "button", onclick: openAllSkies }, t("admAllBtn")));
+  const box = h("div", { class: "card adm-card", hidden: true });
+  api.getSky(ADMIN_SKY).then((sk) => {
+    if (!sk || !box.isConnected) return;
+    box.append(h("div", { class: "adm-row" }, h("div", { class: "adm-av", html: avatarSvg(sk.avatar || DEFAULT_AV) }),
+      h("div", {}, h("h2", { style: "margin:0" }, "👑 " + t("admSkyTitle")), h("div", { class: "muted small-t" }, t("admSkyHelp", { n: cleanName(sk.name) })))),
+      h("button", { class: "btn primary", type: "button", onclick: () => go(ADMIN_SKY) }, t("admSkyBtn")));
+    box.hidden = false;
+  }).catch(() => {});
+  return box;
+}
+async function openAllSkies() {
+  const list = h("div", { class: "adm-list" }, h("p", { class: "muted center" }, "…"));
+  const search = h("input", { placeholder: t("admSearch"), autocomplete: "off" });
+  const count = h("div", { class: "muted small-t" });
+  openSheet("👑 " + t("admAllTitle"), search, count, list);
+  let all = [];
+  const paint = () => {
+    const q = search.value.trim().toLowerCase();
+    const rows = all.filter((x) => !q || (x.name || "").toLowerCase().includes(q) || fmtCode(x.id).toLowerCase().includes(q.replace(/[^a-z0-9-]/g, "")));
+    count.textContent = t("admCount", { n: rows.length, t: all.length });
+    list.replaceChildren(...rows.map((x) => h("button", { class: "adm-item", type: "button", onclick: () => { closeSheet(); go(x.id); } },
+      h("span", { class: "adm-mini", html: avatarSvg(x.avatar || DEFAULT_AV) }),
+      h("span", { class: "adm-txt" }, h("b", {}, cleanName(x.name || "?") + (isAdminUid(x.ownerUid) ? " 👑" : "")),
+        h("small", { dir: "ltr" }, fmtCode(x.id) + " · ✨ " + (x.recv | 0) + (x.lastSeen ? " · " + agoText(x.lastSeen) : ""))))));
+  };
+  search.oninput = paint;
+  try { all = (await api.allSkies()).sort((a, b) => (b.lastSeen || b.createdAt || 0) - (a.lastSeen || a.createdAt || 0)); paint(); }
+  catch (e) { console.error(e); list.replaceChildren(h("p", { class: "err" }, errMsg(e))); }
 }
 
 /* Écrire à un ami avec son code */
@@ -3580,7 +3638,13 @@ function openDeposit() {
   let style = "", wallet = null;
   const styleBox = h("div", { class: "styles" }), styleNote = h("div", { class: "muted small-t" });
   const drawStyles = () => {
-    if (meAdmin()) { styleBox.replaceChildren(h("div", { class: "sopt", "aria-pressed": "true" }, h("span", { class: "sprev", html: adminStarSvg() }), h("b", {}, t("adminStar")), h("small", {}, "∞"))); styleNote.textContent = ""; return; }
+    if (meAdmin()) {
+      const opt = (k, svg, label) => h("button", { class: "sopt", type: "button", "aria-pressed": String(style === k), onclick: () => { style = k; drawStyles(); } },
+        h("span", { class: "sprev", html: svg }), h("b", {}, label), h("small", {}, "∞"));
+      styleBox.replaceChildren(opt("", adminStarSvg(), t("adminStar")), opt("plain", normalStarSvg(COLORS[color] || COLORS.gold), t("classicStar")),
+        ...SPECIAL_STARS.map((ss) => opt(ss.k, specialStarSvg(ss.k, COLORS[color] || COLORS.gold), lang === "ar" ? ss.ar : ss.fr)));
+      styleNote.textContent = t("admAnyStyle"); return;
+    }
     const p = wallet ? pts(wallet) : null;
     styleBox.replaceChildren(
       h("button", { class: "sopt", type: "button", "aria-pressed": String(!style), onclick: () => { style = ""; drawStyles(); } },
@@ -3625,10 +3689,10 @@ function openDeposit() {
     const isNew = !isEdit, mySky = mine()[0]?.id || null, skyAtSubmit = state.sky.id, skyName = state.sky.name;
     try {
       const before = isNew ? await api.counts(mySky).catch(() => null) : null;
-      const ss = isNew && style ? SPECIAL_STARS.find((x) => x.k === style) : null;
+      const ss = isNew && style && !meAdmin() ? SPECIAL_STARS.find((x) => x.k === style) : null;
       if (ss && (!before || pts(before) < ss.price)) { err.textContent = t("styleNeed", { k: ss.price - pts(before) }); btn.disabled = false; return; }
       const res = await api.saveStar(skyAtSubmit, { from, kind, color, text, av: myAv(), sky: mySky || undefined, edit: isEdit, owner: state.sky?.ownerUid,
-        ...(ss ? { style: ss.k, price: ss.price, wallet: before } : {}) });
+        ...(isNew && meAdmin() && style ? { style } : ss ? { style: ss.k, price: ss.price, wallet: before } : {}) });
       ls.set("nujoum_from", from);
       if (state.sky?.id !== skyAtSubmit) return;                   // l'utilisateur a changé de page entre-temps
       state.myMsg = { from, kind, text };

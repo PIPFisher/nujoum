@@ -92,7 +92,7 @@ service cloud.firestore {
     }
     // Étoile spéciale : la marque de paiement du porte-monnaie doit viser ce ciel et ce style
     function stylePaid(d, skyId) {
-      return !('style' in d) || getAfter(walletDoc(me())).data.get('st', '') == skyId + '/' + d.style;
+      return !('style' in d) || isAdmin() || getAfter(walletDoc(me())).data.get('st', '') == skyId + '/' + d.style;
     }
     function anonAffordable() { return isAdmin() || spentBefore() + 3 <= earnedMe(); }
 
@@ -152,7 +152,7 @@ service cloud.firestore {
         && request.time < resource.data.createdAt + duration.value(15, 'm');
     }
     function validStyle(d) {
-      return !('style' in d) || d.style in ['comet', 'khatam', 'heart', 'lantern', 'crescent', 'galaxy'];
+      return !('style' in d) || d.style in ['comet', 'khatam', 'heart', 'lantern', 'crescent', 'galaxy', 'plain'];
     }
     function validStarBody() {
       return request.resource.data.keys().hasOnly(['from', 'kind', 'color', 'av', 'sky', 'style', 'createdAt'])
@@ -193,7 +193,7 @@ service cloud.firestore {
 
     match /skies/{skyId} {
       allow get: if true;
-      allow list: if false;
+      allow list: if isAdmin();
       // Un seul ciel par compte : le compte ne doit pas exister avant, et doit pointer vers ce ciel après
       allow create: if signedIn()
         && skyId.matches('^[a-z0-9]{6}$')
