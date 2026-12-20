@@ -2824,7 +2824,7 @@ async function doCreate(name) {          // aussi appelée au retour de la page 
 function renderHome() {
   const owned = mine();
   const my = owned[0];
-  const parts = [demoBar(), skyEl({ small: true, host: myAv(), onHost: my ? () => openCollection(my.id) : null })];
+  const parts = [demoBar(), skyEl({ small: true, withStars: !!my, host: myAv(), onHost: my ? () => openCollection(my.id) : null })];
   const open = isOpen();
 
   if (my) {
@@ -2890,6 +2890,7 @@ function renderHome() {
   if (api.mode === "demo" && !TEST_MODE) parts.push(h("button", { class: "link", type: "button", onclick: async () => { go(await api.exampleSky()); } }, t("example")));
   show(...parts);
   tick();
+  if (my) paintHomeStars(my);
   if (state.intent === "write") { state.intent = null; setTimeout(() => { $("#writeCard")?.scrollIntoView({ behavior: "smooth", block: "center" }); $("#writeCode")?.focus({ preventScroll: true }); }, 200); }
 }
 
@@ -3341,10 +3342,10 @@ function renderSky() {
   paintStars(); paintProgress(); tick();
 }
 
-function placeStars(stars) {
+function placeStars(stars, skyId = state.id) {
   const sorted = [...stars].sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0)), placed = [];
   for (const s of sorted) {
-    const r = seeded(state.id + s.uid); let best = null, bestD = -1;
+    const r = seeded(skyId + s.uid); let best = null, bestD = -1;
     for (let k = 0; k < 80; k++) {
       const x = 8 + r() * 84, y = 9 + r() * 60;
       if (x > 66 && y < 30) continue;                 // place pour la lune
@@ -3372,6 +3373,23 @@ function paintStars() {
       "aria-label": s.anon ? t("mysterySealed") : t("sealed", { f: cleanName(s.from) }),
       html: starInner(s, COLORS),
       onclick: () => onStar(s),
+    });
+  }));
+}
+// Accueil : les étoiles reçues brillent dans le petit ciel ; un appui ouvre mon ciel
+async function paintHomeStars(my) {
+  const seq = mountSeq;
+  const stars = await api.stars(my.id).catch(() => null);
+  const layer = $("#stars");
+  if (!stars || seq !== mountSeq || !layer || state.id) return;
+  const placed = placeStars(stars, my.id);
+  mountSkyDecor($("#sky"), placed, my.theme);
+  layer.replaceChildren(...placed.map(({ x, y, s }) => {
+    const size = { wish: 28, doua: 26, memory: 24, thanks: 24 }[s.kind] || 26;
+    return h("button", {
+      class: "star" + (s.anon ? " mystery" : "") + starClass(s, placed.length), type: "button",
+      style: `left:${x.toFixed(1)}%;top:${y.toFixed(1)}%;--s:${size}px;--dl:${(seeded(s.uid)() * 3).toFixed(2)}s`,
+      "aria-label": t("goMySky"), html: starInner(s, COLORS), onclick: () => go(my.id),
     });
   }));
 }
