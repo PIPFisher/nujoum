@@ -1541,10 +1541,13 @@ async function makeFirebase(cfg) {
     },
     async buy(keys, cost) {                                       // achat : ajoute les objets et retire les points
       const uid = need(), ref = d("users", uid, "private", "wallet");
-      await withTimeout(fs.runTransaction(db, async (tx) => {
-        const cur = await tx.get(ref), w = cur.exists() ? cur.data() : {};
-        tx.set(ref, { owned: [...new Set([...(w.owned || []), ...keys])], spent: (w.spent | 0) + cost, at: fs.serverTimestamp(), ...(typeof w.st === "string" ? { st: w.st } : {}) });
-      }), 30000);
+      for (const k of keys) {                                     // un objet par achat : le serveur vérifie son prix
+        await withTimeout(fs.runTransaction(db, async (tx) => {
+          const cur = await tx.get(ref), w = cur.exists() ? cur.data() : {}, own = Array.isArray(w.owned) ? w.owned : [];
+          if (own.includes(k)) return;
+          tx.set(ref, { owned: [...own, k], spent: (w.spent | 0) + (ECON[k]?.[0] | 0), at: fs.serverTimestamp(), ...(typeof w.st === "string" ? { st: w.st } : {}) });
+        }), 30000);
+      }
     },
     async updateSky(id, patch) { await fs.updateDoc(d("skies", id), patch); },
     async anonUsed() { const uid = user()?.uid; if (!uid) return false; return (await fs.getDoc(d("users", uid, "private", "anon")).catch(() => null))?.exists() || false; },

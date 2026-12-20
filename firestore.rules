@@ -65,8 +65,6 @@ service cloud.firestore {
         && (cnt(n, 'gave') == cnt(o, 'gave') || (cnt(n, 'gave') == cnt(o, 'gave') + 1 && o.ownerUid == me() && newGiverIn(n.gaveTo, me())));
     }
     // Porte-monnaie : les objets ajoutés à la fin, payés au bon prix, au bon rang, sans dépasser les points gagnés
-    function itemOk(l, i, n, r) { return i >= n || (PRICE().get(l[i], 0) > 0 && PRICE().get(l[i], 0) < 9999 && RANK().get(l[i], 0) <= r); }
-    function ip(l, i, n) { return i < n ? PRICE().get(l[i], 0) : 0; }
     // Étoile spéciale payée : st = « ciel/style » ; l'étoile de ce ciel doit avoir ce style
     function stNew(d, ost) { return d.get('st', '') != '' && d.get('st', '') != ost; }
     function stCost(d, ost) { return stNew(d, ost) ? SPRICE()[d.st.split('/')[1]] : 0; }
@@ -75,22 +73,22 @@ service cloud.firestore {
         && d.st.split('/')[1] in SPRICE().keys()
         && getAfter(/databases/$(database)/documents/skies/$(d.st.split('/')[0])/stars/$(me())).data.get('style', '') == d.st.split('/')[1]);
     }
+    // Achat d'un objet à la fois (sans découpage de liste : une plage vide est refusée par Firestore)
+    function buyOk(k, os, paidNow) {
+      return !(k in os) && PRICE().get(k, 0) > 0 && PRICE().get(k, 0) < 9999 && paidNow >= PRICE().get(k, 0)
+        && RANK().get(k, 0) <= cnt(mySkyCounts(), 'recv');
+    }
     function walletOk(d, os, ospent, ost) {
-      let osz = os.size();
-      let n = d.owned.size() - osz;
-      let nw = d.owned[osz:d.owned.size()];
-      let r = cnt(mySkyCounts(), 'recv');
       return d.keys().hasOnly(['owned', 'spent', 'at', 'st'])
         && d.owned is list && d.owned.size() <= 200
-        && d.spent is int && d.at == request.time
-        && n >= 0 && n <= 6 && d.owned[0:osz] == os
-        && itemOk(nw, 0, n, r) && itemOk(nw, 1, n, r) && itemOk(nw, 2, n, r)
-        && itemOk(nw, 3, n, r) && itemOk(nw, 4, n, r) && itemOk(nw, 5, n, r)
+        && d.spent is int && d.at is timestamp
+        && d.owned.hasAll(os)
         && stOk(d, ost)
-        && d.spent - ospent >= ip(nw, 0, n) + ip(nw, 1, n) + ip(nw, 2, n) + ip(nw, 3, n) + ip(nw, 4, n) + ip(nw, 5, n) + stCost(d, ost)
+        && (d.owned.size() == os.size() ? d.spent - ospent >= stCost(d, ost)
+          : (d.owned.size() == os.size() + 1 && buyOk(d.owned[os.size()], os, d.spent - ospent - stCost(d, ost))))
         && d.spent + (existsAfter(anonDoc(me())) ? 3 : 0) <= earnedMe();
     }
-    // Étoile spéciale : son prix est ajouté aux dépenses dans le même envoi
+    // Étoile spéciale : la marque de paiement du porte-monnaie doit viser ce ciel et ce style
     function stylePaid(d, skyId) {
       return !('style' in d) || getAfter(walletDoc(me())).data.get('st', '') == skyId + '/' + d.style;
     }
