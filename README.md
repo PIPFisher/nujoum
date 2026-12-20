@@ -12,6 +12,9 @@ Nujoum est un ciel de nuit à partager entre amis. Chacun crée son ciel avec so
 - Ouverture contrôlée par le serveur : aucun message ne peut être lu avant l'heure, même en modifiant la page
 - Modération par la personne à qui appartient le ciel (une étoile supprimée ne peut pas être remise), et filtre contre les insultes courantes (français, darija, arabe)
 - Liste d'amis avec présence en ligne, et bouton pour rendre une étoile
+- Une « étoile mystère » par compte : son auteur reste secret, même après minuit. Elle coûte 5 points de la collection, le filtre anti-insultes s'applique et le destinataire peut la supprimer
+- Avatars illustrés (filles, garçons, hijab) avec des accessoires de plus en plus spectaculaires à débloquer
+- Messagerie simple entre amis qui se sont écrit une étoile chacun : texte seulement, sans liens ni numéros de téléphone, filtre contre les insultes, blocage possible
 - Suppression du compte et du ciel à tout moment
 
 ## Avatars et récompenses
@@ -25,7 +28,7 @@ Chaque élève a un avatar fille ou garçon. La peau, les coiffures (dont le hij
 | 10 à 20 | Tarbouch, caftan ou jabador, couronne de lune, ailes d'étoiles |
 | 5 à 18 | Décors de ciel : Aurore, Merzouga, Essaouira, Nuit des lanternes |
 
-Huit badges récompensent aussi les étoiles reçues et envoyées.
+Huit badges récompensent aussi les étoiles reçues et envoyées. Seize titres à afficher sous son prénom (de « Rêveuse d'étoiles » à « Légende du ciel ») s'accordent au féminin ou au masculin, en français comme en arabe.
 
 ## Fonctionnement technique
 

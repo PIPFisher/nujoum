@@ -233,6 +233,57 @@ body:has(.cta-bar) .sheet-wrap.on ~ .toast{bottom:auto}
 .hero-btns{display:flex;flex-direction:column;gap:10px;margin-top:14px}.hero-btns .btn{margin:0}
 .acct-note{font-size:12px;color:var(--muted)}
 .danger-link{color:#ff9a9a!important}
+.ttl{display:inline-block;font-size:12.5px;font-weight:700;color:#ffe39a;background:linear-gradient(90deg,rgba(246,196,83,.18),rgba(246,196,83,.04));border:1px solid rgba(246,196,83,.35);border-radius:999px;padding:2px 10px;margin:4px 0 2px;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+.fmeta .ttl,.crow .ttl,.chat-head .ttl{font-size:11px;padding:1px 8px;margin:2px 0}
+.titles{display:grid;gap:8px}
+.tpick{display:flex;flex-direction:column;align-items:flex-start;gap:2px;min-height:48px;padding:10px 14px;border-radius:14px;border:1px solid var(--line);background:rgba(0,0,0,.25);color:var(--ink);font:inherit;font-weight:700;text-align:start;cursor:pointer}
+.tpick[aria-pressed=true]{border-color:var(--gold);background:rgba(246,196,83,.14)}
+.tpick.locked{opacity:.55}
+.tpick small{font-weight:400;font-size:12px;color:var(--muted)}
+.chatbtn{position:relative;font-size:19px;padding:0}
+.ubadge{min-width:20px;height:20px;border-radius:10px;background:#e5484d;color:#fff;font-size:11px;font-weight:700;font-style:normal;display:inline-flex;align-items:center;justify-content:center;padding:0 5px;line-height:1}
+.chatbtn .ubadge{position:absolute;top:-4px;inset-inline-end:-4px;border:2px solid var(--bg)}
+.chat-head{position:sticky;top:0;z-index:6;display:flex;align-items:center;gap:10px;padding:8px 2px;margin:0 -2px 6px;background:rgba(7,11,31,.94);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.chat-head .back{width:44px;height:44px;flex:none;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:20px;cursor:pointer}
+[dir=rtl] .chat-head .back{transform:scaleX(-1)}
+.chat-head .who{flex:1;min-width:0;display:flex;align-items:center;gap:10px;background:none;border:0;color:var(--ink);font:inherit;text-align:start;cursor:pointer;padding:0}
+.chat-head .who .av{width:42px;height:47px;flex:none}
+.chat-head .who b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chat-head .who span{font-size:12px;color:var(--muted)}
+.chat-head .who span.on{color:#7ee2a8}
+.chat-head .menu{width:44px;height:44px;flex:none;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:20px;cursor:pointer}
+.safety{font-size:12.5px;color:var(--muted);background:rgba(70,209,201,.07);border:1px solid rgba(70,209,201,.25);border-radius:12px;padding:8px 10px;margin:4px 0 8px;line-height:1.4}
+.msgs{display:flex;flex-direction:column;gap:5px;padding:4px 0 96px;min-height:40vh}
+.bub{max-width:80%;padding:8px 12px 6px;border-radius:18px;line-height:1.4;overflow-wrap:anywhere;white-space:pre-wrap;font-size:15.5px}
+.bub.me{align-self:flex-end;background:linear-gradient(135deg,#fbe08f,#efb13a);color:#2a1a00;border-end-end-radius:5px}
+.bub.them{align-self:flex-start;background:#1e2456;border:1px solid var(--line);border-end-start-radius:5px}
+.bub .t{display:block;font-size:10.5px;opacity:.62;text-align:end;margin-top:2px;white-space:nowrap}
+.bub.pending{opacity:.65}
+.day{align-self:center;font-size:12px;color:var(--muted);padding:3px 12px;border-radius:12px;background:rgba(255,255,255,.06);margin:8px 0 4px}
+.composer{position:fixed;left:0;right:0;bottom:0;z-index:20;display:flex;gap:8px;align-items:flex-end;max-width:520px;margin:0 auto;padding:8px 12px calc(8px + env(safe-area-inset-bottom));background:rgba(7,11,31,.96);border-top:1px solid var(--line)}
+.composer textarea{flex:1;min-height:46px;max-height:120px;resize:none;border-radius:23px;padding:12px 16px;font-size:16px}
+.composer .sendb{width:48px;height:48px;flex:none;border-radius:50%;border:0;background:linear-gradient(135deg,#fbe08f,#efb13a);color:#2a1a00;font-size:20px;cursor:pointer}
+[dir=rtl] .composer .sendb{transform:scaleX(-1)}
+.composer .sendb:disabled{opacity:.5}
+.chat-note{text-align:center;color:var(--muted);font-size:14px;padding:14px}
+.crow{display:flex;align-items:center;gap:12px;padding:9px;border-radius:16px;background:rgba(0,0,0,.2);border:1px solid var(--line);width:100%;color:var(--ink);font:inherit;text-align:start;cursor:pointer;margin-top:8px}
+.crow .favatar{flex:none}
+.crow .cm{flex:1;min-width:0}
+.crow .cm b{display:block}
+.crow .cm span{display:block;font-size:13px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.crow .cm span.unr{color:var(--ink);font-weight:700}
+.crow .ct{font-size:11px;color:var(--muted);display:grid;justify-items:end;gap:4px;flex:none}
+.fchat{width:44px;height:44px;flex:none;border-radius:50%;border:1px solid var(--line);background:rgba(0,0,0,.25);font-size:18px;cursor:pointer;color:var(--ink)}
+body.in-chat footer{display:none}
+.ubadge[hidden],[hidden]{display:none!important}
+.fmeta .tags{display:flex;flex-wrap:wrap;gap:4px 8px;margin-top:2px}.fmeta{min-width:0;flex:1}
+.mystery-av{width:84px;height:84px;border-radius:50%;display:grid;place-items:center;font-size:44px;background:radial-gradient(circle at 50% 40%,#5b3fa8,#24164f);box-shadow:0 0 24px rgba(160,120,255,.55)}
+.mystery-mini{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#3b2a78;font-size:16px}
+.star.mystery svg{filter:drop-shadow(0 0 6px rgba(170,130,255,.95)) hue-rotate(40deg)}
+.mystery-btn{border-color:rgba(170,130,255,.45)!important;color:#e3d6ff!important}
+.dotbadge{width:12px;height:12px;border-radius:50%;background:#e5484d;display:inline-block}
+.chat-head .who span:not(.ttl){display:block}
+body.in-chat .toast{bottom:auto;top:calc(14px + env(safe-area-inset-top))}
 .center{text-align:center}
 .spin{width:28px;height:28px;border-radius:50%;border:3px solid var(--line);border-top-color:var(--gold);animation:sp 1s linear infinite;margin:40px auto 12px}
 @keyframes sp{to{transform:rotate(360deg)}}
@@ -250,7 +301,7 @@ body:has(.cta-bar) .sheet-wrap.on ~ .toast{bottom:auto}
 <div id="app">
   <header class="top">
     <button class="brand" id="brand" type="button"><svg viewBox="0 0 100 100"><use href="#moon"/></svg><span>Nujoum</span></button>
-    <div class="top-r"><button class="acct" id="acct" type="button" hidden></button><button class="lang" id="lang" type="button"></button></div>
+    <div class="top-r"><button class="acct chatbtn" id="chatBtn" type="button" hidden aria-label="Messages">💬<i class="ubadge" hidden></i></button><button class="acct" id="acct" type="button" hidden></button><button class="lang" id="lang" type="button"></button></div>
   </header>
   <main id="view"></main>
   <footer id="foot"></footer>
@@ -337,7 +388,16 @@ const T = {
     inAppIos: "Si rien ne se passe : copie le lien, ouvre Safari et colle-le dans la barre d'adresse.",
     inAppAndroid: "Si rien ne se passe : appuie sur ⋮ en haut, puis « Ouvrir dans Chrome ».",
     tryAnyway: "Essayer quand même ici",
-    account: "Mon compte", signIn: "Connexion", signOut: "Se déconnecter", signedOut: "Déconnexion réussie", waitEdit: "Attends quelques secondes avant de modifier ton étoile.", blockedMsg: "Tu ne peux plus écrire dans ce ciel.", signedIn: "Connexion réussie ✓", onlyYou: "Visible seulement par toi",
+    account: "Mon compte", signIn: "Connexion", signOut: "Se déconnecter", signedOut: "Déconnexion réussie",
+    chats: "Messages", chatEmpty: "Pas encore de discussion. Tu peux discuter avec les amis qui t'ont écrit une étoile, ou à qui tu en as écrit une.",
+    startChat: "Discuter", typeMsg: "Écris un message…", sendMsg: "Envoyer", today: "Aujourd'hui", yesterday: "Hier",
+    chatLocked: "Tu peux discuter seulement avec les amis avec qui tu as échangé une étoile.", needSky: "Crée ton ciel pour pouvoir discuter avec tes amis.",
+    msgFiltered: "Ce message contient un mot pas gentil 😅", noLinks: "Pas de liens ni de numéros de téléphone dans les messages, pour ta sécurité.",
+    blockUser: "Bloquer", blockConfirm: "Appuie encore pour bloquer {n} : il ou elle ne pourra plus t'écrire.", blocked: "Discussion bloquée", unblock: "Débloquer",
+    youBlocked: "Tu as bloqué cette discussion.", theyBlocked: "Cette discussion n'est plus disponible.", deleteChat: "Masquer la discussion",
+    tooFast: "Doucement ! Attends une seconde.", newMsgToast: "Nouveau message de {n}",
+    safetyNote: "Reste gentil·le. Ne donne jamais ton adresse ni ton numéro. Si quelque chose te gêne, parles-en à un parent.",
+    unread: "{c} non lus", friendsToChat: "Discuter avec un ami", seeSky: "Voir son ciel", chatClosedHint: "Messages", msgEmpty: "Dis bonjour 👋", waitEdit: "Attends quelques secondes avant de modifier ton étoile.", blockedMsg: "Tu ne peux plus écrire dans ce ciel.", signedIn: "Connexion réussie ✓", onlyYou: "Visible seulement par toi",
     delAcct: "Supprimer mon compte et mon ciel", delConfirm: "Appuie encore pour tout supprimer (ton ciel et ses étoiles)", deleting: "Suppression…", deleted: "Compte supprimé",
     readyTitle: "Ton ciel est prêt 🌙", readyText: "Envoie ton code à tes amis pour qu'ils t'écrivent une étoile. Ton compte Google garde ton ciel : tu le retrouves sur n'importe quel téléphone.", letsGo: "C'est parti !",
     googleAcct: "Compte Google", noSkyYet: "Pas encore de ciel avec ce compte.",
@@ -413,35 +473,35 @@ const T = {
   },
   ar: {
     heroTitle: "سماؤك المرصّعة بالنجوم",
-    tagline: "أنشئ سماءك وأعطِ رمزك لأصدقائك: سيكتبون لك نجمة سرّية. نفتحها كلها عند منتصف الليل، ليلة رأس السنة 🎆",
+    tagline: "أنشئ سماءك وشارك رمزك مع أصدقائك: سيكتب لك كل واحد منهم نجمة سرّية، وتُفتح كلها ليلة رأس السنة عند منتصف الليل 🎆",
     step1: "أنشئ سماءك",
-    step2: "أعطِ رمزك لأصدقائك",
-    step3: "اكتب أنت أيضاً في سماواتهم ⭐",
+    step2: "شارك رمزك مع أصدقائك",
+    step3: "اكتب أنت أيضاً في سماء أصدقائك ⭐",
     yourName: "اسمك", create: "أنشئ سمائي",
     mySky: "سمائي", openMine: "افتح سماء {n}",
     recover: "استرجع سمائي بالرمز السري", example: "شاهد مثالاً",
-    skyOf: "سماء {n}", nStars0: "لا توجد نجوم بعد", nStars1: "نجمة واحدة", nStarsN: "عدد النجوم: {c}",
+    skyOf: "سماء {n}", nStars0: "لا توجد نجوم بعد", nStars1: "نجمة واحدة", nStarsN: "{c} نجمة", nStars2: "نجمتان", nStars3: "{c} نجوم",
     opensIn: "تُفتح النجوم بعد", d: "أيام", h: "ساعات", m: "دقائق", s: "ثوانٍ",
-    leaveStar: "ضع نجمة ✨", editStar: "عدّل نجمتي",
+    leaveStar: "اترك نجمة ✨", editStar: "عدّل نجمتي",
     from: "اسمك", kindQ: "نوع الرسالة", color: "لون النجمة", message: "رسالتك", send: "أرسل نجمتي",
-    kind_wish: "أمنية لسنة 2027", kind_doua: "دعاء", kind_memory: "ذكرى", kind_thanks: "شكر",
-    beKind: "اكتب اسمك فقط وكلاماً لطيفاً: الرسائل المسيئة يمكن حذفها.",
-    sent: "نجمتك تلمع في سماء {n} ✨", canEdit: "لقد وضعت نجمتك. يمكنك تعديلها حتى منتصف ليلة 31 ديسمبر.",
+    kind_wish: "أمنية لسنة 2027", kind_doua: "دعاء", kind_memory: "ذكرى", kind_thanks: "كلمة شكر",
+    beKind: "اكتب اسمك الشخصي فقط ورسالة لطيفة. الرسائل المسيئة قد تُحذف.",
+    sent: "نجمتك تلمع في سماء {n} ✨", canEdit: "لقد أرسلت نجمتك. يمكنك تعديلها حتى منتصف ليلة 31 ديسمبر.",
     ownerBanner: "هذه سماؤك! أرسل رمزك لأصدقائك لتصلك النجوم.",
-    sealedOwner: "نجومك مختومة حتى منتصف ليلة 31. حتى أنت لا يمكنك قراءتها قبل ذلك!",
+    sealedOwner: "نجومك مختومة حتى منتصف ليلة 31 ديسمبر. حتى أنت لا يمكنك قراءتها قبل ذلك!",
     share: "مشاركة", shareWA: "شارك على واتساب", copy: "انسخ الرابط", copied: "تم نسخ الرابط",
-    codeLabel: "🔑 رمزي السري", codeHelp: "لا تعطه لأي أحد، ولا حتى لأصدقائك! يُستعمل لاسترجاع سمائك على هاتف آخر.",
+    codeLabel: "🔑 رمزي السري", codeHelp: "لا تُعطِه لأحد، ولا حتى لأصدقائك! يُستعمل لاسترجاع سمائك على هاتف آخر.",
     claim: "هذه سمائي", enterCode: "رمزك السري", claimBtn: "استرجع سمائي", wrongCode: "الرمز غير صحيح",
     createOwn: "أنشئ سماءك أنت أيضاً",
-    openedOwner: "تفتّحت نجومك! المسها لتقرأ رسائلك.",
-    openedVisitor: "تفتّحت نجوم {n}. لا يمكن أن يقرأها إلا {n}.",
+    openedOwner: "تفتّحت نجومك! اضغط عليها لتقرأ رسائلك.",
+    openedVisitor: "تفتّحت نجوم {n}، ولا أحد غير {n} يستطيع قراءتها.",
     readAll: "اقرأ كل نجومي", allTitle: "نجومي",
-    closed: "انتهى الوقت: لا يمكن وضع نجوم بعد الآن.",
+    closed: "انتهى الوقت: لم يعد بالإمكان إرسال النجوم.",
     sealed: "نجمة من {f}. ستُفتح ليلة 31 ديسمبر عند منتصف الليل.",
     hide: "حذف هذه الرسالة", confirmHide: "حذف هذه الرسالة نهائياً؟", hidden: "تم حذف الرسالة",
-    empty: "لا توجد نجوم بعد… شارك رمزك!", emptyVisitor: "كن أول نجمة في هذه السماء ✨",
+    empty: "لا توجد نجوم بعد… شارك رمزك!", emptyVisitor: "لتكن نجمتك الأولى في هذه السماء ✨",
     notFound: "هذه السماء غير موجودة، أو الرابط ناقص.", loading: "جارٍ تحميل السماء…",
-    privacy: "بدون رقم هاتف، بدون صور. أصدقاؤك لا يرون بريدك الإلكتروني أبداً.",
+    privacy: "لا رقم هاتف ولا صور. أصدقاؤك لا يرون بريدك الإلكتروني أبداً.",
     signInTitle: "سجّل الدخول بحساب Google",
     signInBtn: "المتابعة باستخدام Google", signingIn: "جارٍ الدخول…",
     why_create: "الخطوة الأخيرة: سجّل الدخول لإنشاء سمائك.",
@@ -451,79 +511,88 @@ const T = {
     why1: "حساب Google واحد = سماء واحدة.",
     why2: "لا يستطيع حسابك الكتابة في سمائك: النجوم تأتي من أصدقائك.",
     why3: "تجد سماءك على أي هاتف.",
-    why4: "يحتفظ نجوم ببريدك الإلكتروني فقط ليتعرّف عليك. أصدقاؤك لا يرونه أبداً.",
-    popupBlocked: "لم تُفتح نافذة Google. أعد المحاولة، أو افتح Nujoum في Safari أو Chrome.",
+    why4: "يحتفظ تطبيق «نجوم» ببريدك الإلكتروني فقط ليتعرّف عليك. أصدقاؤك لا يرونه أبداً.",
+    popupBlocked: "لم تُفتح نافذة Google. أعد المحاولة، أو افتح «نجوم» في Safari أو Chrome.",
     authFailed: "لم ينجح تسجيل الدخول. أعد المحاولة.",
-    inAppTitle: "افتح Nujoum في المتصفح",
-    inAppText: "لا يسمح Google بتسجيل الدخول من داخل واتساب أو إنستغرام أو سناب شات. افتح Nujoum في Safari أو Chrome ثم سجّل الدخول.",
+    inAppTitle: "افتح «نجوم» في المتصفح",
+    inAppText: "لا يسمح Google بتسجيل الدخول من داخل واتساب أو إنستغرام أو سناب شات. افتح «نجوم» في Safari أو Chrome ثم سجّل الدخول.",
     openBrowser: "🌐 افتح في المتصفح",
     inAppIos: "إذا لم يحدث شيء: انسخ الرابط، افتح Safari والصقه في شريط العنوان.",
     inAppAndroid: "إذا لم يحدث شيء: اضغط على ⋮ في الأعلى ثم «فتح في Chrome».",
     tryAnyway: "جرّب هنا على كل حال",
-    account: "حسابي", signIn: "دخول", signOut: "تسجيل الخروج", signedOut: "تم تسجيل الخروج", waitEdit: "انتظر بضع ثوانٍ قبل تعديل نجمتك.", blockedMsg: "لم يعد بإمكانك الكتابة في هذه السماء.", signedIn: "تم تسجيل الدخول ✓", onlyYou: "لا يراه أحد غيرك",
+    account: "حسابي", signIn: "دخول", signOut: "تسجيل الخروج", signedOut: "تم تسجيل الخروج",
+    chats: "الرسائل", chatEmpty: "لا توجد محادثات بعد. يمكنك الدردشة مع الأصدقاء الذين كتبوا لك نجمة أو كتبت لهم نجمة.",
+    startChat: "دردشة", typeMsg: "اكتب رسالة…", sendMsg: "إرسال", today: "اليوم", yesterday: "أمس",
+    chatLocked: "يمكنك الدردشة فقط مع الأصدقاء الذين تبادلت معهم نجمة.", needSky: "أنشئ سماءك لتتمكن من الدردشة مع أصدقائك.",
+    msgFiltered: "في هذه الرسالة كلمة غير لطيفة 😅", noLinks: "لا روابط ولا أرقام هواتف في الرسائل، من أجل سلامتك.",
+    blockUser: "حظر", blockConfirm: "اضغط مرة أخرى لحظر {n}: لن يستطيع مراسلتك بعد الآن.", blocked: "تم حظر المحادثة", unblock: "إلغاء الحظر",
+    youBlocked: "لقد حظرت هذه المحادثة.", theyBlocked: "هذه المحادثة لم تعد متاحة.", deleteChat: "إخفاء المحادثة",
+    tooFast: "على مهلك! انتظر ثانية.", newMsgToast: "رسالة جديدة من {n}",
+    safetyNote: "كن لطيفاً. لا تعطِ أبداً عنوانك أو رقم هاتفك. إذا أزعجك شيء، أخبر أحد والديك.",
+    unread: "{c} غير مقروءة", friendsToChat: "دردش مع صديق", seeSky: "شاهد السماء", chatClosedHint: "الرسائل", msgEmpty: "قل مرحباً 👋", waitEdit: "انتظر بضع ثوانٍ قبل تعديل نجمتك.", blockedMsg: "لم يعد بإمكانك الكتابة في هذه السماء.", signedIn: "تم تسجيل الدخول ✓", onlyYou: "لا يراه أحد غيرك",
     delAcct: "حذف حسابي وسمائي", delConfirm: "اضغط مرة أخرى لحذف كل شيء (سماؤك ونجومها)", deleting: "جارٍ الحذف…", deleted: "تم حذف الحساب",
     readyTitle: "سماؤك جاهزة 🌙", readyText: "أرسل رمزك لأصدقائك ليكتبوا لك نجمة. حساب Google يحفظ سماءك: تجدها على أي هاتف.", letsGo: "هيا بنا!",
     googleAcct: "حساب Google", noSkyYet: "لا توجد سماء بهذا الحساب بعد.",
     alreadySky: "لديك سماء بالفعل بهذا الحساب 🌙",
-    welcomeBack: "مرحباً من جديد {n} 🌙", signedInNew: "تم الدخول! أنشئ سماءك 🌙",
+    welcomeBack: "مرحباً بعودتك يا {n} 🌙", signedInNew: "تم الدخول! أنشئ سماءك 🌙",
     selfWrite: "هذه سماؤك 😉 لا يمكنك الكتابة لنفسك.",
     deviceSelf: "أُنشئت هذه السماء على هذا الهاتف. لتكتب لـ{n}، استعمل هاتفك أنت 🙂",
     createdToast: "سماؤك جاهزة! حساب Google يحفظها لك 🌙",
     loginNote: "الدخول بحساب Google: سماء واحدة لكل حساب.",
-    haveSky: "لديك سماء؟ سجّل الدخول",
+    haveSky: "لديك سماء بالفعل؟ سجّل الدخول",
     claimSignIn: "هل هذه سماؤك؟ سجّل الدخول",
     pickAcct: "اختر حساباً (تجربة)", newAcct: "➕ حساب تجربة جديد", acctName: "اسم حساب التجربة",
     newDevice: "📱 هاتف جديد", wipeAll: "🧹 امسح كل شيء",
     filter: "رسالتك فيها كلمة غير لطيفة 😅", tooShort: "اكتب اسمك ورسالة.",
     errGeneric: "عذراً، لم تنجح العملية. تحقق من الاتصال وأعد المحاولة.", offline: "تعذّر الاتصال. أعد المحاولة بعد قليل.",
     retry: "أعد المحاولة",
-    demoBanner: "معاينة: تبقى النجوم على هذا الجهاز فقط.", demoFuture: "شاهد 1 يناير", demoNow: "عُد إلى اليوم",
-    waText: "ضع لي نجمة ✨ ستُفتح ليلة 31 ديسمبر عند منتصف الليل 🌙 رمز سمائي على Nujoum: {code} {url}",
-    foot: "سنة سعيدة، إن شاء الله مليئة بالبركة 🌙",
+    demoBanner: "معاينة: تبقى النجوم على هذا الجهاز فقط.", demoFuture: "شاهد يوم 1 يناير", demoNow: "عُد إلى اليوم",
+    waText: "اترك لي نجمة ✨ ستُفتح ليلة 31 ديسمبر عند منتصف الليل 🌙 رمز سمائي على Nujoum: {code} {url}",
+    foot: "سنة سعيدة مليئة بالبركة إن شاء الله 🌙",
     you: "أنت", nameNeeded: "اكتب اسمك.",
-    collection: "مجموعتي", myAvatar: "شخصيتي", edit: "تخصيص", save: "حفظ", saved: "تم حفظ الشخصية ✨",
+    collection: "مجموعتي", myAvatar: "أفاتاري", edit: "تخصيص", save: "حفظ", saved: "تم حفظ الأفاتار ✨",
     received: "مُستلَمة", given: "مُرسَلة", points: "نقاط",
-    nextReward: "المكافأة القادمة: {item} عند {n} نقطة", allUnlocked: "فتحت كل شيء، أحسنت!",
-    howPoints: "نجمة مُستلَمة أو مُرسَلة = نقطة واحدة ⭐",
+    nextReward: "المكافأة القادمة: {item} عند {n} ⭐", allUnlocked: "فتحت كل شيء، أحسنت!",
+    howPoints: "كل نجمة تصلك أو ترسلها = نقطة واحدة ⭐",
     unlocked: "🎁 هدية جديدة: {item}!", newUnlocks: "مكافآت جديدة!",
     badges: "الأوسمة", needPts: "{n} نقطة",
-    tab_g: "بنت / ولد", tab_skin: "البشرة", tab_hair: "الشعر", tab_eyes: "العيون", tab_mouth: "الفم", tab_outfit: "اللباس", tab_acc: "إكسسوار", tab_theme: "السماء",
-    dupName: "توجد نجمة باسم {n} في هذه السماء. إذا لم تكن أنت، أضف الحرف الأول من اسم عائلتك.",
+    tab_g: "بنت / ولد", tab_skin: "البشرة", tab_hair: "الشعر", tab_eyes: "العيون", tab_mouth: "الفم", tab_outfit: "اللباس", tab_acc: "الإكسسوارات", tab_theme: "السماء",
+    dupName: "توجد نجمة باسم {n} في هذه السماء. إن لم تكن نجمتك، أضف الحرف الأول من اسم عائلتك.",
     goMySky: "افتح سمائي", writeFriends: "اكتب في سماء أصدقائك لتربح نقاطاً!",
-    ownNoStar: "هذه سماؤك: أصدقاؤك هم من يضعون النجوم فيها.",
-    skyCode: "رمزك للمشاركة", skyCodeHelp: "يمكن لأصدقائك كتابة هذا الرمز في نجوم ليكتبوا لك.",
+    ownNoStar: "هذه سماؤك: النجوم فيها تأتي من أصدقائك.",
+    skyCode: "رمزك للمشاركة", skyCodeHelp: "يمكن لأصدقائك كتابة هذا الرمز في «نجوم» ليكتبوا لك.",
     writeTo: "اكتب لصديق ✍️", writeToHelp: "اكتب رمز سماء صديقك (مثلاً ABC-DEF) أو الصق الرابط.", openSky: "افتح السماء",
     codeNotFound: "لا توجد سماء بهذا الرمز. تحقق من الحروف.",
     friends: "أصدقائي", friendsEmpty: "لا أحد بعد… اكتب لصديق برمزه وسيظهر هنا!",
-    online: "متصل الآن", seenAgo: "شوهد منذ {x}", neverSeen: "لم يظهر بعد", uMin: "{n} دقيقة", uH: "{n} ساعة", uD: "{n} يوم",
-    starGiven: "✓ وضعت نجمة", wroteYou: "كتب لك ✨", write: "اكتب", giveBack: "ردّ له نجمة ✨",
+    online: "متصل الآن", seenAgo: "آخر ظهور منذ {x}", neverSeen: "لم يظهر بعد", uMin: "{n} دقيقة", uH: "{n} ساعة", uD: "{n} يوماً", uMin1: "دقيقة", uMin2: "دقيقتين", uMin3: "{n} دقائق", uH1: "ساعة", uH2: "ساعتين", uH3: "{n} ساعات", uD1: "يوم", uD2: "يومين", uD3: "{n} أيام",
+    starGiven: "✓ تم إرسال نجمة", wroteYou: "كتب لك ✨", write: "اكتب", giveBack: "ردّ له نجمة ✨",
     filterName: "هذا الاسم فيه كلمة غير لطيفة 😅",
     codeCopied: "تم نسخ الرمز",
     copyShort: "نسخ",
     keepTitle: "🔑 احتفظ برمزك السري!",
-    keepText: "إذا غيّرت الهاتف أو المتصفح، هذا الرمز هو الطريقة الوحيدة لاسترجاع سمائك وقراءة رسائلك ليلة 31. أرسله لنفسك الآن (أو لأحد والديك) أو التقط صورة للشاشة.",
+    keepText: "إذا غيّرت الهاتف أو المتصفح، فهذا الرمز هو الطريقة الوحيدة لاسترجاع سمائك وقراءة رسائلك ليلة 31 ديسمبر. أرسله لنفسك الآن (أو لأحد والديك) أو خذ لقطة شاشة.",
     sendMeCode: "📩 أرسل رمزي لنفسي على واتساب",
     keepDone: "حسناً، احتفظت به",
     waSelf: "رمزي السري في Nujoum (لا أعطيه لأحد): {code} — سمائي: {url}",
     almostTime: "بضع ثوانٍ فقط… 🌙 أعد المحاولة بعد قليل.",
     deleteStar: "🗑️ احذف هذه النجمة",
     starDeleted: "تم حذف النجمة",
-    openedStar: "نجمة من {f}. لا يقرؤها إلا {n}.",
+    openedStar: "نجمة من {f}. لا أحد غير {n} يستطيع قراءتها.",
     creating: "جارٍ الإنشاء…",
     slowNet: "الاتصال بطيء… نعيد المحاولة 🌙",
-    errCode: "الرمز: {c}",
+    errCode: "رمز الخطأ: {c}",
     showSecret: "🔑 أظهر رمزي السري",
     claimLink: "أنا {n} 🔑",
     sealedTitle: "🔒 نجمة سرّية",
     received1: "مُستلَمة",
     given1: "مُرسَلة",
     point1: "نقطة",
-    needPts1: "{n} نقطة",
-    lockedToast: "تحتاج {k} ⭐ أخرى لفتح: {item}!",
+    needPts1: "{n} نقطة", needPts2: "نقطتان", needPts3: "{n} نقاط",
+    lockedToast: "ينقصك {k} ⭐ لفتح {item}!",
     homeCreate: "🌙 أنشئ سمائي",
     homeWrite: "✍️ اكتب لصديق",
     ctaWrite: "✨ اكتب نجمة لـ{n}",
-    afterSend: "+1 نقطة ⭐ أحسنت!",
+    afterSend: "ربحت نقطة ⭐ أحسنت!",
     writeAnother: "✍️ اكتب لصديق آخر",
     mySkyBtn: "🌙 سمائي",
     tryNow: "جرّبها الآن 🎁",
@@ -539,6 +608,98 @@ const T = {
     giveBack_f: "ردّ لها نجمة ✨",
   }
 };
+const TXT2 = {
+"fr": {
+"chats": "Messages",
+"chatEmpty": "Pas encore de discussion. Tu peux écrire aux amis qui t'ont laissé une étoile, ou à ceux à qui tu en as laissé une.",
+"startChat": "Discuter",
+"typeMsg": "Écris un message…",
+"sendMsg": "Envoyer",
+"today": "Aujourd'hui",
+"yesterday": "Hier",
+"chatLocked": "Tu peux discuter seulement avec les amis avec qui tu as échangé une étoile.",
+"needSky": "Crée ton ciel pour pouvoir discuter avec tes amis.",
+"msgFiltered": "Oups ! Ton message contient un mot pas très gentil. Change-le pour l'envoyer.",
+"noLinks": "Pour ta sécurité, les liens et les numéros de téléphone ne sont pas autorisés.",
+"blockUser": "Bloquer",
+"blockConfirm": "Appuie encore pour bloquer {n}. Cette personne ne pourra plus t'écrire.",
+"blocked": "Tu as bloqué {n}",
+"unblock": "Débloquer",
+"youBlocked": "Tu as bloqué cette discussion",
+"theyBlocked": "Cette discussion n'est plus disponible",
+"deleteChat": "Masquer la discussion",
+"tooFast": "Doucement ! Attends une seconde",
+"newMsgToast": "Nouveau message de {n}",
+"safetyNote": "La gentillesse avant tout 💛 Ne donne jamais ton adresse ni ton numéro. Un truc bizarre ? Parles-en à un parent.",
+"unread": "{c} non lus",
+"titleTab": "Titres",
+"titleNone": "Sans titre",
+"titlePick": "Choisis ton titre",
+"titleLocked": "Encore {k} ⭐ pour ce titre"
+},
+"ar": {
+"chats": "الرسائل",
+"chatEmpty": "لا توجد محادثات بعد. يمكنك الدردشة مع الأصدقاء الذين تركوا لك نجمة، أو الذين تركت لهم نجمة.",
+"startChat": "دردشة",
+"typeMsg": "اكتب رسالة…",
+"typeMsg_f": "اكتبي رسالة…",
+"sendMsg": "إرسال",
+"today": "اليوم",
+"yesterday": "أمس",
+"chatLocked": "يمكنك الدردشة فقط مع الأصدقاء الذين تبادلت معهم نجمة.",
+"needSky": "أنشئ سماءك لتتمكن من الدردشة مع أصدقائك.",
+"needSky_f": "أنشئي سماءك لتتمكني من الدردشة مع أصدقائك.",
+"msgFiltered": "عفوًا! رسالتك فيها كلمة غير لطيفة. غيّرها لتتمكن من إرسالها.",
+"msgFiltered_f": "عفوًا! رسالتك فيها كلمة غير لطيفة. غيّريها لتتمكني من إرسالها.",
+"noLinks": "من أجل سلامتك، الروابط وأرقام الهاتف غير مسموح بها.",
+"blockUser": "حظر",
+"blockConfirm": "اضغط مرة أخرى لحظر {n}. لن يعود بإمكان هذا الشخص مراسلتك.",
+"blockConfirm_f": "اضغطي مرة أخرى لحظر {n}. لن يعود بإمكان هذا الشخص مراسلتك.",
+"blocked": "تم حظر {n}",
+"unblock": "إلغاء الحظر",
+"youBlocked": "لقد حظرت هذه المحادثة",
+"theyBlocked": "هذه المحادثة لم تعد متاحة",
+"deleteChat": "إخفاء المحادثة",
+"tooFast": "مهلًا! انتظر لحظة",
+"tooFast_f": "مهلًا! انتظري لحظة",
+"newMsgToast": "رسالة جديدة من {n}",
+"safetyNote": "اللطف أولًا 💛 لا تشارك عنوانك أو رقمك أبدًا. إذا حدث شيء غريب، أخبر أحد والديك.",
+"safetyNote_f": "اللطف أولًا 💛 لا تشاركي عنوانك أو رقمك أبدًا. إذا حدث شيء غريب، أخبري أحد والديك.",
+"unread": "{c} غير مقروءة",
+"titleTab": "الألقاب",
+"titleNone": "بدون لقب",
+"titlePick": "اختر لقبك",
+"titlePick_f": "اختاري لقبك",
+"titleLocked": "ينقصك {k} ⭐ لفتح هذا اللقب"
+}
+};
+Object.assign(T.fr, TXT2.fr); Object.assign(T.ar, TXT2.ar);
+T.fr.chatLocked = "Pour discuter, il faut que chacun ait écrit une étoile à l'autre. Rends-lui son étoile ✨";
+T.ar.chatLocked = "للدردشة، يجب أن يكتب كل واحد منكما نجمة للآخر. ردّ له نجمته ✨";
+Object.assign(T.fr, {
+  mystery: "Étoile mystère", mysteryBtn: "✨ Envoyer une étoile mystère", mysteryTitle: "✨ Étoile mystère",
+  mysteryInfo: "Ton prénom restera secret, même après minuit. Tu as droit à une seule étoile mystère, et elle coûte 5 ⭐ de ta collection (un objet peut se re-verrouiller).",
+  mysteryRule: "Le filtre anti-insultes s'applique, et ton ami peut la supprimer.",
+  mysterySend: "Envoyer en mystère (−5 ⭐)", mysteryUsed: "Tu as déjà utilisé ton étoile mystère.",
+  mysteryNeed: "Il te faut 5 ⭐ pour envoyer une étoile mystère (tu en as {p}).", mysterySent: "Ton étoile mystère brille dans le ciel de {n} ✨",
+  mysterySealed: "Une étoile mystère… Personne ne saura qui l'a écrite. Elle s'ouvrira le 31 décembre à minuit.",
+  mysteryOpened: "Une étoile mystère : son auteur restera un secret 🤫",
+});
+Object.assign(T.ar, {
+  mystery: "نجمة غامضة", mysteryBtn: "✨ أرسل نجمة غامضة", mysteryTitle: "✨ نجمة غامضة",
+  mysteryInfo: "سيبقى اسمك سراً حتى بعد منتصف الليل. لديك نجمة غامضة واحدة فقط، وتكلّف 5 ⭐ من مجموعتك (قد يُقفل أحد الأغراض من جديد).",
+  mysteryRule: "مرشّح الكلمات المسيئة يعمل، ويمكن لصديقك حذفها.",
+  mysterySend: "أرسلها سراً (−5 ⭐)", mysteryUsed: "لقد استعملت نجمتك الغامضة من قبل.",
+  mysteryNeed: "تحتاج إلى 5 ⭐ لإرسال نجمة غامضة (لديك {p}).", mysterySent: "نجمتك الغامضة تلمع في سماء {n} ✨",
+  mysterySealed: "نجمة غامضة… لن يعرف أحد من كتبها. ستُفتح ليلة رأس السنة عند منتصف الليل.",
+  mysteryOpened: "نجمة غامضة: سيبقى كاتبها سراً 🤫",
+});
+T.fr.chatEmpty = "Pas encore de discussion. Quand un ami et toi vous êtes écrit une étoile chacun, appuie sur 💬 à côté de son nom.";
+T.ar.chatEmpty = "لا توجد محادثات بعد. عندما يكتب كل واحد منكما نجمة للآخر، اضغط على 💬 بجانب اسم صديقك.";
+T.fr.nextReward = "Prochaine récompense : {item} à {n} ⭐";
+T.fr.chatHint = "💬 La discussion s'ouvre quand vous vous êtes écrit une étoile chacun.";
+T.ar.chatHint = "💬 تُفتح الدردشة عندما يكتب كل واحد منكما نجمة للآخر.";
+const USER_F = new Set(["typeMsg", "needSky", "msgFiltered", "blockConfirm", "tooFast", "safetyNote", "titlePick"]);   // accord avec l'utilisateur (arabe)
 const KINDS = { wish: "✨", doua: "🤲", memory: "📸", thanks: "💛" };
 const COLORS = { gold: "#f6c453", silver: "#dfe6f5", rose: "#f39ac0", turquoise: "#46d1c9", mint: "#9be7a5" };
 const MAX_NAME = 24, MAX_TEXT = 400;
@@ -561,7 +722,12 @@ function parseSkyId(raw) {
 const withTimeout = (p, ms = 20000) => Promise.race([p, new Promise((_, r) => setTimeout(() => r(Object.assign(new Error("timeout"), { code: "timeout" })), ms))]);
 const errMsg = (e) => t("errGeneric") + (e && (e.code || e.message) ? " (" + t("errCode", { c: e.code || e.message }) + ")" : "");
 let lang = ls.get("nujoum_lang", null) || ((navigator.language || "").toLowerCase().startsWith("ar") ? "ar" : "fr");
-const t = (k, v = {}) => (T[lang][k] ?? T.fr[k] ?? k).replace(/\{(\w+)\}/g, (_, x) => v[x] ?? "");
+const t = (k, v = {}) => {
+  if (lang === "ar" && USER_F.has(k) && T.ar[k + "_f"] && (() => { try { return parseAv(myAv()).g === 1; } catch { return false; } })()) k = k + "_f";
+  let out = (T[lang][k] ?? T.fr[k] ?? k).replace(/\{(\w+)\}/g, (_, x) => v[x] ?? "");
+  if (lang === "fr" && v.n && /^[aeiouyâàéèêëîïôöûüh]/i.test(String(v.n))) out = out.replace(/\bde (?=[aeiouyâàéèêëîïôöûüh])/gi, "d'");   // « le ciel d'Amina »
+  return out;
+};
 const $ = (s) => document.querySelector(s);
 function h(tag, props, ...kids) {
   const el = document.createElement(tag);
@@ -594,12 +760,28 @@ function seeded(str) {
 }
 const cleanName = (s) => String(s || "").replace(/[\u200e\u200f\u202a-\u202e\u2066-\u2069]/g, "").replace(/\s+/g, " ").trim().slice(0, MAX_NAME);
 const validId = (s) => (/^[a-z0-9]{6}$/.test(s || "") ? s : null);
+const pairId = (a, b) => (a < b ? a + "_" + b : b + "_" + a);
+// Liens, réseaux sociaux, adresses e-mail, @pseudos et numéros de téléphone : interdits dans le chat (sécurité des enfants)
+const NUMW = { zero: 0, "zéro": 0, deux: 2, trois: 3, quatre: 4, cinq: 5, six: 6, sept: 7, huit: 8, neuf: 9,
+  sifr: 0, wahed: 1, jouj: 2, zouj: 2, tlata: 3, reb3a: 4, khamsa: 5, stta: 6, sb3a: 7, tmnya: 8, ts3od: 9,
+  "صفر": 0, "واحد": 1, "جوج": 2, "اثنان": 2, "ثلاثة": 3, "تلاتة": 3, "أربعة": 4, "ربعة": 4, "خمسة": 5, "ستة": 6, "سبعة": 7, "ثمانية": 8, "تمنية": 8, "تسعة": 9 };
+function hasContact(text) {
+  const t = String(text).normalize("NFKC").toLowerCase()
+    .replace(/[٠-٩]/g, (c) => c.charCodeAt(0) - 0x660).replace(/[۰-۹]/g, (c) => c.charCodeAt(0) - 0x6f0);
+  const j = t.replace(/\s*(\.|·|。|\(\.\)|\[\.\]|\bdot\b|\bpoint\b|نقطة)\s*/g, ".");
+  if (/(https?:|www\.|\b[a-z0-9-]+\.(com|ma|fr|net|org|io|me|ly|gg|app|link|tk|xyz|co|be)\b|wa\.me|t\.me)/.test(j)) return true;
+  if (/(^|[^a-z])(sc|ig|tt)\s*[:=]/.test(t)) return true;
+  if (/(snap|insta|tik ?tok|telegram|whats?app|wtsp|wsp|discord|facebook|\bfb\b|messenger|سناب|انستا|إنستا|تيك ?توك|واتساب|واتس|تيليجرام|تلغرام|فيسبوك)/.test(t)) return true;
+  if (/[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}/.test(j) || /(^|[\s:(])@[\p{L}\p{N}._]{3,}/u.test(t)) return true;
+  const w = t.replace(/(^|\D)(19|20)\d\d(?!\d)/g, "$1 ").split(/[^\p{L}\p{N}]+/u).map((x) => (x in NUMW ? String(NUMW[x]) : x)).join(" ");
+  return /\d{9,}/.test(w.replace(/(\d)[^\p{L}\d]+(?=\d)/gu, "$1"));
+}
 
 /* Filtre de mots (simple garde-fou, la propriétaire peut aussi supprimer) */
 const BAD_EXACT = new Set(["pute","putain","ntm","fdp","pd","con","conne","idiot","idiote","debile","abruti","abrutie","zebi","zeb","tbon","9a7ba","qahba","kahba","zamel","zemel",
   "7mar","hmar","7mara","hmara","kelb","kalb","khra","khara","zbel","mskhot","msakhet","bghel","9lil","mkalekh",
-  "قحبة","زامل","شرموطة","زب","طبون","حمار","حمارة","كلب","كلبة","خرا","زبل","مسخوط","بغل","غبي","غبية","حيوان"]);
-const BAD_PREFIX = ["connar","conass","conas","salop","encul","nique","niqu","batar","enfoir","debil","9a7b","qa7b","zaml","zeml","شرموط","قحب"];
+  "قحبة","زامل","شرموطة","زب","طبون","حمار","حمارة","كلب","كلبة","خرا","زبل","مسخوط","بغل","بغلة","غبي","غبية","حيوان","حيوانة","ftg","tg","ta gueule"]);
+const BAD_PREFIX = ["connar","conass","conas","salope","salopard","salaud","encul","nique","niqu","batar","enfoir","debil","9a7b","qa7b","zaml","zeml","شرموط","قحب"];
 const LEET = { "0": "o", "1": "i", "3": "e", "4": "a", "@": "a", "$": "s", "5": "s", "€": "e" };
 function isRude(text) {
   const norm = String(text).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[\u064B-\u0652\u0640]/g, "");
@@ -609,7 +791,8 @@ function isRude(text) {
   return words.some((w) => {
     const leet = w.replace(/[0134@$5€]/g, (c) => LEET[c]);
     return [w, squeeze(w), leet, squeeze(leet)].some(bad);
-  }) || BAD_EXACT.has(norm.replace(/[^\p{L}]/gu, ""));                    // c o n n a r d
+  }) || bad(norm.replace(/[^\p{L}]/gu, "")) || /ta\s*gueule|ferme\s*ta\s*gueule/.test(norm)           // c o n n a r d
+    || (/^(\p{L}\s+){2,}\p{L}$/u.test(norm.trim()) && bad(norm.replace(/\s+/g, "")));
 }
 
 /* ---------- Données : Firebase (en ligne) ou aperçu local ---------- */
@@ -636,6 +819,9 @@ async function makeFirebase(cfg) {
   const need = () => { const u = user(); if (!u) throw Object.assign(new Error("unauth"), { code: "unauth" }); return u.uid; };
   const d = (...p) => fs.doc(db, ...p);
   const skyData = (id, x) => ({ id, ...x, lastSeen: x.lastSeen?.toMillis?.() || 0 });
+  const ms = (v) => v?.toMillis?.() || 0;
+  const chatData = (id, x) => ({ id, members: x.members || [], skies: x.skies || {}, last: x.last || {}, lastAt: ms(x.lastAt),
+    seen: Object.fromEntries(Object.entries(x.seen || {}).map(([k, v]) => [k, ms(v)])), blockedBy: x.blockedBy || [] });
   const api = {
     mode: "live",
     get uid() { return user()?.uid || null; },
@@ -654,7 +840,7 @@ async function makeFirebase(cfg) {
       const me = { uid, email: api.email(), sky: null };
       if (a.exists()) {
         const sk = await api.getSky(a.data().sky).catch(() => null);
-        if (sk && sk.ownerUid === uid) me.sky = { id: sk.id, name: sk.name, avatar: sk.avatar, theme: sk.theme };
+        if (sk && sk.ownerUid === uid) me.sky = { id: sk.id, name: sk.name, avatar: sk.avatar, theme: sk.theme, title: sk.title || "" };
       }
       return me;
     },
@@ -702,11 +888,64 @@ async function makeFirebase(cfg) {
     async counts(skyId) {
       const n = async (q) => { try { return (await fs.getCountFromServer(q)).data().count; } catch { return 0; } };
       const uid = user()?.uid;
-      const [r, g] = await Promise.all([skyId ? n(fs.collection(db, "skies", skyId, "stars")) : 0, uid ? n(fs.collection(db, "users", uid, "given")) : 0]);
-      return { r, g };
+      const [r, g, an] = await Promise.all([skyId ? n(fs.collection(db, "skies", skyId, "stars")) : 0, uid ? n(fs.collection(db, "users", uid, "given")) : 0,
+        uid ? fs.getDoc(d("users", uid, "private", "anon")).then((x) => x.exists()).catch(() => false) : false]);
+      return { r, g, spent: an ? ANON_COST : 0, anonUsed: an };
     },
     async updateSky(id, patch) { await fs.updateDoc(d("skies", id), patch); },
+    async anonUsed() { const uid = user()?.uid; if (!uid) return false; return (await fs.getDoc(d("users", uid, "private", "anon")).catch(() => null))?.exists() || false; },
+    async saveAnon(id, m) {
+      const uid = need(), ts = fs.serverTimestamp(), b = fs.writeBatch(db);
+      const sref = fs.doc(fs.collection(db, "skies", id, "stars")), aid = sref.id;   // identifiant au hasard : l'auteur reste introuvable
+      b.set(sref, { from: "?", kind: m.kind, color: m.color, anon: true, createdAt: ts });
+      b.set(d("skies", id, "messages", aid), { from: "?", kind: m.kind, text: m.text, anon: true, createdAt: ts });
+      b.set(d("users", uid, "private", "anon"), { sky: id, aid, createdAt: ts });
+      await withTimeout(b.commit(), 45000);
+    },
     async skyOf(uid) { const a = await withTimeout(fs.getDoc(d("accounts", uid)), 15000); return a.exists() ? a.data().sky : null; },
+    /* --- Chat --- */
+    watchChats(cb) {
+      const uid = user()?.uid; if (!uid) return () => {};
+      const q = fs.query(fs.collection(db, "chats"), fs.where("members", "array-contains", uid), fs.limit(60));
+      return fs.onSnapshot(q, (snap) => cb(snap.docs.map((x) => chatData(x.id, x.data({ serverTimestamps: "estimate" })))), (e) => { console.error(e); cb(null); });
+    },
+    async openChat(other) {
+      const uid = need(), cid = pairId(uid, other), ref = d("chats", cid);
+      const ex = await withTimeout(fs.getDoc(ref), 15000).catch((e) => { if (e.code === "permission-denied") return null; throw e; });
+      if (ex?.exists()) return cid;
+      const [sa, sb] = await Promise.all([api.skyOf(uid), api.skyOf(other)]);
+      if (!sa) throw Object.assign(new Error("nosky"), { code: "nosky" });
+      if (!sb) throw Object.assign(new Error("locked"), { code: "locked" });
+      const m = [uid, other].sort(), ts = fs.serverTimestamp();
+      try {
+        await withTimeout(fs.setDoc(ref, { members: m, skies: { [uid]: sa, [other]: sb }, createdAt: ts, lastAt: ts, lastBy: {}, last: { from: "", text: "" }, seen: {}, blockedBy: [] }), 20000);
+      } catch (e) {
+        if (e.code === "permission-denied") {
+          const again = await fs.getDoc(ref).catch(() => null);           // l'ami l'a peut-être créée au même moment
+          if (again?.exists()) return cid;
+          throw Object.assign(new Error("locked"), { code: "locked" });
+        }
+        throw e;
+      }
+      return cid;
+    },
+    watchMsgs(cid, cb) {
+      const q = fs.query(fs.collection(db, "chats", cid, "msgs"), fs.orderBy("at", "desc"), fs.limit(80));
+      return fs.onSnapshot(q, (snap) => cb(snap.docs.map((x) => { const v = x.data({ serverTimestamps: "estimate" }); return { id: x.id, from: v.from, text: v.text, at: v.at?.toMillis?.() || Date.now(), pending: x.metadata.hasPendingWrites }; }).reverse()),
+        (e) => { console.error(e); cb(null); });
+    },
+    async sendMsg(cid, text) {
+      const uid = need(), ts = fs.serverTimestamp(), b = fs.writeBatch(db);
+      const mref = fs.doc(fs.collection(db, "chats", cid, "msgs"));
+      b.set(mref, { from: uid, text, at: ts });
+      b.update(d("chats", cid), { lastAt: ts, ["lastBy." + uid]: ts, last: { from: uid, text: Array.from(text).slice(0, 100).join(""), id: mref.id }, ["seen." + uid]: ts });
+      return b.commit();
+    },
+    async markSeen(cid) { const uid = user()?.uid; if (!uid) return; await fs.updateDoc(d("chats", cid), { ["seen." + uid]: fs.serverTimestamp() }).catch(() => {}); },
+    async setBlocked(cid, on) {
+      const uid = need();
+      await fs.updateDoc(d("chats", cid), { blockedBy: on ? fs.arrayUnion(uid) : fs.arrayRemove(uid) });
+    },
     async deleteAccount() {
       const uid = need();
       const a = await withTimeout(fs.getDoc(d("accounts", uid)), 20000);
@@ -718,6 +957,18 @@ async function makeFirebase(cfg) {
         if (Date.now() < REVEAL) { b.delete(d("skies", g.id, "stars", uid)); b.delete(d("skies", g.id, "messages", uid)); }
         b.delete(g.ref);
         await b.commit().catch(() => fs.deleteDoc(g.ref).catch(() => {}));
+      }
+      // 1a) mon étoile mystère (si avant minuit)
+      const an = await fs.getDoc(d("users", uid, "private", "anon")).catch(() => null);
+      if (an?.exists() && Date.now() < REVEAL) {
+        const { sky: asky, aid } = an.data(), b = fs.writeBatch(db);
+        b.delete(d("skies", asky, "stars", aid)); b.delete(d("skies", asky, "messages", aid)); await b.commit().catch(() => {});
+      }
+      // 1b) mes messages dans le chat
+      const myChats = await fs.getDocs(fs.query(fs.collection(db, "chats"), fs.where("members", "array-contains", uid))).catch(() => ({ docs: [] }));
+      for (const c of myChats.docs) {
+        const mm = await fs.getDocs(fs.query(fs.collection(db, "chats", c.id, "msgs"), fs.where("from", "==", uid))).catch(() => ({ docs: [] }));
+        for (let i = 0; i < mm.docs.length; i += 300) { const b = fs.writeBatch(db); mm.docs.slice(i, i + 300).forEach((x) => b.delete(x.ref)); await b.commit().catch(() => {}); }
       }
       // 2) mon ciel, ses étoiles et ses messages, puis le compte
       if (sky) {
@@ -781,7 +1032,7 @@ function makeDemo() {
     async loadAccount() {
       if (!uid) return null;
       const a = db.accounts[uid] || {}, sk = a.sky && db.skies[a.sky];
-      return { uid, email: a.email || "", sky: sk ? { id: a.sky, name: sk.name, avatar: sk.avatar, theme: sk.theme } : null };
+      return { uid, email: a.email || "", sky: sk ? { id: a.sky, name: sk.name, avatar: sk.avatar, theme: sk.theme, title: sk.title || "" } : null };
     },
     async createSky(name, avatar) {
       need();
@@ -801,7 +1052,7 @@ function makeDemo() {
       });
       ls.set("nujoum_example", id); save(); return id;
     },
-    async getSky(id) { const s = db.skies[id]; return s ? { id, name: s.name, ownerUid: s.ownerUid, avatar: s.avatar, theme: s.theme, lastSeen: s.lastSeen || 0 } : null; },
+    async getSky(id) { const s = db.skies[id]; return s ? { id, name: s.name, ownerUid: s.ownerUid, avatar: s.avatar, theme: s.theme, title: s.title || "", lastSeen: s.lastSeen || 0 } : null; },
     async givenIds() { return uid ? Object.keys(db.given[uid] || {}) : []; },
     async stars(id) { const s = db.skies[id]; return s ? Object.entries(s.stars).map(([u, v]) => ({ uid: u, ...v })) : []; },
     async heartbeat(id) { if (db.skies[id]) { db.skies[id].lastSeen = Date.now(); ls.set(KEY, db); } },
@@ -823,13 +1074,54 @@ function makeDemo() {
       (db.given[uid] = db.given[uid] || {})[id] = at;
       save();
     },
-    async counts(skyId) { return { r: skyId && db.skies[skyId] ? Object.keys(db.skies[skyId].stars).length : 0, g: uid ? Object.keys(db.given[uid] || {}).length : 0 }; },
+    async counts(skyId) {
+      const an = !!(uid && db.anon?.[uid]);
+      return { r: skyId && db.skies[skyId] ? Object.keys(db.skies[skyId].stars).length : 0, g: uid ? Object.keys(db.given[uid] || {}).length : 0, spent: an ? ANON_COST : 0, anonUsed: an };
+    },
+    async anonUsed() { return !!(uid && db.anon?.[uid]); },
+    async saveAnon(id, m) {
+      need(); db.anon = db.anon || {};
+      const s = db.skies[id];
+      if (!s || s.ownerUid === uid || db.anon[uid] || api.now() >= REVEAL) throw Object.assign(new Error("denied"), { code: "permission-denied" });
+      const aid = "a" + rid(19), at = Date.now();
+      s.stars[aid] = { from: "?", kind: m.kind, color: m.color, anon: true, createdAt: at };
+      s.messages[aid] = { from: "?", kind: m.kind, text: m.text, anon: true, createdAt: at };
+      db.anon[uid] = { sky: id, aid }; save();
+    },
     async updateSky(id, patch) { Object.assign(db.skies[id], patch); save(); },
     async skyOf(u) { return db.accounts[u]?.sky || null; },
+    /* --- Chat (essai) --- */
+    watchChats(cb) {
+      if (!uid) return () => {};
+      const me = uid, f = () => cb(Object.entries(db.chats || {}).filter(([, c]) => c.members.includes(me)).map(([id, c]) => ({ id, ...c, msgs: undefined })));
+      subs.add(f); f(); return () => subs.delete(f);
+    },
+    async openChat(other) {
+      need(); db.chats = db.chats || {};
+      const cid = pairId(uid, other); if (db.chats[cid]) return cid;
+      const sa = db.accounts[uid]?.sky, sb = db.accounts[other]?.sky;
+      if (!sa || !db.skies[sa]) throw Object.assign(new Error("nosky"), { code: "nosky" });
+      const friendsOk = sb && db.skies[sb] && db.skies[sa].stars[other] && db.skies[sb].stars[uid];
+      if (!friendsOk) throw Object.assign(new Error("locked"), { code: "locked" });
+      db.chats[cid] = { members: [uid, other].sort(), skies: { [uid]: sa, [other]: sb }, lastAt: Date.now(), last: { from: "", text: "" }, seen: {}, blockedBy: [], msgs: [] };
+      save(); return cid;
+    },
+    watchMsgs(cid, cb) { const f = () => cb((db.chats?.[cid]?.msgs || []).slice(-80)); subs.add(f); f(); return () => subs.delete(f); },
+    async sendMsg(cid, text) {
+      need(); const c = db.chats[cid];
+      if (!c) throw Object.assign(new Error("locked"), { code: "locked" });
+      if (c.blockedBy.length) throw Object.assign(new Error("blocked"), { code: "blocked" });
+      if (Date.now() - (c.lastBy?.[uid] || 0) < 1000) throw Object.assign(new Error("fast"), { code: "fast" });
+      const at = Date.now(), id = "m" + rid(8); c.msgs.push({ id, from: uid, text, at }); c.lastAt = at; (c.lastBy = c.lastBy || {})[uid] = at; c.last = { from: uid, text: Array.from(text).slice(0, 100).join(""), id }; c.seen[uid] = at; save();
+    },
+    async markSeen(cid) { if (uid && db.chats?.[cid]) { db.chats[cid].seen[uid] = Date.now(); save(); } },
+    async setBlocked(cid, on) { need(); const c = db.chats[cid]; c.blockedBy = on ? [...new Set([...c.blockedBy, uid])] : c.blockedBy.filter((x) => x !== uid); save(); },
     async deleteAccount() {
       need();
       Object.keys(db.given[uid] || {}).forEach((id) => { const s = db.skies[id]; if (s) { delete s.stars[uid]; delete s.messages[uid]; } });
+      Object.values(db.chats || {}).forEach((c) => { if (c.members.includes(uid)) c.msgs = c.msgs.filter((m) => m.from !== uid); });
       delete db.given[uid];
+      const an = db.anon?.[uid]; if (an && db.skies[an.sky]) { delete db.skies[an.sky].stars[an.aid]; delete db.skies[an.sky].messages[an.aid]; }
       const sky = db.accounts[uid]?.sky; if (sky) delete db.skies[sky];
       delete db.accounts[uid]; save(); setUser(null);
     },
@@ -857,26 +1149,30 @@ const SKINS = ["#f7d7c1", "#efc19e", "#dba476", "#c08453", "#97603a", "#6a4127"]
 const HAIRC = ["#1d1410", "#3b2417", "#6b4226", "#a8682e", "#d9b26b", "#b4462d"];
 const HIJABC = ["#2f3e73", "#c94f6d", "#e9e3d6", "#2c7a6b", "#1d1d24", "#b88a3a", "#8e6cc9", "#7fb7d9"];
 const EYEC = ["#3b2314", "#6b3f1f", "#8a6a2f", "#4f7a3a", "#3f6fa8", "#6f7a86"];
-const OUTC = ["#4c7de0", "#e0567a", "#d94040", "#2f9e6e", "#7b52c9", "#f2b632", "#2b2d42", "#eceff4"];
+const OUTC = ["#4c7de0", "#e0567a", "#d94040", "#2f9e6e", "#7b52c9", "#f2b632", "#2b2d42", "#eceff4", "#ff8a3d", "#5cc3e8", "#f2a7c3"];
 // need = points (étoiles reçues + étoiles envoyées). Sans need : gratuit.
 const CAT = {
   g: [{ k: "boy", fr: "Garçon", ar: "ولد" }, { k: "girl", fr: "Fille", ar: "بنت" }],
   hair: [
-    { k: "short", fr: "Courts", ar: "قصير" }, { k: "fade", fr: "Dégradé", ar: "متدرّج" }, { k: "curly", fr: "Bouclés", ar: "مجعد" },
+    { k: "short", fr: "Courts", ar: "قصير" }, { k: "fade", fr: "Dégradé", ar: "متدرّج" }, { k: "curly", fr: "Bouclés", ar: "مجعّد" },
     { k: "swept", fr: "Mèche", ar: "خصلة" }, { k: "long", fr: "Longs", ar: "طويل" }, { k: "pony", fr: "Queue de cheval", ar: "ذيل حصان" },
-    { k: "bun", fr: "Chignon", ar: "شينيون" }, { k: "braids", fr: "Tresses", ar: "ضفائر" }, { k: "bob", fr: "Carré", ar: "كاريه" },
+    { k: "bun", fr: "Chignon", ar: "كعكة" }, { k: "braids", fr: "Tresses", ar: "ضفائر" }, { k: "bob", fr: "Carré", ar: "كاريه" },
     { k: "hijab", fr: "Hijab", ar: "حجاب" },
+    { k: "curtains", fr: "Raie au milieu", ar: "مفروق من الوسط" }, { k: "spacebuns", fr: "Deux chignons", ar: "كعكتان" },
   ],
   eyes: [
     { k: "round", fr: "Ronds", ar: "مستديرة" }, { k: "soft", fr: "Doux", ar: "هادئة" }, { k: "happy", fr: "Joyeux", ar: "سعيدة" },
     { k: "wink", fr: "Clin d'œil", ar: "غمزة" }, { k: "stars", fr: "Yeux étoilés", ar: "عيون نجمية", need: 9 },
+    { k: "shine", fr: "Yeux brillants", ar: "عيون لامعة" },
   ],
-  mouth: [{ k: "smile", fr: "Sourire", ar: "ابتسامة" }, { k: "grin", fr: "Grand sourire", ar: "ضحكة" }, { k: "tongue", fr: "Langue tirée", ar: "لسان ظاهر" }],
+  mouth: [{ k: "smile", fr: "Sourire", ar: "ابتسامة" }, { k: "grin", fr: "Grand sourire", ar: "ابتسامة عريضة" }, { k: "tongue", fr: "Langue tirée", ar: "لسان ظاهر" },
+    { k: "smirk", fr: "Sourire en coin", ar: "ابتسامة جانبية" }],
   outfit: [
     { k: "tshirt", fr: "T-shirt", ar: "تيشيرت" }, { k: "hoodie", fr: "Sweat à capuche", ar: "هودي" }, { k: "track", fr: "Survêtement", ar: "بدلة رياضية" },
     { k: "shirt", fr: "Chemise", ar: "قميص" }, { k: "sweater", fr: "Pull", ar: "كنزة" },
     { k: "djellaba", fr: "Djellaba", ar: "جلابة", need: 5 }, { k: "jersey", fr: "Maillot rouge et vert", ar: "قميص أحمر وأخضر", need: 7 },
     { k: "festive", fr: "Caftan", frB: "Jabador", ar: "قفطان", arB: "جابادور", need: 12 },
+    { k: "teddy", fr: "Veste teddy", ar: "سترة جامعية", need: 14 }, { k: "puffer", fr: "Doudoune", ar: "سترة منفوخة", need: 18 },
   ],
   acc: [
     { k: "none", fr: "Rien", ar: "بدون" }, { k: "glasses", fr: "Lunettes", ar: "نظارات", need: 1 }, { k: "scarf", fr: "Écharpe", ar: "وشاح", need: 2 },
@@ -884,9 +1180,11 @@ const CAT = {
     { k: "headphones", fr: "Casque audio", ar: "سماعات", need: 6 }, { k: "sunglasses", fr: "Lunettes de soleil", ar: "نظارات شمسية", need: 8 },
     { k: "fez", fr: "Tarbouch", ar: "طربوش", need: 10 }, { k: "crown", fr: "Couronne de lune", ar: "تاج الهلال", need: 15 },
     { k: "wings", fr: "Ailes d'étoiles", ar: "أجنحة النجوم", need: 20 },
+    { k: "orbit", fr: "Anneau d'étoiles", ar: "حلقة النجوم", need: 25 }, { k: "lantern", fr: "Lanterne magique", ar: "فانوس سحري", need: 30 },
+    { k: "buddy", fr: "Étoile compagnon", ar: "نجمة رفيقة", need: 40 }, { k: "aura", fr: "Aura de légende", ar: "هالة الأسطورة", need: 50 },
   ],
   theme: [
-    { k: "night", fr: "Nuit de la médina", ar: "ليلة المدينة" }, { k: "aurora", fr: "Aurore", ar: "الفجر", need: 5 },
+    { k: "night", fr: "Nuit de la médina", ar: "ليلة المدينة القديمة" }, { k: "aurora", fr: "Aurore", ar: "الفجر", need: 5 },
     { k: "desert", fr: "Merzouga", ar: "مرزوكة", need: 8 }, { k: "ocean", fr: "Essaouira", ar: "الصويرة", need: 12 },
     { k: "lanterns", fr: "Nuit des lanternes", ar: "ليلة الفوانيس", need: 18 },
   ],
@@ -894,12 +1192,12 @@ const CAT = {
 const BADGES = [
   { k: "g1", e: "🌟", fr: "Première étoile envoyée", ar: "أول نجمة أرسلتها", ok: (s) => s.g >= 1 },
   { k: "r1", e: "✨", fr: "Première étoile reçue", ar: "أول نجمة وصلتك", ok: (s) => s.r >= 1 },
-  { k: "g3", e: "💛", fr: "Cœur d'or · 3 envoyées", ar: "قلب من ذهب · 3 مُرسَلة", ok: (s) => s.g >= 3 },
-  { k: "r5", e: "🌌", fr: "Constellation · 5 reçues", ar: "كوكبة · 5 مُستلَمة", ok: (s) => s.r >= 5 },
-  { k: "g6", e: "☄️", fr: "Étoile filante · 6 envoyées", ar: "شهاب · 6 مُرسَلة", ok: (s) => s.g >= 6 },
-  { k: "r12", e: "🪐", fr: "Galaxie · 12 reçues", ar: "مجرة · 12 مُستلَمة", ok: (s) => s.r >= 12 },
-  { k: "g12", e: "🤝", fr: "Cœur de la classe · 12 envoyées", ar: "قلب القسم · 12 مُرسَلة", ok: (s) => s.g >= 12 },
-  { k: "leg", e: "🌙", fr: "Légende du ciel · 20 reçues + 10 envoyées", ar: "أسطورة السماء · 20 + 10", ok: (s) => s.r >= 20 && s.g >= 10 },
+  { k: "g3", e: "💛", fr: "Cœur d'or · 3 envoyées", ar: "قلب من ذهب · 3 نجوم مُرسَلة", ok: (s) => s.g >= 3 },
+  { k: "r5", e: "🌌", fr: "Constellation · 5 reçues", ar: "كوكبة · 5 نجوم مُستلَمة", ok: (s) => s.r >= 5 },
+  { k: "g6", e: "☄️", fr: "Étoile filante · 6 envoyées", ar: "شهاب · 6 نجوم مُرسَلة", ok: (s) => s.g >= 6 },
+  { k: "r12", e: "🪐", fr: "Galaxie · 12 reçues", ar: "مجرّة · 12 نجمة مُستلَمة", ok: (s) => s.r >= 12 },
+  { k: "g12", e: "🤝", fr: "Cœur de la classe · 12 envoyées", ar: "قلب القسم · 12 نجمة مُرسَلة", ok: (s) => s.g >= 12 },
+  { k: "leg", e: "🌙", fr: "Légende du ciel · 20 reçues + 10 envoyées", ar: "أسطورة السماء · 20 مُستلَمة + 10 مُرسَلة", ok: (s) => s.r >= 20 && s.g >= 10 },
 ];
 const itemName = (it, boy) => (lang === "ar" ? (boy && it.arB) || it.ar : (boy && it.frB) || it.fr);
 // Code avatar : genre.peau.cheveux.couleurCheveux.yeux.couleurYeux.bouche.tenue.couleurTenue.accessoire
@@ -913,7 +1211,7 @@ function parseAv(code) {
   return o;
 }
 const avCode = (o) => AV_KEYS.map((k) => o[k] | 0).join(".");
-const GIRL_HAIR = ["long", "pony", "bun", "braids", "bob", "hijab"], BOY_HAIR = ["short", "fade", "curly", "swept"];
+const GIRL_HAIR = ["long", "pony", "bun", "braids", "bob", "hijab", "spacebuns"], BOY_HAIR = ["short", "fade", "curly", "swept", "curtains"];
 function withGender(o, g) {                     // fille/garçon : coiffure et tenue cohérentes
   const n = { ...o, g }, hk = CAT.hair[o.hair].k;
   if (g === 0 && GIRL_HAIR.includes(hk)) { n.hair = 0; n.hc = Math.min(o.hc, HAIRC.length - 1); if (o.oc === 1) n.oc = 0; }
@@ -925,93 +1223,240 @@ const mix = (hex, to, a) => {
   const n = (x) => parseInt(hex.slice(x, x + 2), 16), m = to === "w" ? 255 : 0;
   return "#" + [1, 3, 5].map((x) => Math.round(n(x) + (m - n(x)) * a).toString(16).padStart(2, "0")).join("");
 };
+// Petits outils de dessin : étoile à 5 branches, éclat à 4 branches, symétrie gauche/droite
+const avR = (v) => Math.round(v * 10) / 10;
+const avStar = (x, y, r, ri = 0.46) => { let d = ""; for (let i = 0; i < 10; i++) { const t = Math.PI / 5 * i - Math.PI / 2, q = i % 2 ? r * ri : r; d += (i ? "L" : "M") + avR(x + q * Math.cos(t)) + " " + avR(y + q * Math.sin(t)); } return d + "Z"; };
+const avSpk = (x, y, r) => `M${x} ${avR(y - r)}Q${x} ${y} ${avR(x + r)} ${y}Q${x} ${y} ${x} ${avR(y + r)}Q${x} ${y} ${avR(x - r)} ${y}Q${x} ${y} ${x} ${avR(y - r)}Z`;
+const avMir = (s) => s + `<g transform="matrix(-1 0 0 1 100 0)">${s}</g>`;
 let avSeq = 0;
 function avatarSvg(code, cls = "av") {
-  const a = parseAv(code), id = "v" + (++avSeq);
-  const girl = a.g === 1, skin = SKINS[a.skin], hair = CAT.hair[a.hair].k;
-  const hc = hair === "hijab" ? HIJABC[a.hc] : HAIRC[a.hc], ec = EYEC[a.ec], oc = OUTC[a.oc], ocD = mix(oc, "b", 0.22), ocL = mix(oc, "w", 0.25);
+  const a = parseAv(code), id = "v" + (++avSeq), u = (k) => `url(#${id}${k})`;
+  const girl = a.g === 1, skin = SKINS[a.skin], hair = CAT.hair[a.hair].k, hij = hair === "hijab";
+  const hc = hij ? HIJABC[a.hc] : HAIRC[a.hc], ec = EYEC[a.ec];
   const eyes = CAT.eyes[a.eyes].k, mouth = CAT.mouth[a.mouth].k, outfit = CAT.outfit[a.outfit].k, acc = CAT.acc[a.acc].k;
-  const s8 = (x, y, r, f) => `<g transform="translate(${x} ${y}) scale(${r})" fill="${f}"><rect x="-.62" y="-.62" width="1.24" height="1.24"/><rect x="-.62" y="-.62" width="1.24" height="1.24" transform="rotate(45)"/></g>`;
-  const defs = `<defs><radialGradient id="${id}f" cx=".4" cy=".35" r=".75"><stop offset="0" stop-color="${mix(skin, "w", 0.18)}"/><stop offset="1" stop-color="${skin}"/></radialGradient>
-<linearGradient id="${id}b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${oc}"/><stop offset="1" stop-color="${ocD}"/></linearGradient>
-<linearGradient id="${id}h" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${mix(hc, "w", 0.18)}"/><stop offset="1" stop-color="${hc}"/></linearGradient></defs>`;
-  const H = `url(#${id}h)`, B = `url(#${id}b)`;
-  const sh = girl ? "M16 112 C16 92 31 83 50 83 C69 83 84 92 84 112 Z" : "M9 112 C9 89 28 80 50 80 C72 80 91 89 91 112 Z";
-  let back = "", hood = "", body = "", wrap = "", face = "", front = "", top = "";
-  if (acc === "wings") back += `<path d="M42 94 C18 70 2 78 4 98 C10 106 30 102 42 100Z M58 94 C82 70 98 78 96 98 C90 106 70 102 58 100Z" fill="#f6c453" opacity=".8"/>${s8(14, 90, 3, "#fff6d6")}${s8(86, 90, 3, "#fff6d6")}`;
-  if (hair === "long") back += `<path d="M24 48 C21 70 22 86 29 94 L71 94 C78 86 79 70 76 48 C76 29 64 20 50 20 C36 20 24 29 24 48Z" fill="${H}"/>`;
-  if (hair === "bob") back += `<path d="M24 48 C23 62 23 71 28 76 L72 76 C77 71 77 62 76 48 C76 29 64 21 50 21 C36 21 24 29 24 48Z" fill="${H}"/>`;
-  if (hair === "pony") back += `<path d="M70 32 C86 32 90 52 84 68 C80 76 73 72 75 61 C77 50 72 43 67 41Z" fill="${H}"/>`;
-  if (hair === "bun") back += `<circle cx="50" cy="18" r="10" fill="${H}"/>`;
-  if (hair === "braids") back += [28, 72].map((x) => [58, 66, 74, 82].map((y) => `<ellipse cx="${x}" cy="${y}" rx="5" ry="4.6" fill="${H}"/>`).join("") + `<rect x="${x - 2.5}" y="86" width="5" height="3" rx="1.5" fill="#f39ac0"/>`).join("");
-  if (hair === "hijab") back += `<path d="M20 52 C20 26 34 16 50 16 C66 16 80 26 80 52 C80 66 76 74 72 80 L86 93 C70 88 30 88 14 93 L28 80 C24 74 20 66 20 52Z" fill="${H}"/>`;
-  const out = {
-    tshirt: () => `<path d="${sh}" fill="${B}"/><path d="M42 82 Q50 90 58 82" fill="none" stroke="${ocD}" stroke-width="2.5"/>`,
-    hoodie: () => { hood = `<path d="M27 89 C29 70 71 70 73 89Z" fill="${ocD}"/>`; return `<path d="${sh}" fill="${B}"/><path d="M45 85 v13 M55 85 v13" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/><path d="M36 104 h28 v8 h-28z" fill="${ocD}"/>`; },
-    track: () => `<path d="${sh}" fill="${B}"/><path d="M${girl ? 22 : 17} 93 C${girl ? 19 : 14} 99 ${girl ? 18 : 12} 105 ${girl ? 17 : 11} 112 M${girl ? 78 : 83} 93 C${girl ? 81 : 86} 99 ${girl ? 82 : 88} 105 ${girl ? 83 : 89} 112" stroke="#fff" stroke-width="3" fill="none"/><path d="M50 83 V112" stroke="${ocL}" stroke-width="1.5"/><path d="M42 82 L50 89 L58 82" fill="${ocD}"/>`,
-    shirt: () => `<path d="${sh}" fill="${B}"/><path d="M41 81 L50 90 L45 93Z M59 81 L50 90 L55 93Z" fill="#fff"/><g fill="${ocD}">${[96, 102, 108].map((y) => `<circle cx="50" cy="${y}" r="1.3"/>`).join("")}</g>`,
-    sweater: () => `<path d="${sh}" fill="${B}"/><path d="M40 82 Q50 92 60 82" fill="none" stroke="${ocD}" stroke-width="4"/><path d="M${girl ? 18 : 11} 102 l6 -4 6 4 6 -4 6 4 6 -4 6 4 6 -4 6 4 6 -4 6 4 6 -4 6 4 6 -4 6 4" fill="none" stroke="${ocL}" stroke-width="2"/>`,
-    djellaba: () => { hood = `<path d="M32 87 L50 62 L68 87Z" fill="${ocD}"/>`; return `<path d="${sh}" fill="${B}"/><path d="M50 85 V112" stroke="#d8b25a" stroke-width="2.4"/><g fill="#d8b25a">${[91, 97, 103, 109].map((y) => `<circle cx="50" cy="${y}" r="1.4"/>`).join("")}</g>`; },
-    jersey: () => `<path d="${sh}" fill="#c8102e"/><path d="M40 82 Q50 92 60 82" fill="none" stroke="#0a7a3f" stroke-width="3.5"/><text x="50" y="107" text-anchor="middle" font-size="13" font-weight="700" fill="#fff" font-family="sans-serif">10</text>`,
+  const lum = (c) => parseInt(c.slice(1, 3), 16) * 0.3 + parseInt(c.slice(3, 5), 16) * 0.59 + parseInt(c.slice(5, 7), 16) * 0.11;
+  const oc = outfit === "jersey" ? "#c8102e" : OUTC[a.oc], ocD = mix(oc, "b", 0.24), ocL = mix(oc, "w", 0.32), ocO = lum(oc) < 70 ? mix(oc, "w", 0.3) : mix(oc, "b", 0.5);
+  const skD = mix(skin, "b", 0.13), skO = mix(skin, "b", 0.38), hcL = mix(hc, "w", 0.4), hcO = lum(hc) < 70 ? mix(hc, "w", 0.28) : mix(hc, "b", 0.5), H = u("h"), B = u("b");
+  const ln = (c, w = 1) => ` stroke="${c}" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round"`;
+  const P = (d, f, x = "") => `<path d="${d}" fill="${f}"${x}/>`, S = (d, c, w, x = "") => `<path d="${d}" fill="none"${ln(c, w)}${x}/>`;
+  const Hp = (d, w = 0.9, x = "") => P(d, H, ln(hcO, w) + x), hl = (d, w = 1.3) => S(d, hcL, w, op(.7)), gold = "#f6c453", GO = "#b07a1c";
+  const op = (v) => ` opacity="${v}"`, glow = (s, o = 0.7) => `<g filter="${u("g")}" opacity="${o}">${s}</g>`;
+  let defs = `<radialGradient id="${id}f" cx=".4" cy=".36" r=".72"><stop offset="0" stop-color="${mix(skin, "w", 0.16)}"/><stop offset=".7" stop-color="${skin}"/><stop offset="1" stop-color="${skD}"/></radialGradient>`
+    + `<linearGradient id="${id}h" x1="0" y1="0" x2=".3" y2="1"><stop offset="0" stop-color="${mix(hc, "w", 0.2)}"/><stop offset=".5" stop-color="${hc}"/><stop offset="1" stop-color="${mix(hc, "b", 0.28)}"/></linearGradient>`
+    + `<linearGradient id="${id}b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${mix(oc, "w", 0.14)}"/><stop offset="1" stop-color="${ocD}"/></linearGradient>`
+    + `<linearGradient id="${id}s"><stop offset="0" stop-opacity=".28"/><stop offset=".3" stop-opacity="0"/><stop offset=".72" stop-opacity="0"/><stop offset="1" stop-opacity=".3"/></linearGradient>`
+    + `<radialGradient id="${id}i" cx=".5" cy=".72" r=".62"><stop offset="0" stop-color="${mix(ec, "w", 0.5)}"/><stop offset="1" stop-color="${mix(ec, "b", 0.25)}"/></radialGradient>`
+    + `<radialGradient id="${id}k"><stop offset="0" stop-color="#ff7d93" stop-opacity=".8"/><stop offset="1" stop-color="#ff7d93" stop-opacity="0"/></radialGradient>`
+    + `<linearGradient id="${id}y" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff1a8"/><stop offset=".5" stop-color="${gold}"/><stop offset="1" stop-color="#d08a1e"/></linearGradient>`;
+  defs += `<filter id="${id}d" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="1.4" stdDeviation=".9" flood-opacity=".3"/></filter><filter id="${id}g" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="2.4"/></filter>`;
+  /* --- Corps et tenues --- */
+  const N = girl ? 84.5 : 83, Lx = girl ? 17 : 12, sx = girl ? 27 : 24, w = girl ? 4.5 : 5;
+  const sh = `M${Lx} 112C${Lx} ${N + 13} ${Lx + 9} ${N + w} ${50 - 12 - w / 2} ${N + 1.5}C${46 - w} ${N + 0.5} ${50 - w} ${N} 50 ${N}C${50 + w} ${N} ${54 + w} ${N + 0.5} ${62 + w / 2} ${N + 1.5}C${91 - Lx} ${N + w} ${100 - Lx} ${N + 13} ${100 - Lx} 112Z`;
+  const nk = (d) => P(`M41.5 ${N - 0.5}Q50 ${N + d * 2} 58.5 ${N - 0.5}Z`, skD);
+  const seams = S(`M${sx} ${N + 5}C${sx + 2} 98 ${sx + 3} 105 ${sx + 3} 112`, ocO, 1, op(.55));
+  let back = "", hood = "", hairB = "", hairF = "", drape = "", top = "", front = "", fa = "";
+  const knit = (y, c) => { let d = `M${Lx} ${y}`; for (let x = Lx; x < 100 - Lx; x += 5) d += "l2.5 -2.6 2.5 2.6"; return S(d, c, 1.6); };
+  const O = {
+    tshirt: () => avMir(seams) + nk(4) + S(`M41 ${N - 1}Q50 ${N + 9} 59 ${N - 1}`, ocD, 2.6) + glow(P(avStar(50, 101, 7), gold), 0.4) + P(avStar(50, 101, 6.2), u("y"), ln(GO, 0.8)) + P(avSpk(60, 95, 2.4), "#fff"),
+    hoodie: () => {
+      hood = P(`M27 ${N + 5}C25 80 33 75 41 76H59C67 75 75 80 73 ${N + 5}Z`, ocD, ln(ocO, 1)) + S(`M33 ${N}C34 80 38 78 42 78.5M67 ${N}C66 80 62 78 58 78.5`, ocO, 1, op(.6));
+      return avMir(seams) + nk(3.5) + S(`M36 ${N - 3}C38 ${N + 11} 62 ${N + 11} 64 ${N - 3}`, ocD, 4) + S(`M45 ${N + 6}L44 ${N + 18}M55 ${N + 6}L56 ${N + 17}`, "#f4f6fb", 1.4)
+        + `<g fill="#c9cfdc"><rect x="42.9" y="${N + 17}" width="2.2" height="3.4" rx=".8"/><rect x="54.9" y="${N + 16}" width="2.2" height="3.4" rx=".8"/></g>` + P("M32 112L35.5 101Q50 99 64.5 101L68 112Z", ocD, ln(ocO, 0.9));
+    },
+    track: () => avMir(seams + S(`M${Lx + 4} 112C${Lx + 4} 101 ${Lx + 9} 94 ${Lx + 17} 90.5M${Lx + 8} 112C${Lx + 8} 102 ${Lx + 12} 96 ${Lx + 19} 92.5`, "#fff", 1.8))
+      + S(`M50 ${N + 5}V112`, ocO, 1.4, ' stroke-dasharray="1 1"') + P(`M40 ${N - 5}L40.5 ${N + 3}Q50 ${N + 7} 59.5 ${N + 3}L60 ${N - 5}Q50 ${N - 1} 40 ${N - 5}Z`, ocD, ln(ocO, 0.9))
+      + S(`M41 ${N + 1}Q50 ${N + 5} 59 ${N + 1}`, "#fff", 1.2) + `<rect x="48.6" y="${N + 5}" width="2.8" height="6" rx="1.2" fill="#eef1f7"${ln(ocO, 0.6)}/>`,
+    shirt: () => {
+      let pl = ""; for (let y = 92; y < 112; y += 6) pl += `M0 ${y}H100`; for (let x = 16; x < 90; x += 8) pl += `M${x} 80V112`;
+      return S(pl, ocD, 1.6, op(.5)) + S(pl.replace(/(\d+)H/g, (m, y) => +y + 2 + "H"), ocL, 0.6, op(.5)) + avMir(seams)
+        + P(`M40.5 ${N}Q50 ${N + 5} 59.5 ${N}L61 112H39Z`, "#f4f6fb") + nk(3) + S(`M41.5 ${N}Q50 ${N + 6} 58.5 ${N}`, "#d6dbe6", 1.4)
+        + avMir(P(`M41 ${N - 2}L35 ${N + 7}L39.5 ${N + 8}L40 112H38.5`, ocD) + P(`M41 ${N - 2.5}L34.5 ${N + 7.5}L43 ${N + 4.5}Z`, ocL, ln(ocO, 0.8)) + `<circle cx="37.6" cy="${N + 15}" r="1.1" fill="#f4f6fb"/>`);
+    },
+    sweater: () => avMir(seams) + nk(3.5) + S(`M41 ${N - 1}Q50 ${N + 9} 59 ${N - 1}`, ocD, 3.6) + S(`M41 ${N - 1}Q50 ${N + 9} 59 ${N - 1}`, ocL, 3.6, ' stroke-dasharray=".6 1.4" opacity=".6"')
+      + knit(99, ocL) + knit(104, "#fff") + knit(109, ocL) + `<g fill="#fff" opacity=".85">${[22, 34, 46, 58, 70].map((x) => `<circle cx="${x + 4}" cy="94.5" r="1.1"/>`).join("")}</g>`,
+    djellaba: () => {
+      hood = P(`M29 ${N + 4}L50 58L71 ${N + 4}Z`, ocD, ln(ocO, 1)) + S(`M31 ${N + 2}L50 61L69 ${N + 2}`, "#e9c46a", 1.4, ' stroke-dasharray="2 1"');
+      let bt = ""; for (let y = N + 14; y < 112; y += 4.2) bt += `<circle cx="52.6" cy="${avR(y)}" r="1.15"/>`;
+      return avMir(seams) + P(`M42.5 ${N - 0.5}L50 ${N + 11}L57.5 ${N - 0.5}Z`, skD) + S(`M41.5 ${N - 1}L50 ${N + 12}L58.5 ${N - 1}`, "#e9c46a", 2.4)
+        + S(`M41.5 ${N - 1}L50 ${N + 12}L58.5 ${N - 1}`, ocO, 0.8, ' stroke-dasharray="1.2 1.2"') + S(`M50 ${N + 12}V112`, "#e9c46a", 1.8) + `<g fill="#e9c46a">${bt}</g>`
+        + avMir(S(`M${sx + 1} 92C${sx + 3} 99 ${sx + 4} 105 ${sx + 4} 112`, "#e9c46a", 1, ' stroke-dasharray="2 1"'));
+    },
+    jersey: () => avMir(S(`M40 ${N}C30 ${N + 2} ${Lx + 6} 96 ${Lx + 5} 112`, "#0a7a3f", 3.4) + S(`M40.5 ${N + 2.5}C31 ${N + 4.5} ${Lx + 8.5} 97 ${Lx + 8} 112`, "#fff", 0.8))
+      + P(`M42 ${N - 0.5}L50 ${N + 8}L58 ${N - 0.5}Z`, skD) + S(`M41.5 ${N - 1}L50 ${N + 9}L58.5 ${N - 1}`, "#0a7a3f", 2.8) + S(`M43.5 ${N + 1.5}L50 ${N + 8}L56.5 ${N + 1.5}`, "#fff", 0.7)
+      + `<text x="50" y="${hij ? 110.6 : N + 24}" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="${hij ? 10 : 14}" font-weight="800" fill="#fff" stroke="#0a7a3f" stroke-width="1" paint-order="stroke">10</text>`,
     festive: () => girl
-      ? `<path d="${sh}" fill="${B}"/><path d="M42 82 L50 97 L58 82" fill="#f2d27a"/><path d="M50 97 V112" stroke="#f2d27a" stroke-width="2"/><rect x="26" y="101" width="48" height="6" rx="2" fill="#f2c14e"/><g fill="#fff3c4">${[31, 40, 60, 69].map((x) => `<circle cx="${x}" cy="104" r="1.2"/>`).join("")}</g>`
-      : `<path d="${sh}" fill="${B}"/><path d="M41 81 Q50 95 59 81" fill="none" stroke="#f2d27a" stroke-width="2.2"/><path d="M50 88 V112" stroke="#f2d27a" stroke-width="2"/><g fill="#f2d27a">${[93, 99, 105].map((y) => `<circle cx="50" cy="${y}" r="1.3"/>`).join("")}</g>`,
+      ? avMir(seams + `<g fill="#f2c14e">${[[30, 93], [33.5, 97], [36, 92.5]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="1.2"/>`).join("")}</g>`) + nk(5)
+        + S(`M41 ${N - 1}L50 ${N + 13}L59 ${N - 1}`, "#f2c14e", 3.2) + S(`M41 ${N - 1}L50 ${N + 13}L59 ${N - 1}`, "#a8701c", 0.8, ' stroke-dasharray="1 1.2"')
+        + `<g fill="#f2c14e">${[N + 17, N + 21].map((y) => `<circle cx="50" cy="${y}" r="1.3"/>`).join("")}</g>`
+        + P(`M${Lx} 104.5H${100 - Lx}V112H${Lx}Z`, u("y")) + S(`M${Lx} 106.3H${100 - Lx}M${Lx} 110.3H${100 - Lx}`, "#a8701c", 0.7)
+        + P(Array.from({ length: 12 }, (_, i) => `M${23 + i * 5} 108.3l1.8 -1.8 1.8 1.8 -1.8 1.8z`).join(""), "#c0392b") + `<circle cx="50" cy="108.3" r="3.2" fill="#fff3c4"${ln("#a8701c", 0.9)}/>`
+      : avMir(seams + P(`M${Lx} 112C${Lx} 99 ${Lx + 8} 92 40 ${N + 1}L44 112Z`, ocD) + S(`M40 ${N + 1}L44 112`, "#f2c14e", 2) + S(`M37 ${N + 4}L40.5 112`, "#f2c14e", 0.8, ' stroke-dasharray="1.5 1"'))
+        + nk(3) + S(`M41.5 ${N - 0.5}Q50 ${N + 6} 58.5 ${N - 0.5}`, "#f2c14e", 2.4)
+        + S(`M48 ${N + 4}q-2.4 2.5 0 5t0 5 0 5 0 5 0 5M52 ${N + 4}q2.4 2.5 0 5t0 5 0 5 0 5 0 5`, "#f2c14e", 1.1) + `<g fill="#f2c14e">${[N + 7, N + 13, N + 19].map((y) => `<circle cx="50" cy="${y}" r="1.1"/>`).join("")}</g>`,
+    teddy: () => avMir(P(`M${Lx - 2} 112C${Lx - 2} 97 ${Lx + 5} 91 ${sx + 3} 88.5C${sx + 1} 97 ${sx + 3} 105 ${sx + 3} 112Z`, "#f1e8d6", ln("#c9bda4", 0.9)))
+      + nk(4) + S(`M39.5 ${N - 1.5}Q50 ${N + 11} 60.5 ${N - 1.5}`, ocD, 4.4) + S(`M39.5 ${N - 1.5}Q50 ${N + 11} 60.5 ${N - 1.5}`, "#f1e8d6", 0.9)
+      + `<g fill="#f1e8d6"${ln(ocO, 0.6)}>${[N + 11, N + 17, N + 23].map((y) => `<circle cx="50" cy="${y}" r="1.4"/>`).join("")}</g>`
+      + P(avStar(35, 101, 7.4, 0.5), "#fff", ln("#fff", 2.4)) + P(avStar(35, 101, 7.4, 0.5), u("y"), ln(GO, 0.6)),
+    puffer: () => avMir(seams) + [94, 101, 108].map((y) => S(`M${Lx - 2} ${y + 1}Q50 ${y + 4} ${102 - Lx} ${y + 1}`, ocO, 1.3, op(.8)) + S(`M${Lx + 5} ${y - 3}Q50 ${y} ${95 - Lx} ${y - 3}`, "#fff", 1.6, op(.28))).join("")
+      + S(`M50 ${N + 6}V112`, ocO, 1.2) + P(`M38.5 ${N - 6}Q50 ${N - 2} 61.5 ${N - 6}L62 ${N + 3}Q50 ${N + 8} 38 ${N + 3}Z`, B, ln(ocO, 1)) + S(`M40.5 ${N - 2.5}Q50 ${N + 1} 59.5 ${N - 2.5}`, "#fff", 1.2, op(.35)),
   };
-  body = `<clipPath id="${id}c"><path d="${sh}"/></clipPath><g clip-path="url(#${id}c)">${out[outfit]()}</g>`;
-  if (hair === "hijab") wrap = `<path d="M28 63 C35 80 65 80 72 63 L75 83 C62 91 38 91 25 83Z" fill="${H}"/>`;
-  const fx = 50, fy = 47, rx = girl ? 23.5 : 24.5, ry = girl ? 24.5 : 24;
-  if (hair !== "hijab") face += `<circle cx="${fx - rx - 1}" cy="50" r="4.5" fill="${skin}"/><circle cx="${fx + rx + 1}" cy="50" r="4.5" fill="${skin}"/>`;
-  face += `<ellipse cx="${fx}" cy="${fy}" rx="${rx}" ry="${ry}" fill="url(#${id}f)"/>
-<circle cx="37" cy="57" r="3.6" fill="#f08a8a" opacity="${girl ? 0.45 : 0.25}"/><circle cx="63" cy="57" r="3.6" fill="#f08a8a" opacity="${girl ? 0.45 : 0.25}"/>
-<path d="M49 53 q1 2 2 0" fill="none" stroke="${mix(skin, "b", 0.3)}" stroke-width="1.3" stroke-linecap="round"/>`;
-  // sourcils
-  face += girl
-    ? `<path d="M35 40 Q40 37.5 45 39.5 M55 39.5 Q60 37.5 65 40" fill="none" stroke="${mix(hair === "hijab" ? "#3b2417" : hc, "b", 0.1)}" stroke-width="1.5" stroke-linecap="round"/>`
-    : `<path d="M34 40 Q40 37 46 39 M54 39 Q60 37 66 40" fill="none" stroke="${mix(hair === "hijab" ? "#3b2417" : hc, "b", 0.15)}" stroke-width="2.6" stroke-linecap="round"/>`;
-  const eye = (x, closed) => closed ? `<path d="M${x - 4} 48 Q${x} 51.5 ${x + 4} 48" fill="none" stroke="#2a1c14" stroke-width="2.2" stroke-linecap="round"/>`
-    : `<ellipse cx="${x}" cy="48" rx="4.3" ry="5" fill="#fff"/><circle cx="${x}" cy="48.6" r="3.2" fill="${ec}"/><circle cx="${x}" cy="48.8" r="1.6" fill="#120c08"/>${s8(x + 1.3, 47, 0.9, "#fff")}`
-      + (girl ? `<path d="M${x + (x < 50 ? -4.6 : 4.6)} 46.2 l${x < 50 ? -2.2 : 2.2} -1.8 M${x + (x < 50 ? -3.6 : 3.6)} 44.6 l${x < 50 ? -1.6 : 1.6} -2" stroke="#120c08" stroke-width="1.2" stroke-linecap="round"/>` : "");
+  const body = `<clipPath id="${id}c"><path d="${sh}"/></clipPath><g clip-path="url(#${id}c)">${P(sh, B)}${O[outfit]()}${P(sh, u("s"))}</g>${P(sh, "none", ln(ocO, 1.1))}`;
+  /* --- Cheveux (arrière / devant) --- */
+  const dome = (t = 13) => Hp(`M21.5 50C19 28 33 ${t} 50 ${t}C67 ${t} 81 28 78.5 50Z`);
+  const curl = (x, y, r) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${H}"${ln(hcO, 0.9)}/>` + S(`M${avR(x - r * 0.55)} ${avR(y - r * 0.1)}a${avR(r * 0.55)} ${avR(r * 0.55)} 0 0 1 ${avR(r * 0.75)} ${avR(-r * 0.4)}`, hcL, 1.1, op(.7));
+  const scr = (x, y, rot, rx = 4.4, ry = 3) => `<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" transform="rotate(${rot} ${x} ${y})" fill="#ff8fb1"${ln("#c95a7d", 0.9)}/>` + S(`M${x - 2} ${y - 1}l1 2M${x + 1} ${y - 1.5}l.6 2.4`, "#c95a7d", 0.7);
+  const bunAt = (x, y, r) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${H}"${ln(hcO, 0.9)}/>` + S(`M${x - r * 0.6} ${y}a${r * 0.6} ${r * 0.6} 0 0 1 ${r * 1.1} ${-r * 0.3}M${x - r * 0.3} ${y + r * 0.45}a${r * 0.45} ${r * 0.45} 0 0 0 ${r * 0.85} -.2`, hcL, 1.1, op(.7));
+  const braid = (() => { let s = ""; for (let i = 0; i < 8; i++) { const x = avR(25.4 - i * 0.3 + (i % 2 ? 1 : -1)), y = avR(50 + i * 5.6); s += `<ellipse cx="${x}" cy="${y}" rx="5" ry="4" transform="rotate(${i % 2 ? 34 : -34} ${x} ${y})" fill="${H}"${ln(hcO, 0.8)}/>` + S(`M${avR(x - 2.6)} ${avR(y - 0.8)}q2 -1.6 4.2 -.4`, hcL, 0.9, op(.7)); } return s + `<rect x="20.2" y="92.5" width="6" height="3" rx="1.4" fill="#ff8fb1"/>` + Hp("M20.8 95.5L23.2 102L25.6 95.5Z", 0.7); })();
+  if (hij) {
+    hairB = Hp("M17.5 54C16 29 31 12.5 50 12.5C69 12.5 84 29 82.5 54C82 66 79 76 74 84H26C21 76 18 66 17.5 54Z", 1);
+    drape = Hp("M27 74C24 83 20 90 15 97C20 101 26 101 30 99.5C31 104 32.5 108.5 34.5 112H43C45 105.5 47.5 102 51 102C57.5 102 64 101 69.5 99C74 100.5 80 100.5 85 97C80 90 76 83 73 74Z", 1)
+      + S("M41 82C39 90 36.5 96 33 101M59 82C61 90 63.5 95.5 67.5 99.5M50.5 85V101M24 92C26 95.5 28 98 30 99.5M76 92C74 95.5 72 98 69.5 99M35 98C36 103 37.5 107 39 112", hcO, 1, op(.4)) + S("M45 84C44 91 43 97 41.5 103M64 86C66 91 69 94 73 96", "#fff", 1.4, op(.2));
+    const under = lum(hc) > 170 ? mix(hc, "b", 0.25) : mix(hc, "w", 0.45);
+    hairF = Hp("M18.5 54C17 30 32 14 50 14C68 14 83 30 81.5 54C81 64 78.5 72 75 78C68 82 32 82 25 78C21.5 72 19 64 18.5 54ZM50 26C62.5 26 71 35 71 47C71 60 64 73.5 50 75.5C36 73.5 29 60 29 47C29 35 37.5 26 50 26Z", 1, ' fill-rule="evenodd"')
+      + S("M30.3 45C30.3 33.5 38.5 27.6 50 27.6C61.5 27.6 69.7 33.5 69.7 45", under, 2.4) + S("M22 60C23 68 26 74 30 78M78 60C77 68 74 74 70 78M24 40C24 34 26 29 29 25", hcO, 1, op(.45)) + S("M30 23C37 17.5 46 16 56 17", "#fff", 2, op(.35));
+  } else {
+    const F = {
+      short: () => [dome(), Hp("M23.5 48C21.5 30 33 15.5 50 15.5C67 15.5 78.5 30 76.5 48C75 43 73 40 71 38L67.5 39L64 34.5L59.5 37.5L55 33.5L50 37L45.5 33L41 36.5L36.5 33.5L32 38C28.5 40 25.5 43 23.5 48Z") + hl("M33 23Q42 17.5 53 18.5M60 20Q67 22.5 71 28M42 30l2 -4M52 30l2 -4M62 31l2 -3.5") + S("M37 26q3 -3 6 -1M48 22q3 -3 6 -1M58 26q3 -2.5 5 0", hcO, 0.9, op(.5))],
+      fade: () => ["", (defs += `<linearGradient id="${id}z" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${hc}" stop-opacity=".85"/><stop offset="1" stop-color="${hc}" stop-opacity=".05"/></linearGradient>`, "") + avMir(P("M24.5 52C24 43 25.5 35 29.5 30.5L31.5 31.5C29.8 36 29.2 44 29.6 52C28 52.5 26 52.5 24.5 52Z", u("z"))) + S("M25.6 41L28.8 38.6", skin, 0.9)
+        + Hp("M27.5 41C24.5 25 35 12 51 12C67 12 76.5 24 72.5 41C70.5 35 67 32 62 31C57 33.5 45 34 39 31.5C34 32 30 35.5 27.5 41Z") + S("M34 23q3 -3.4 6 -1.2M45 19q3 -3.4 6 -1.2M57 20q3 -3.4 6 -1.2M39 28q3 -3.4 6 -1.2M51 25q3 -3.4 6 -1.2M63 26q2.6 -3 5 -.6", hcO, 1.1, op(.6)) + hl("M33 20Q43 13.5 58 15M36 26q3 -3.4 6 -1.2M48 22q3 -3.4 6 -1.2", 1.4)],
+      curly: () => [[[22, 44, 7], [78, 44, 7], [24, 32, 8.5], [76, 32, 8.5], [32, 21, 9.5], [68, 21, 9.5], [44, 14.5, 10], [56, 14.5, 10], [21.5, 53, 5], [78.5, 53, 5]].map((c) => curl(...c)).join(""),
+        [[27, 40, 5], [30.5, 34, 6], [37.5, 29.5, 6.5], [45, 27.5, 6.8], [53, 27, 6.8], [61, 28.5, 6.5], [68, 32, 6], [72.5, 38, 5]].map((c) => curl(...c)).join("")],
+      swept: () => [dome(), Hp("M23.5 48C21 29 34 14.5 52 14.5C68 14.5 79 27 76.5 48C75 42 73 38 70 35.5C64 39.5 52 41 42 39.5C34 40.5 27.5 43.5 23.5 48Z")
+        + Hp("M69 26C62 37 47 42 29 44.5C36 35.5 49 28 65 23Z") + hl("M36 22C46 16.5 58 16.5 66 22M62 29C54 36 44 39.5 35 41.5")],
+      curtains: () => [dome(), avMir(Hp("M51 15C43 15.5 36 20 31 27C27 33 25 40 23.5 49C27 45 29.5 42 31.5 38C35 31 42 26 50 24.5Z") + hl("M46 19C39 22 34 28 31 35"))],
+      long: () => [Hp("M21 50C18 29 32 13.5 50 13.5C68 13.5 82 29 79 50C80 66 82 82 85 98C76 102 24 102 15 98C18 82 20 66 21 50Z", 1),
+        Hp("M23.5 50C21.5 29 35 16.5 50 16.5C65 16.5 78.5 29 76.5 50C74.5 41 69 34 61 30.5C56 37 45 39.5 36 38.5C30 41 26 45 23.5 50Z")
+        + avMir(Hp("M24.5 42C21.5 56 21.5 72 20 86C19.5 94 23 100 29 102C29.5 93 30.5 84 32.5 76C31 66 29.5 56 29.5 46Z") + hl("M25 56C24 68 24 80 24.5 92")) + hl("M33 23C42 18 56 18 64 22M59 32C53 36 45 37.5 38 37")],
+      pony: () => [Hp("M63 23C76 10 93 21 90 44C88.5 58 85 70 79 82C80.5 68 79.5 56 76 46C73.5 38 69 31 62 28Z", 1) + hl("M78 20C86 26 87 40 84 54"),
+        Hp("M23.5 48C22.5 28 35 16 50 16C65 16 77.5 28 76.5 48C74.5 40 71 35 66 32C59 29.5 48 30 40 32.5C33 34.5 27 40 23.5 48Z") + hl("M32 30C41 23 54 20 64 22.5M28 38C37 29 50 25.5 62 26") + S("M27 40C24 47 26.5 54 24 61", hc, 1.6) + scr(66.5, 23.5, 40)],
+      bun: () => [bunAt(50, 11.5, 9.5), Hp("M23.5 48C22.5 28 35 17 50 17C65 17 77.5 28 76.5 48C74 39 70 34 64 32C57 30 43 30 36 32C30 34 26 40 23.5 48Z")
+        + hl("M30 32C36 25 43 21 48 20M70 32C64 25 57 21 52 20") + avMir(S("M26.5 40C23.5 48 26.5 55 23.8 62", hc, 1.6)) + scr(50, 20.5, 0, 6.4, 2.6)],
+      spacebuns: () => [bunAt(29, 17.5, 8.5) + bunAt(71, 17.5, 8.5), Hp("M23.5 48C22 28 35 16 50 16C65 16 78 28 76.5 48C75 41 71 35 65 33C59 31 53 31 50 29C47 31 41 31 35 33C29 35 25 41 23.5 48Z")
+        + S("M50 16.5V29", hcO, 0.9) + hl("M46 19C40 20 34 24 30 30M54 19C60 20 66 24 70 30") + scr(34.5, 22.5, -40) + scr(65.5, 22.5, 40)],
+      braids: () => [dome(14), Hp("M23.5 50C21.5 29 34 16 50 16C66 16 78.5 29 76.5 50C75 42 72 36 66 33C60 31 53 30.5 50 28C47 30.5 40 31 34 33C28 36 25 42 23.5 50Z")
+        + S("M50 16.5V28", hcO, 0.9) + hl("M46 19C40 20 34 24 30 31M54 19C60 20 66 24 70 31") + avMir(braid)],
+      bob: () => [Hp("M21.5 48C19 28 33 14.5 50 14.5C67 14.5 81 28 78.5 48C79.5 59 80.5 69 77 76C72 79.5 65 77.5 62 74H38C35 77.5 28 79.5 23 76C19.5 69 20.5 59 21.5 48Z", 1),
+        Hp("M23.5 52C21.5 29 35 16.5 50 16.5C65 16.5 78.5 29 76.5 52C75.5 45 74 40.5 71.5 37.5C64 36 36 36 28.5 37.5C26 40.5 24.5 45 23.5 52Z") + S("M36 33.5V37M44 33V36.6M52 33V36.6M60 33.5V37", hcO, 0.9, op(.6))
+        + avMir(Hp("M24 44C23 56 23.5 67 26.5 75C29.5 77 33 75.5 32.5 72C29.5 64 28.5 54 28.5 44Z")) + S("M31 24Q50 17 69 24", hcL, 2, op(.55))],
+    };
+    [hairB, hairF] = F[hair](); if ((hair === "bun" && ["cap", "beanie", "fez"].includes(acc)) || (hair === "spacebuns" && ["cap", "beanie"].includes(acc))) hairB = "";
+  }
+  /* --- Visage --- */
+  let face = hij ? "" : avMir(`<ellipse cx="24.4" cy="50" rx="4.2" ry="5.6" fill="${skin}"${ln(skO, 0.9)}/>` + S("M23.2 47.5Q25.6 50 23.6 53", skO, 0.9, op(.6)));
+  face += P(girl ? "M50 21.5C64.5 21.5 75 31 75 45C75 59 65 71.5 50 71.5C35 71.5 25 59 25 45C25 31 35.5 21.5 50 21.5Z" : "M50 21C65 21 76 31 76 45C76 59 67 72 50 72C33 72 24 59 24 45C24 31 35 21 50 21Z", u("f"), ln(skO, 0.9))
+    + `<g fill="${u("k")}" opacity="${girl ? 0.9 : 0.55}"><ellipse cx="33.5" cy="58" rx="5" ry="3.4"/><ellipse cx="66.5" cy="58" rx="5" ry="3.4"/></g>`
+    + S("M48.6 56.2Q50 57.6 51.4 56.2", skO, 1.2, op(.85)) + `<circle cx="49.4" cy="54.4" r=".8" fill="#fff" opacity=".5"/>`;
+  const bc = mix(hij ? "#3b2417" : hc, "b", lum(hc) > 150 && !hij ? 0.45 : 0.12);
+  face += avMir(girl ? S("M34.5 41Q39.8 37.8 45.6 39.4", bc, 1.7) : S("M33.5 41.5Q39.5 37.2 46 39.6", bc, 2.7));
+  const lash = "#22150f", ew = (x) => `M${x - 5} 49C${x - 5} 45 ${x - 2.6} 43.4 ${x} 43.4C${x + 2.6} 43.4 ${x + 5} 45 ${x + 5} 49C${x + 5} 53 ${x + 2.6} 55 ${x} 55C${x - 2.6} 55 ${x - 5} 53 ${x - 5} 49Z`;
+  const flick = (x) => { const s = x < 50 ? -1 : 1; return girl ? S(`M${x + 5 * s} 46.6l${2.2 * s} -1.5M${x + 4.2 * s} 44.8l${1.8 * s} -1.9`, lash, 1.1) : ""; };
+  const lashT = (x) => S(`M${x - 5.3} 48.5C${x - 5} 44.8 ${x - 2.6} 43.2 ${x} 43.2C${x + 2.6} 43.2 ${x + 5} 44.8 ${x + 5.3} 48.5`, lash, girl ? 1.9 : 1.5) + flick(x);
+  const eye = (x, big, lid) => P(ew(x), "#fff", ln(skO, 0.6)) + `<circle cx="${x}" cy="49.6" r="${big ? 4.3 : 3.9}" fill="${u("i")}"/><circle cx="${x}" cy="49.8" r="${big ? 2.1 : 1.9}" fill="#120c08"/>`
+    + `<circle cx="${x + 1.5}" cy="47.6" r="${big ? 1.8 : 1.5}" fill="#fff"/><circle cx="${x - 1.4}" cy="51.6" r=".75" fill="#fff" opacity=".85"/>`
+    + (big ? P(avSpk(x + 2.6, 52, 1.3), "#fff") : "") + (lid ? P(`M${x - 5.4} 49C${x - 5.4} 44.6 ${x - 2.6} 42.9 ${x} 42.9C${x + 2.6} 42.9 ${x + 5.4} 44.6 ${x + 5.4} 49C${x + 3} 46.6 ${x - 3} 46.6 ${x - 5.4} 49Z`, skin)
+      + S(`M${x - 5.4} 49.2C${x - 3} 46.7 ${x + 3} 46.7 ${x + 5.4} 49.2`, lash, girl ? 1.9 : 1.5) + (girl ? S(`M${x + (x < 50 ? -5.2 : 5.2)} 48.6l${x < 50 ? -2 : 2} -.8`, lash, 1.1) : "") : lashT(x));
+  const shut = (x) => S(`M${x - 5} 50.5Q${x} 44 ${x + 5} 50.5`, lash, 2.3) + flick(x);
   const E = {
-    round: () => eye(41) + eye(59),
-    soft: () => eye(41) + eye(59) + `<path d="M36.5 45 Q41 42.5 45.5 45 M54.5 45 Q59 42.5 63.5 45" fill="${skin}" stroke="${mix(skin, "b", 0.35)}" stroke-width="1.2"/>`,
-    happy: () => `<path d="M37 49 Q41 44 45 49 M55 49 Q59 44 63 49" fill="none" stroke="#2a1c14" stroke-width="2.4" stroke-linecap="round"/>`,
-    wink: () => eye(41) + eye(59, true),
-    stars: () => s8(41, 48, 4.6, "#f6c453") + s8(59, 48, 4.6, "#f6c453") + s8(42, 47, 1.2, "#fff") + s8(60, 47, 1.2, "#fff"),
+    round: () => eye(40) + eye(60),
+    soft: () => eye(40, 0, 1) + eye(60, 0, 1),
+    happy: () => shut(40) + shut(60),
+    wink: () => eye(40) + shut(60),
+    stars: () => [40, 60].map((x) => P(ew(x), "#fff", ln(skO, 0.6)) + glow(P(avStar(x, 49.4, 5.2), gold), 0.6) + P(avStar(x, 49.4, 4.9), u("y"), ln(GO, 0.6)) + P(avSpk(x + 1.6, 47.4, 1.5), "#fff") + lashT(x)).join(""),
+    shine: () => eye(40, 1) + eye(60, 1),
   };
   face += E[eyes]();
-  const lip = girl ? "#c9566a" : "#7a3b2a";
+  const lip = girl ? "#c8506a" : "#8a3f33";
   const M = {
-    smile: () => `<path d="M44 59 Q50 64 56 59" fill="none" stroke="${lip}" stroke-width="2.2" stroke-linecap="round"/>`,
-    grin: () => `<path d="M43 58 Q50 58 57 58 Q56 66 50 66 Q44 66 43 58Z" fill="#7a2f2a"/><path d="M45 58.5 h10 v2 h-10z" fill="#fff"/>`,
-    tongue: () => `<path d="M44 59 Q50 64 56 59" fill="none" stroke="${lip}" stroke-width="2.2" stroke-linecap="round"/><path d="M48 61 h5 v3 a2.5 2.5 0 0 1 -5 0z" fill="#ef7c8e"/>`,
+    smile: () => S("M44 61.5Q50 66.5 56 61.5", lip, 2),
+    grin: () => P("M42.5 60.5Q50 61.5 57.5 60.5Q56.5 69 50 69Q43.5 69 42.5 60.5Z", "#6e2430", ln(lip, 0.8)) + P("M44 61.1Q50 62 56 61.1L55.5 63.2Q50 64 44.5 63.2Z", "#fff") + `<ellipse cx="50" cy="67.2" rx="3.6" ry="1.6" fill="#ef7c8e"/>`,
+    tongue: () => P("M47.2 63.2h5.6v2.8a2.8 2.8 0 0 1 -5.6 0Z", "#ef7c8e", ln("#c4566a", 0.6)) + S("M50 63.6V66", "#c4566a", 0.6) + S("M44 61.5Q50 66 56 61.5", lip, 2),
+    smirk: () => S("M44.5 63Q51 65.5 56.5 60.6", lip, 2) + S("M56.8 59.4l.9 2.2", lip, 1),
   };
   face += M[mouth]();
-  const F = {
-    short: `<path d="M26 46 C25 26 39 19 50 19 C63 19 76 27 74 46 C70 36 60 31 50 32 C40 31 31 36 26 46Z" fill="${H}"/>`,
-    fade: `<path d="M27 42 C28 25 40 20 50 20 C61 20 72 25 73 42 C68 33 59 29 50 29 C41 29 32 33 27 42Z" fill="${H}"/><path d="M26 44 v6 M74 44 v6" stroke="${hc}" stroke-width="2" opacity=".5"/>`,
-    curly: [[29, 39, 8], [34, 29, 9], [45, 23, 10], [57, 23, 10], [67, 30, 9], [72, 40, 7], [27, 48, 5], [73, 48, 5]].map(([x, y, r]) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${H}"/>`).join(""),
-    swept: `<path d="M26 46 C24 25 40 18 53 19 C67 20 77 29 74 46 C71 37 64 32 57 30 C51 38 39 41 26 46Z" fill="${H}"/>`,
-    long: `<path d="M25 50 C24 27 38 20 50 20 C64 20 77 28 75 50 C70 39 63 32 54 31 C50 37 38 42 25 50Z" fill="${H}"/>`,
-    pony: `<path d="M26 46 C25 26 39 19 50 19 C63 19 76 27 74 46 C70 36 60 31 50 32 C40 31 31 36 26 46Z" fill="${H}"/><rect x="69" y="35" width="5" height="7" rx="2" fill="#f39ac0"/>`,
-    bun: `<path d="M26 46 C25 27 39 21 50 21 C63 21 76 28 74 46 C70 37 60 32 50 33 C40 32 31 37 26 46Z" fill="${H}"/>`,
-    braids: `<path d="M25 50 C24 27 38 20 50 20 C64 20 77 28 75 50 C71 38 61 31 50 31 C39 31 29 38 25 50Z" fill="${H}"/>`,
-    bob: `<path d="M26 44 C26 26 38 20 50 20 C62 20 74 26 74 44 C70 37 30 37 26 44Z" fill="${H}"/>`,
-    hijab: `<path d="M26 45 C28 26 40 21 50 21 C60 21 72 26 74 45 C68 34 59 29 50 29 C41 29 32 34 26 45Z" fill="${H}"/>`,
-  };
-  front = F[hair];
+  /* --- Accessoires --- */
+  const hatT = hij ? "translate(50 29) scale(1.07) translate(-50 -30)" : hair === "curly" ? "translate(50 30) scale(1.08) translate(-50 -30)" : "";
+  const sparkles = (l, c = "#fff6d6") => P(l.map(([x, y, r]) => avSpk(x, y, r)).join(""), c);
   const A = {
-    none: "", wings: "",
-    glasses: `<g fill="none" stroke="#2a2a35" stroke-width="2"><circle cx="41" cy="48" r="6.4"/><circle cx="59" cy="48" r="6.4"/><path d="M47.4 48 h5.2"/></g>`,
-    scarf: `<path d="M29 81 C40 89 60 89 71 81 L73 89 C60 96 40 96 27 89Z" fill="#e94c4c"/><path d="M60 89 l4 14 h-7 l-2 -12z" fill="#e94c4c"/><path d="M38 85 v6 M48 87 v6 M58 86 v6" stroke="#fff" stroke-width="2"/>`,
-    cap: `<path d="M26 35 C27 16 73 16 74 35Z" fill="#26386e"/><path d="M48 34 C60 30 80 31 86 37 C72 38 58 38 48 36Z" fill="#1b2952"/>${s8(50, 25, 3.2, "#f6c453")}`,
-    beanie: `<path d="M25 37 C25 14 75 14 75 37Z" fill="#c94f6d"/><rect x="23" y="33" width="54" height="8" rx="4" fill="#a83c58"/><circle cx="50" cy="12" r="5" fill="#f6e7c8"/>`,
-    headphones: `<path d="M24 49 C22 20 78 20 76 49" fill="none" stroke="#2b2f45" stroke-width="5"/><rect x="17" y="43" width="10" height="16" rx="4" fill="#46d1c9"/><rect x="73" y="43" width="10" height="16" rx="4" fill="#46d1c9"/>`,
-    sunglasses: `<g fill="#14141c"><rect x="32" y="43" width="16" height="10" rx="4"/><rect x="52" y="43" width="16" height="10" rx="4"/><rect x="47" y="45" width="6" height="2.5"/></g><path d="M35 45.5 l4 0" stroke="#fff" stroke-width="1.4" opacity=".6"/>`,
-    fez: `<path d="M37 28 L63 28 L60 10 L40 10Z" fill="#c21d2c"/><path d="M40 10 h20" stroke="#8e1220" stroke-width="2"/><path d="M50 10 Q60 11 61 23" fill="none" stroke="#111" stroke-width="1.6"/><circle cx="61" cy="24" r="2" fill="#111"/>`,
-    crown: `<path d="M50 4 a10 10 0 1 0 8 16 a8 8 0 1 1 -8 -16z" fill="#f6c453"/>${s8(36, 16, 3, "#fff6d6")}${s8(66, 12, 2.4, "#fff6d6")}`,
+    none: () => "",
+    glasses: () => fa = `<g fill="#fff" fill-opacity=".16"${ln("#241b33", 2.3)}><rect x="31.2" y="42" width="17.2" height="14" rx="6"/><rect x="51.6" y="42" width="17.2" height="14" rx="6"/></g>`
+      + S("M48.4 47.4Q50 45.8 51.6 47.4M31.2 47L25.5 45.6M68.8 47L74.5 45.6", "#241b33", 2.3) + S("M34 46l4 -2.4M54.4 46l4 -2.4", "#fff", 1.2, op(.75)),
+    sunglasses: () => {
+      defs += `<linearGradient id="${id}l" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b1440"/><stop offset=".55" stop-color="#6a2c8e"/><stop offset="1" stop-color="#ff8a5c"/></linearGradient>`;
+      fa = avMir(P("M28.5 42.6H48.6L48.1 49C47.6 54.6 44 57.2 38.5 57.2C33 57.2 29.4 54.6 29 49Z", u("l"), ln("#120e1c", 1.4)) + S("M32 46.5L35.5 43.6M33.4 51L39.4 44.6", "#fff", 1.1, op(.55)) + S("M28.6 44L24.8 45.4", "#120e1c", 2.2))
+        + S("M28 42.6H72M48.2 45.2H51.8", "#120e1c", 2.6);
+    },
+    scarf: () => drape += P("M29.5 78C38 86.5 62 86.5 70.5 78C73.5 81.5 74.5 86 73 90.5C62 97.5 38 97.5 27 90.5C25.5 86 26.5 81.5 29.5 78Z", "#e2463f", ln("#8e211c", 1))
+      + S("M28 84C38 91.5 62 91.5 72 84", "#fff1dc", 1.8) + S(Array.from({ length: 9 }, (_, i) => `M${32 + i * 4.5} ${85 + Math.abs(4 - i) * -0.3}v5`).join(""), "#b52f2a", 0.8, op(.6))
+      + P("M56.5 89.5L64.5 89L68 107.5L58.5 109Z", "#e2463f", ln("#8e211c", 1)) + S("M58 96L65.8 95.3M58.4 101L66.8 100.2", "#fff1dc", 1.8) + S("M59 109.5v2.5M61.5 109.2v2.5M64 108.9v2.5M66.5 108.5v2.5", "#e2463f", 1.2),
+    cap: () => top = `<g transform="${hatT}">${P("M22.5 41C21 20 33 8.5 50 8.5C67 8.5 79 20 77.5 41C66 36 34 36 22.5 41Z", "#2f8fe0", ln("#164a86", 1))}${P("M24 38C34 34.5 66 34.5 76 38L77.5 41C66 36 34 36 22.5 41Z", "#1f6fc0")}`
+      + S("M50 9.5V36M37 12C35 20 34 28 34 37M63 12C65 20 66 28 66 37", "#1c5fa8", 0.9) + S("M30 21C36 13 46 11 52 11", "#fff", 1.6, op(.35)) + `<circle cx="50" cy="9" r="1.9" fill="#1f6fc0"/>`
+      + P(avStar(50, 25, 6.3), u("y"), ln(GO, 0.8)) + P("M58 37C71 32.5 87 33 95.5 38.5C89.5 44 72 45.5 58.5 42Z", "#1a5aa6", ln("#103a70", 1)) + S("M61 40.5C73 41.5 85 40.6 93 38.6", "#103a70", 0.8) + "</g>",
+    beanie: () => {
+      let rib = ""; for (let x = 23; x < 78; x += 3.5) rib += `M${x} 35.2V42`;
+      top = `<g transform="${hatT}">${P("M21.5 43C19.5 18 33 6 50 6C67 6 80.5 18 78.5 43Z", "#ef6a4c", ln("#9e3622", 1))}` + S("M30 35C30 24 34 15 41 10M40.5 35C40.5 23 43 14 46 8.5M59.5 35C59.5 23 57 14 54 8.5M70 35C70 24 66 15 59 10M50 35V8", "#c4482f", 1, op(.55))
+        + S("M27 22C33 13 42 9.5 48 9", "#fff", 1.8, op(.3)) + `<rect x="19.5" y="33" width="61" height="11" rx="5.5" fill="#f6d36b"${ln("#a8781c", 1)}/>` + S(rib, "#d6a83a", 1.1)
+        + `<g fill="#fff3dc"${ln("#cdb796", 0.6)}><circle cx="50" cy="7" r="5"/><circle cx="46" cy="5.6" r="2.6"/><circle cx="54" cy="5.6" r="2.6"/><circle cx="50" cy="3.4" r="2.6"/></g></g>`;
+    },
+    headphones: () => top = `<g transform="${hatT}">` + S("M19.5 50C17 15.5 83 15.5 80.5 50", "#3a3f5c", 6.4) + S("M19.5 50C17 15.5 83 15.5 80.5 50", "#f4f5fb", 4.4) + S("M26 30C34 20 66 20 74 30", "#fff", 1, op(.9))
+      + avMir(`<rect x="10.5" y="39.5" width="16" height="23" rx="7.5" fill="#f4f5fb"${ln("#3a3f5c", 1.2)}/><rect x="21.5" y="41.5" width="6.5" height="19" rx="3.2" fill="#3a3f5c"/>`
+      + glow(`<circle cx="17.5" cy="51" r="5" fill="#46e0d4"/>`, 0.8) + `<circle cx="17.5" cy="51" r="4.4" fill="none"${ln("#2fc4b8", 2)}/><circle cx="17.5" cy="51" r="1.4" fill="#46e0d4"/>`) + "</g>",
+    fez: () => {
+      defs += `<linearGradient id="${id}x"><stop offset="0" stop-color="#9a1220"/><stop offset=".45" stop-color="#e0303f"/><stop offset="1" stop-color="#8e101c"/></linearGradient>`;
+      top = `<g transform="${hatT}">${P("M33.5 31L37.5 6.5C45 4.8 55 4.8 62.5 6.5L66.5 31C56 34.2 44 34.2 33.5 31Z", u("x"), ln("#5e0a12", 1))}<ellipse cx="50" cy="6.4" rx="12.5" ry="2.1" fill="#b3141f"${ln("#5e0a12", 0.8)}/>`
+        + S("M34.2 27.2C44 30 56 30 65.8 27.2", "#5e0a12", 1.4, op(.6)) + S("M41 10L38.5 27", "#fff", 1.4, op(.25)) + S("M50 6C58 5 63.5 8 64.5 14", "#1a1416", 1.4)
+        + P("M62.5 13.5h4.2l2.2 15c-2.2 1.8-6.4 1.8-8.6 0z", "#1a1416") + S("M63.5 17l-.8 10.5M65.6 17v11M67.6 17l.8 10.5", "#5a4c50", 0.6) + `<circle cx="50" cy="5.8" r="1.7" fill="#1a1416"/></g>`;
+    },
+    crown: () => {
+      const cp = "M29.5 29L28.5 14L36 20.8L40.5 9.5L45.5 19L50 9L54.5 19L59.5 9.5L64 20.8L71.5 14L70.5 29C60 31.6 40 31.6 29.5 29Z";
+      top = `<g transform="${hatT}">${glow(P(cp, gold), 0.75)}${glow(P("M50 1.8A4.6 4.6 0 1 0 55.6 7.6A3.7 3.7 0 1 1 50 1.8Z", "#fff1a8"), 0.9)}${P(cp, u("y"), ln(GO, 0.9))}`
+        + S("M30.5 25.6C40 28 60 28 69.5 25.6", "#fff6d0", 0.9, op(.8)) + `<circle cx="39.5" cy="26" r="1.8" fill="#46d1c9"/><circle cx="60.5" cy="26" r="1.8" fill="#46d1c9"/><circle cx="50" cy="26.6" r="2.4" fill="#ff5c7a"${ln("#fff", 0.6)}/>`
+        + `<g fill="#fff6d6">${[[28.5, 14], [40.5, 9.5], [59.5, 9.5], [71.5, 14]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="1.6"/>`).join("")}</g>`
+        + P("M50 1.8A4.6 4.6 0 1 0 55.6 7.6A3.7 3.7 0 1 1 50 1.8Z", u("y"), ln(GO, 0.8)) + "</g>" + sparkles([[22, 12, 2.6], [80, 16, 2.2]]);
+    },
+    wings: () => {
+      defs += `<linearGradient id="${id}w" x1="1" y1="0" x2="0" y2=".4"><stop offset="0" stop-color="#fff3c4"/><stop offset=".55" stop-color="${gold}"/><stop offset="1" stop-color="#e59a36"/></linearGradient>`;
+      const wp = "M40 92C34 73 22 52 3 41C1 49 2 55 5 59C1 63 1 69 4 73C1 77 2 83 6 86C4 90 6 95 11 97C11 102 17 105 23 103C28 106 35 102 38 98Z";
+      back += avMir(glow(P(wp, gold), 0.7) + P(wp, u("w"), ln("#c98f1e", 1) + ' fill-opacity=".92"') + S("M35 92C29 80 20 68 8 59M34 95C27 88 18 80 7 73M31 99C25 95 18 91 10 87", "#c98f1e", 1, op(.6))
+        + sparkles([[9, 50, 2.6], [16, 66, 2], [12, 80, 1.8], [22, 92, 1.6]]) + P(avStar(20, 77, 2.4) + avStar(28, 88, 1.8) + avStar(10, 64, 1.8), "#fff", op(.9)));
+    },
+    orbit: () => {
+      let bk = "", fr = ""; const rt = -10 * Math.PI / 180;
+      for (let k = 0; k < 9; k++) {
+        const t = 0.35 + k * 2 * Math.PI / 9, ex = 34 * Math.cos(t), ey = 8.5 * Math.sin(t), x = avR(50 + ex * Math.cos(rt) - ey * Math.sin(rt)), y = avR(22 + ex * Math.sin(rt) + ey * Math.cos(rt)), r = k % 3 ? 3.4 : 4.6;
+        const s = glow(P(avStar(x, y, r + 1), gold), 0.7) + P(avStar(x, y, r), k % 3 ? "#fff6d6" : u("y"), ln(GO, 0.5));
+        if (Math.sin(t) < 0) bk += s; else fr += s;
+      }
+      const ring = (sw) => `<ellipse cx="50" cy="22" rx="34" ry="8.5" transform="rotate(-10 50 22)" fill="none" stroke="#ffe39a" stroke-width="${sw}" opacity=".55"/>`;
+      back += glow(ring(2.4), 0.8) + bk;
+      front += `<clipPath id="${id}o"><rect x="0" y="22" width="100" height="40" transform="rotate(-10 50 22)"/></clipPath><g clip-path="url(#${id}o)">${glow(ring(2.4), 0.8)}${ring(1.1)}</g>` + fr;
+    },
+    lantern: () => {
+      defs += `<radialGradient id="${id}n"><stop offset="0" stop-color="#ffd36b" stop-opacity=".75"/><stop offset="1" stop-color="#ffd36b" stop-opacity="0"/></radialGradient>`
+        + `<radialGradient id="${id}m" cx=".5" cy=".55" r=".6"><stop offset="0" stop-color="#fffbe0"/><stop offset=".6" stop-color="#ffd56a"/><stop offset="1" stop-color="#f29a2e"/></radialGradient>`;
+      front += `<g transform="translate(83 75) scale(1.3) translate(-83 -75)"><circle cx="83" cy="75" r="13" fill="${u("n")}"/>` + S("M83 46V54", "#c9952f", 1.2) + `<circle cx="83" cy="54.5" r="2" fill="none"${ln("#c9952f", 1.2)}/>`
+        + P("M76.5 61.5Q83 52.5 89.5 61.5Z", "#c9952f", ln("#7a5512", 0.8)) + `<rect x="75.5" y="61" width="15" height="2.8" rx="1" fill="#e0b04a"${ln("#7a5512", 0.8)}/>`
+        + glow(P("M76.5 64H89.5L92.5 75.5L89.5 87H76.5L73.5 75.5Z", "#ffcf5a"), 0.9) + P("M76.5 64H89.5L92.5 75.5L89.5 87H76.5L73.5 75.5Z", u("m"), ln("#7a5512", 1))
+        + S("M83 64V87M76.5 64L79 75.5L76.5 87M89.5 64L87 75.5L89.5 87M73.5 75.5H92.5", "#a8701c", 0.9) + S("M79.6 70.5Q81.3 67.5 83 70.5M83 70.5Q84.7 67.5 86.4 70.5M79.6 80.5Q81.3 77.5 83 80.5M83 80.5Q84.7 77.5 86.4 80.5", "#a8701c", 0.7)
+        + P("M76.5 87H89.5L87 91H79Z", "#c9952f", ln("#7a5512", 0.8)) + S("M83 91V94.5", "#c9952f", 1.2) + `<circle cx="83" cy="95.5" r="1.4" fill="#e0b04a"/>` + sparkles([[72, 62, 2], [94, 66, 1.8], [93.5, 90, 1.6]]) + "</g>";
+    },
+    buddy: () => {
+      const st = avStar(14.5, 25, 11.5, 0.52), bx = "translate(14.5 25) scale(1.15) translate(-14.5 -25)";
+      front += sparkles([[4, 48, 2.4], [10, 42.5, 1.6], [3, 39.5, 1.3]]) + `<g transform="${bx}">` + glow(P(st, gold), 0.85)
+        + `<g transform="rotate(-12 14.5 25)">${P(st, u("y"), ln(GO, 1.6))}<ellipse cx="11.3" cy="25" rx="1.4" ry="1.9" fill="#3a2410"/><ellipse cx="17.7" cy="25" rx="1.4" ry="1.9" fill="#3a2410"/>`
+        + `<circle cx="11.8" cy="24.3" r=".6" fill="#fff"/><circle cx="18.2" cy="24.3" r=".6" fill="#fff"/>` + S("M12.2 28.2Q14.5 30.4 16.8 28.2", "#3a2410", 1) + `<g fill="#ff8a9a" opacity=".7"><circle cx="9.2" cy="28" r="1.4"/><circle cx="19.8" cy="28" r="1.4"/></g></g></g>`;
+    },
+    aura: () => {
+      defs += `<radialGradient id="${id}r" cx=".5" cy=".46" r=".5"><stop offset="0" stop-color="#ffe08a" stop-opacity=".85"/><stop offset=".55" stop-color="#ffd36b" stop-opacity=".35"/><stop offset="1" stop-color="#ffd36b" stop-opacity="0"/></radialGradient>`
+        + `<filter id="${id}a" x="-20%" y="-20%" width="140%" height="140%"><feMorphology in="SourceAlpha" operator="dilate" radius="1.3" result="d"/><feFlood flood-color="#ffd76a"/><feComposite in2="d" operator="in"/><feGaussianBlur stdDeviation="1.1"/><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>`;
+      let rays = ""; for (let k = 0; k < 16; k++) { const t0 = k * Math.PI / 8, t1 = t0 + Math.PI / 16; rays += `M50 52L${avR(50 + 49 * Math.cos(t0))} ${avR(52 + 49 * Math.sin(t0))}L${avR(50 + 49 * Math.cos(t1))} ${avR(52 + 49 * Math.sin(t1))}Z`; }
+      back += `<circle cx="50" cy="52" r="49" fill="${u("r")}"/>` + P(rays, u("r"), op(.8));
+      front += sparkles([[12, 20, 3.2], [88, 24, 2.8], [8, 62, 2.2], [92, 58, 2.6], [20, 6, 1.8], [80, 6, 2]]) + P(avStar(50, 5, 3.6), u("y"), ln(GO, 0.6));
+    },
   };
-  top = A[acc];
-  return `<svg class="${cls}" viewBox="0 0 100 112" aria-hidden="true">${defs}${back}${hood}<rect x="44" y="65" width="12" height="19" rx="4" fill="${mix(skin, "b", 0.08)}"/>${body}${wrap}${face}${front}${top}</svg>`;
+  A[acc]();
+  const hd = (x) => (x ? `<g transform="translate(0 3)">${x}</g>` : "");
+  const who = `${hd(hairB)}${hood}${P(`M${girl ? 44 : 43.5} 64H${girl ? 56 : 56.5}V90H${girl ? 44 : 43.5}Z`, skD)}${hd(P("M43.5 68Q50 76 56.5 68V73Q50 80 43.5 73Z", skO, op(.35)))}${body}${drape}${hd(face + `<g filter="${u("d")}">${hairF}${fa}${top}</g>`)}`;
+  return `<svg class="${cls}" viewBox="0 0 100 112" aria-hidden="true"><defs>${defs}</defs>${back}${acc === "aura" ? `<g filter="${u("a")}">${who}</g>` : who}${front}</svg>`;
 }
 
 /* Silhouettes et décor de chaque ciel */
@@ -1039,7 +1484,9 @@ function skylineFor(theme) { return SKYLINES[theme] || SKYLINE; }
 const validTheme = (k) => (CAT.theme.some((x) => x.k === k) ? k : "night");
 
 /* Points et déblocages */
-const pts = (s) => (s?.r || 0) + (s?.g || 0);
+const ANON_COST = 5;
+const pts = (s) => Math.max(0, (s?.r || 0) + (s?.g || 0) - (s?.spent || 0));
+const fromOf = (s) => (s?.anon ? t("mystery") : cleanName(s?.from));
 const isUnlocked = (it, s) => !it.need || pts(s) >= it.need;
 function nextReward(s) {
   const all = Object.values(CAT).flat().filter((it) => it.need && it.need > pts(s)).sort((a, b) => a.need - b.need);
@@ -1049,6 +1496,27 @@ function newlyUnlocked(before, after) {
   return Object.values(CAT).flat().filter((it) => it.need && it.need > before && it.need <= after);
 }
 const myAv = () => ls.get("nujoum_avatar", DEFAULT_AV);
+const TITLES = [
+  {"k": "reveur", "e": "🌙", "fr_m": "Rêveur d'étoiles", "fr_f": "Rêveuse d'étoiles", "ar_m": "حالم بالنجوم", "ar_f": "حالمة بالنجوم", "need": 0},
+  {"k": "explorateur", "e": "🔭", "fr_m": "Explorateur du ciel", "fr_f": "Exploratrice du ciel", "ar_m": "مستكشف السماء", "ar_f": "مستكشفة السماء", "need": 0},
+  {"k": "ami_etoiles", "e": "💫", "fr_m": "Ami des étoiles", "fr_f": "Amie des étoiles", "ar_m": "صديق النجوم", "ar_f": "صديقة النجوم", "need": 0},
+  {"k": "montante", "e": "✨", "fr_m": "Étoile montante", "fr_f": "Étoile montante", "ar_m": "نجم صاعد", "ar_f": "نجمة صاعدة", "need": 3},
+  {"k": "chasseur", "e": "🌠", "fr_m": "Chasseur de comètes", "fr_f": "Chasseuse de comètes", "ar_m": "صياد الشهب", "ar_f": "صيادة الشهب", "need": 6},
+  {"k": "gardien", "e": "🛡️", "fr_m": "Gardien des étoiles", "fr_f": "Gardienne des étoiles", "ar_m": "حارس النجوم", "ar_f": "حارسة النجوم", "need": 9},
+  {"k": "voyageur", "e": "🐪", "fr_m": "Voyageur du désert", "fr_f": "Voyageuse du désert", "ar_m": "مسافر الصحراء", "ar_f": "مسافرة الصحراء", "need": 12},
+  {"k": "sage_atlas", "e": "🏔️", "fr_m": "Sage de l'Atlas", "fr_f": "Sage de l'Atlas", "ar_m": "حكيم الأطلس", "ar_f": "حكيمة الأطلس", "need": 16},
+  {"k": "polaire", "e": "🧭", "fr_m": "Étoile polaire", "fr_f": "Étoile polaire", "ar_m": "النجم القطبي", "ar_f": "النجمة القطبية", "need": 20},
+  {"k": "architecte", "e": "🌌", "fr_m": "Architecte du ciel", "fr_f": "Architecte du ciel", "ar_m": "مهندس السماء", "ar_f": "مهندسة السماء", "need": 25},
+  {"k": "prince_desert", "e": "👑", "fr_m": "Prince du désert", "fr_f": "Princesse du désert", "ar_m": "أمير الصحراء", "ar_f": "أميرة الصحراء", "need": 30},
+  {"k": "legendaire", "e": "🌟", "fr_m": "Astre légendaire", "fr_f": "Astre légendaire", "ar_m": "نجم أسطوري", "ar_f": "نجمة أسطورية", "need": 35},
+  {"k": "legende", "e": "🏆", "fr_m": "Légende du ciel", "fr_f": "Légende du ciel", "ar_m": "أسطورة السماء", "ar_f": "أسطورة السماء", "need": 40},
+  {"k": "genereux", "e": "💛", "fr_m": "Cœur généreux", "fr_f": "Cœur généreux", "ar_m": "كريم القلب", "ar_f": "كريمة القلب", "special": true, "ok": (s)=>s.g>=10, "desc_fr": "10 étoiles envoyées", "desc_ar": "إرسال 10 نجوم"},
+  {"k": "star_bande", "e": "🤩", "fr_m": "Star de la bande", "fr_f": "Star de la bande", "ar_m": "نجم الأصدقاء", "ar_f": "نجمة الأصدقاء", "special": true, "ok": (s)=>s.r>=10, "desc_fr": "10 étoiles reçues", "desc_ar": "تلقّي 10 نجوم"},
+  {"k": "fidele", "e": "🤝", "fr_m": "Ami fidèle", "fr_f": "Amie fidèle", "ar_m": "صديق وفيّ", "ar_f": "صديقة وفيّة", "special": true, "ok": (s)=>s.r>=5&&s.g>=5, "desc_fr": "5 étoiles reçues et 5 envoyées", "desc_ar": "تلقّي 5 نجوم وإرسال 5"}
+];
+const titleOk = (ti, st) => (ti.special ? !!st && ti.ok(st) : pts(st) >= (ti.need || 0));
+const titleText = (ti, av) => { const f = parseAv(av).g === 1; return ti.e + "\u00a0" + (lang === "ar" ? (f ? ti.ar_f : ti.ar_m) : (f ? ti.fr_f : ti.fr_m)); };
+const titleOf = (k) => TITLES.find((x) => x.k === k) || null;
 
 /* ---------- État ---------- */
 let api;
@@ -1074,7 +1542,7 @@ function applyLang() {
   $("#foot").textContent = t("foot");
   $("#brand span").textContent = lang === "ar" ? "نجوم" : "Nujoum";
 }
-$("#lang").onclick = () => { lang = lang === "ar" ? "fr" : "ar"; ls.set("nujoum_lang", lang); applyLang(); closeSheet(); render(); paintAcct(); };
+$("#lang").onclick = () => { lang = lang === "ar" ? "fr" : "ar"; ls.set("nujoum_lang", lang); applyLang(); closeSheet(); state.chatView ? mount() : render(); paintAcct(); };
 $("#brand").onclick = () => go(null);
 
 let toastTimer;
@@ -1107,8 +1575,13 @@ async function copy(text, msg) {
 
 /* ---------- Navigation ---------- */
 function go(id, intent) {
-  state.id = id; state.intent = intent || null;     // "deposit" : ouvrir le formulaire ; "write" : aller à la case code
-  try { history.pushState({}, "", (id ? "?c=" + id : location.pathname) + (TEST_MODE ? location.hash : "")); } catch {}
+  state.id = id; state.intent = intent || null; state.chatView = null;   // "deposit" : ouvrir le formulaire ; "write" : aller à la case code
+  try { history.pushState({ nj: 1 }, "", (id ? "?c=" + id : location.pathname) + (TEST_MODE ? location.hash : "")); } catch {}
+  mount(); window.scrollTo(0, 0);
+}
+function goChat(v) {
+  state.id = null; state.chatView = v || "list";
+  try { history.pushState({ nj: 1 }, "", "?m=" + encodeURIComponent(state.chatView) + (TEST_MODE ? location.hash : "")); } catch {}
   mount(); window.scrollTo(0, 0);
 }
 let mountSeq = 0, friendsSeq = 0;
@@ -1119,6 +1592,10 @@ async function mount() {
   (state.friendUnsubs || []).forEach((u) => u()); state.friendUnsubs = [];
   state.sky = null; state.stars = []; state.starsLoaded = false; state.msgs = null; state.myMsg = null; state.owner = false; state.seen = new Set();
   state.opened = isOpen();
+  if (state.msgUnsub) { state.msgUnsub(); state.msgUnsub = null; }
+  if (state.vvOff) { state.vvOff(); state.vvOff = null; }
+  document.body.classList.toggle("in-chat", !!state.chatView);
+  if (state.chatView) return state.chatView === "list" ? renderChats() : renderChat(state.chatView);
   if (!state.id) return render();
   renderLoading();
   try {
@@ -1152,10 +1629,15 @@ async function mount() {
     });
   } catch (e) { console.error(e); if (seq === mountSeq) renderError(); }
 }
-window.addEventListener("popstate", () => { state.id = validId(new URLSearchParams(location.search).get("c")); mount(); });
+function readRoute() {
+  const q = new URLSearchParams(location.search), m = q.get("m");
+  state.id = validId(q.get("c"));
+  state.chatView = state.id ? null : (m === "list" || /^[A-Za-z0-9]{6,64}_[A-Za-z0-9]{6,64}$/.test(m || "") ? m : null);
+}
+window.addEventListener("popstate", () => { readRoute(); mount(); });
 
 /* ---------- Rendu ---------- */
-function render() { if (state.id && state.sky) renderSky(); else if (!state.id) renderHome(); }
+function render() { if (state.chatView) return; if (state.id && state.sky) renderSky(); else if (!state.id) renderHome(); }
 const view = () => $("#view");
 const show = (...parts) => view().replaceChildren(...parts.flat().filter((x) => x != null && x !== false && x !== ""));
 
@@ -1293,7 +1775,7 @@ function openAccount() {
       : h("button", { class: "btn primary", type: "button", onclick: () => go(null) }, "🌙 ", t("createOwn")),
     h("button", { class: "btn ghost", type: "button", onclick: async () => {
       try { await api.signOut(); } catch (e) { console.error(e); }
-      ["nujoum_avatar", "nujoum_gpicked", "nujoum_from", "nujoum_theme"].forEach(ls.del);   // la personne suivante choisit le sien
+      ["nujoum_avatar", "nujoum_gpicked", "nujoum_from", "nujoum_theme", "nujoum_title"].forEach(ls.del);   // la personne suivante choisit le sien
       closeSheet(); toast(t("signedOut")); paintAcct(); render();
     } }, t("signOut")),
     h("button", { class: "link danger-link", type: "button", onclick: async (e) => {
@@ -1332,15 +1814,16 @@ function refreshMe() {
 }
 async function onAuthChange(uid) {
   if (uid === state.knownUid) return;
+  if (!uid && state.chatView) { if (state.msgUnsub) { state.msgUnsub(); state.msgUnsub = null; } state.knownUid = uid; startChatWatch(); paintAcct(); return go(null); }
   const wasIn = !!state.knownUid;
   state.knownUid = uid; state.givenCache = null; friendCache.clear(); state.wroteCache = null;
   hbId = null; clearInterval(state.hbTimer);
   await refreshMe();
   if (api.uid !== uid) return;
-  paintAcct(); startHeartbeat();
+  paintAcct(); startHeartbeat(); startChatWatch();
   const f = state.afterAuth; state.afterAuth = null;
   if (uid && !wasIn) toast(state.me?.sky ? t("welcomeBack", { n: state.me.sky.name }) : f ? t("signedIn") : t("signedInNew"));
-  if (f && uid) f(); else if (state.id) mount(); else render();
+  if (f && uid) f(); else if (state.id || state.chatView) mount(); else render();
 }
 
 function genderPicker(onPick) {
@@ -1365,10 +1848,11 @@ function renderHome() {
     const statBox = h("div", { id: "progress" });
     parts.push(h("div", { class: "card" },
       h("div", { class: "me" }, h("div", { html: avatarSvg(myAv()) }),
-        h("div", {}, h("h1", { class: "title", style: "font-size:26px" }, t("skyOf", { n: my.name })), h("div", { class: "muted small-t" }, t("writeFriends")))),
+        h("div", {}, h("h1", { class: "title", style: "font-size:26px" }, t("skyOf", { n: my.name })), titleEl({ title: my.title, avatar: myAv() }), h("div", { class: "muted small-t" }, t("writeFriends")))),
       statBox,
       h("button", { class: "btn primary", type: "button", onclick: () => go(my.id) }, "🌙 ", t("goMySky")),
       h("button", { class: "btn ghost", type: "button", onclick: () => openCollection(my.id) }, "🎁 ", t("collection")),
+      h("button", { class: "btn ghost", type: "button", onclick: () => goChat("list") }, "💬 ", t("chats")),
       open ? null : [h("p", { class: "muted small-t", style: "margin:16px 0 0" }, t("shareMine")), shareButtons(my.id)]));
     api.counts(my.id).then((st) => {
       if (state.id) return;
@@ -1393,7 +1877,9 @@ function renderHome() {
         const { id, existed } = await api.createSky(name, myAv());
         clearTimeout(slow);
         if (existed) { await refreshMe(); toast(t("alreadySky")); return go(id); }
-        setMySky({ id, name, avatar: myAv(), theme: "night" }, true); ls.set("nujoum_from", name);
+        const ttl = ls.get("nujoum_title", "");
+        setMySky({ id, name, avatar: myAv(), theme: "night", title: ttl }, true); ls.set("nujoum_from", name);
+        if (ttl) api.updateSky(id, { title: ttl }).catch(() => {});
         go(id); startHeartbeat(); paintAcct();
         setTimeout(() => openSheet(t("readyTitle"), h("p", { class: "muted", style: "margin-top:0" }, t("readyText")), ...shareButtons(id),
           h("button", { class: "btn primary", type: "button", onclick: closeSheet }, t("letsGo"))), 700);
@@ -1470,7 +1956,8 @@ function agoText(ms) {
   const s = Math.max(0, (Date.now() - ms) / 1000);
   if (s < 300) return t("online");
   const m = Math.round(s / 60), hh = Math.round(s / 3600), dd = Math.round(s / 86400);
-  return t("seenAgo", { x: m < 60 ? t("uMin", { n: m }) : hh < 24 ? t("uH", { n: hh }) : t("uD", { n: dd }) });
+  const u = (k, n) => t(k + (lang === "ar" ? arN(n) : ""), { n });
+  return t("seenAgo", { x: m < 60 ? u("uMin", m) : hh < 24 ? u("uH", hh) : u("uD", dd) });
 }
 const isOnline = (ms) => ms && Date.now() - ms < 300000;
 const tg = (key, av) => (lang === "ar" && parseAv(av).g === 1 && T.ar[key + "_f"] ? T.ar[key + "_f"] : t(key));
@@ -1498,6 +1985,9 @@ async function loadFriends(list) {
     const c = state.wroteCache;
     const stars = c && c.id === my.id && Date.now() - c.at < 300000 ? c.stars : await api.stars(my.id).catch(() => []);
     state.wroteCache = { id: my.id, at: Date.now(), stars };
+    await Promise.all(stars.filter((st) => !st.sky && !st.anon && !/^demo/.test(st.uid)).slice(0, 30).map(async (st) => {   // ami qui a créé son ciel après avoir écrit
+      const sid = await api.skyOf(st.uid).catch(() => null); if (sid && sid !== my.id) st.sky = sid;
+    }));
     stars.forEach((st) => st.sky && wrote.set(st.sky, st.from));
     if (!alive()) return;
   }
@@ -1524,15 +2014,215 @@ function paintFriend(row, sky, gave, wroteMe) {
   row.dataset.on = on ? 1 : 0; row.dataset.seen = sky.lastSeen || 0;
   row.onclick = () => go(sky.id, gave ? null : "deposit");
   const status = !sky.lastSeen ? tg("neverSeen", av) : on ? tg("online", av) : agoText(sky.lastSeen);
-  row.replaceChildren(
-    h("div", { class: "favatar", html: avatarSvg(av) }, on ? h("i", { class: "dot" }) : null),
+  const canChat = gave && wroteMe && sky.ownerUid && api.uid && mine().length;
+  row.replaceChildren(...[
+    h("div", { class: "favatar" }, avatarImg(av), on ? h("i", { class: "dot" }) : null),
     h("div", { class: "fmeta" },
-      h("b", {}, cleanName(sky.name)),
+      h("b", { dir: "auto" }, cleanName(sky.name)), titleEl(sky),
       h("span", { class: on ? "on" : "" }, status),
-      wroteMe ? h("span", { class: "tag" }, tg("wroteYou", av)) : null),
-    gave ? h("span", { class: "given" }, t("starGiven"))
-      : h("span", { class: "chip" }, t("write")));
+      h("span", { class: "tags" }, wroteMe ? h("span", { class: "tag" }, tg("wroteYou", av)) : null, gave ? h("span", { class: "given" }, t("starGiven")) : null)),
+    gave ? null : h("span", { class: "chip" }, t("write")),
+    canChat ? h("button", { class: "fchat", type: "button", "aria-label": t("startChat"), onclick: (e) => { e.stopPropagation(); startChatWith(sky.ownerUid); } }, "💬") : null,
+  ].filter(Boolean));
 }
+
+
+/* ---------- Chat entre amis ---------- */
+let chatUnsub = null, seenT = null, chatListEl = null;
+const toastAt = {};
+function maybeSeen() {
+  const c = (state.chats || []).find((x) => x.id === state.chatView);
+  if (c && isUnread(c) && document.visibilityState === "visible") { clearTimeout(seenT); seenT = setTimeout(() => api.markSeen(c.id), 1200); }
+}
+document.addEventListener("visibilitychange", () => maybeSeen());
+const chatHidden = () => ls.get("nujoum_hidden_chats_" + (api.uid || "x"), {});
+const otherOf = (c) => c.members.find((m) => m !== api.uid) || "";
+const isUnread = (c) => c.last?.from && c.last.from !== api.uid && c.lastAt > (c.seen?.[api.uid] || 0);
+const visibleChats = () => (state.chats || []).filter((c) => (c.last?.from || c.lastAt > (chatHidden()[c.id] || 0)) && !(chatHidden()[c.id] >= c.lastAt))
+  .sort((a, b) => b.lastAt - a.lastAt);
+function startChatWatch() {
+  if (chatUnsub) { chatUnsub(); chatUnsub = null; }
+  state.chats = [];
+  const b = $("#chatBtn");
+  if (!api.uid) { if (b) b.hidden = true; return; }
+  if (b) { b.hidden = false; b.onclick = () => goChat("list"); }
+  let first = true;
+  chatUnsub = api.watchChats((list) => {
+    if (!list) return;
+    const prev = new Map((state.chats || []).map((c) => [c.id, c.lastAt]));
+    state.chats = list;
+    if (!first) list.forEach((c) => {
+      if (isUnread(c) && c.lastAt > (prev.get(c.id) || 0) && state.chatView !== c.id && Date.now() - (toastAt[c.id] || 0) > 15000) {
+        toastAt[c.id] = Date.now(); chatName(c).then((n) => toast(t("newMsgToast", { n })));
+      }
+    });
+    first = false;
+    state.chatsLoaded = true;
+    paintChatBadge(); maybeSeen();
+    if (state.chatView && state.chatView !== "list") {
+      if (!list.some((c) => c.id === state.chatView)) { toast(t("chatLocked")); return goChat("list"); }
+      state.paintBlocked?.();
+    }
+    if (state.chatView === "list") renderChats(true);
+  });
+}
+function paintChatBadge() {
+  const n = visibleChats().filter(isUnread).length, i = $("#chatBtn .ubadge");
+  if (!i) return; i.hidden = !n; i.textContent = n > 9 ? "9+" : String(n);
+}
+async function chatSky(c) { const sid = c.skies?.[otherOf(c)]; return sid ? friendSky(sid) : null; }
+async function chatName(c) { const sk = await chatSky(c).catch(() => null); return sk ? cleanName(sk.name) : "…"; }
+function timeLabel(ms) {
+  const d = new Date(ms), now = new Date(), y = new Date(now); y.setDate(now.getDate() - 1);
+  const hm = d.toLocaleTimeString(lang === "ar" ? "ar-MA" : "fr-FR", { hour: "2-digit", minute: "2-digit" });
+  if (d.toDateString() === now.toDateString()) return hm;
+  if (d.toDateString() === y.toDateString()) return t("yesterday");
+  return d.toLocaleDateString(lang === "ar" ? "ar-MA" : "fr-FR", { day: "numeric", month: "short" });
+}
+function dayLabel(ms) {
+  const d = new Date(ms), now = new Date(), y = new Date(now); y.setDate(now.getDate() - 1);
+  if (d.toDateString() === now.toDateString()) return t("today");
+  if (d.toDateString() === y.toDateString()) return t("yesterday");
+  return d.toLocaleDateString(lang === "ar" ? "ar-MA" : "fr-FR", { weekday: "long", day: "numeric", month: "long" });
+}
+async function startChatWith(otherUid) {
+  if (!api.uid) return requireUser("general", () => startChatWith(otherUid));
+  if (!mine().length) return toast(t("needSky"));
+  try { const cid = await api.openChat(otherUid); goChat(cid); }
+  catch (e) { console.error(e); toast(e.code === "nosky" ? t("needSky") : e.code === "locked" ? t("chatLocked") : errMsg(e)); }
+}
+function renderChats(silent) {
+  if (silent) { if (chatListEl?.isConnected) fillChatRows(chatListEl); return; }
+  const list = h("div"); chatListEl = list;
+  const parts = [demoBar(), h("div", { class: "card" }, h("h1", { class: "title", style: "font-size:28px" }, "💬 ", t("chats")), list)];
+  if (!api.uid) {
+    list.append(h("p", { class: "muted" }, t("chatEmpty")), h("button", { class: "btn primary", type: "button", onclick: () => openSignIn("general") }, t("signIn")));
+    return show(...parts);
+  }
+  fillChatRows(list);
+  show(...parts, friendsCard());
+}
+function fillChatRows(list) {
+  list.replaceChildren();
+  const chats = visibleChats();
+  if (!chats.length) list.append(h("p", { class: "muted", style: "margin:6px 0 0" }, mine().length ? t("chatEmpty") : t("needSky")));
+  chats.forEach((c) => {
+    const row = h("button", { class: "crow", type: "button", onclick: () => goChat(c.id) });
+    const unr = isUnread(c);
+    const fill = (sk) => {
+      const av = sk?.avatar || DEFAULT_AV, on = sk && isOnline(sk.lastSeen);
+      const prev = c.last?.text ? (c.last.from === api.uid ? "✓ " : "") + c.last.text : t("msgEmpty");
+      row.replaceChildren(
+        h("div", { class: "favatar" }, avatarImg(av), on ? h("i", { class: "dot" }) : null),
+        h("div", { class: "cm" }, h("b", { dir: "auto" }, sk ? cleanName(sk.name) : "…"), titleEl(sk), h("span", { class: unr ? "unr" : "", dir: "auto" }, prev)),
+        h("div", { class: "ct" }, c.last?.text ? timeLabel(c.lastAt) : "", unr ? h("i", { class: "dotbadge" }) : null));
+    };
+    fill(null); chatSky(c).then(fill).catch(() => {});
+    list.append(row);
+  });
+  if (mine().length) list.append(h("p", { class: "muted small-t", style: "margin:14px 0 0" }, t("chatHint")));
+}
+function renderChat(cid) {
+  if (!api.uid || !cid.split("_").includes(api.uid)) { renderChats(); return; }
+  const c0 = (state.chats || []).find((c) => c.id === cid);
+  const other = c0 ? otherOf(c0) : cid.split("_").find((u) => u !== api.uid);
+  const whoName = h("b", {}, "…"), whoStatus = h("span", {}), whoAv = h("div", { html: avatarSvg(DEFAULT_AV) }), whoTitle = h("span", {});
+  let sky = null;
+  const head = h("div", { class: "chat-head" },
+    h("button", { class: "back", type: "button", "aria-label": lang === "ar" ? "رجوع" : "Retour", onclick: () => (history.state?.nj ? history.back() : goChat("list")) }, "←"),
+    h("button", { class: "who", type: "button", onclick: () => sky && go(sky.id) }, whoAv, h("div", { style: "min-width:0" }, whoName, whoTitle, whoStatus)),
+    h("button", { class: "menu", type: "button", "aria-label": lang === "ar" ? "خيارات" : "Options", onclick: () => openChatMenu(cid, sky) }, "⋮"));
+  const box = h("div", { class: "msgs" }, h("div", { class: "spin", style: "margin:20px auto" }));
+  const ta = h("textarea", { rows: 1, maxlength: 500, placeholder: t("typeMsg"), enterkeyhint: "send", autocomplete: "off" });
+  const sendB = h("button", { class: "sendb", type: "button", "aria-label": t("sendMsg") }, "➤");
+  const note = h("div", { class: "chat-note", hidden: true });
+  const composer = h("div", { class: "composer" }, ta, sendB);
+  const grow = () => { ta.style.height = "auto"; ta.style.height = Math.min(120, ta.scrollHeight) + "px"; box.style.paddingBottom = (composer.offsetHeight + 20) + "px"; };
+  if (window.visualViewport) { const vv = () => { if (state.chatView === cid && nearBottom()) toBottom(); }; visualViewport.addEventListener("resize", vv); state.vvOff = () => visualViewport.removeEventListener("resize", vv); }
+  ta.addEventListener("input", () => grow());
+  show(demoBar(), head, h("div", { class: "safety" }, "🛡️ ", t("safetyNote")), box, note, composer);
+  const nearBottom = () => window.innerHeight + window.scrollY >= document.body.scrollHeight - 160;
+  const toBottom = () => window.scrollTo(0, document.body.scrollHeight);
+  const paintHead = (sk) => {
+    sky = sk; if (!sk) return;
+    const av = sk.avatar || DEFAULT_AV, on = isOnline(sk.lastSeen);
+    whoAv.innerHTML = avatarSvg(av); whoName.textContent = cleanName(sk.name);
+    const ti = titleEl(sk); whoTitle.replaceChildren(...(ti ? [ti] : []));
+    whoStatus.className = on ? "on" : ""; whoStatus.textContent = !sk.lastSeen ? tg("neverSeen", av) : on ? tg("online", av) : agoText(sk.lastSeen);
+  };
+  (async () => { const sid = c0?.skies?.[other] || (await api.skyOf(other).catch(() => null)); if (sid) paintHead(await friendSky(sid).catch(() => null)); })();
+  const paintBlocked = () => {
+    const c = (state.chats || []).find((x) => x.id === cid);
+    const bl = c?.blockedBy || [];
+    const mineB = bl.includes(api.uid), theirs = bl.some((u) => u !== api.uid);
+    composer.hidden = mineB || theirs; note.hidden = !(mineB || theirs);
+    note.textContent = mineB ? t("youBlocked") : theirs ? t("theyBlocked") : "";
+  };
+  paintBlocked(); state.paintBlocked = paintBlocked;
+  let lastCount = -1;
+  state.msgUnsub = api.watchMsgs(cid, (msgs) => {
+    if (state.chatView !== cid) return;
+    if (!msgs) { box.replaceChildren(h("p", { class: "chat-note" }, t("offline"))); return; }
+    const stick = lastCount < 0 || nearBottom();
+    let lastDay = "";
+    const nodes = [];
+    if (!msgs.length) nodes.push(h("p", { class: "chat-note" }, t("msgEmpty")));
+    msgs.forEach((m) => {
+      const dl = new Date(m.at).toDateString();
+      if (dl !== lastDay) { lastDay = dl; nodes.push(h("div", { class: "day" }, dayLabel(m.at))); }
+      nodes.push(h("div", { class: "bub " + (m.from === api.uid ? "me" : "them") + (m.pending ? " pending" : "") }, h("span", { dir: "auto" }, String(m.text || "")),
+        h("span", { class: "t" }, new Date(m.at).toLocaleTimeString(lang === "ar" ? "ar-MA" : "fr-FR", { hour: "2-digit", minute: "2-digit" }))));
+    });
+    box.replaceChildren(...nodes);
+    if (stick) setTimeout(toBottom, 30);
+    lastCount = msgs.length;
+    paintBlocked();
+    maybeSeen();
+  });
+  const doSend = async () => {
+    const text = ta.value.replace(/\s+$/g, "").replace(/^\s+/g, "").slice(0, 500);
+    if (!text) return;
+    const cNow = (state.chats || []).find((x) => x.id === cid);
+    if (cNow?.blockedBy?.length) return toast(cNow.blockedBy.includes(api.uid) ? t("youBlocked") : t("theyBlocked"));
+    if (isRude(text)) return toast(t("msgFiltered"));
+    if (hasContact(text)) return toast(t("noLinks"));
+    if (Date.now() - (state.lastSend || 0) < 1100) return toast(t("tooFast"));
+    state.lastSend = Date.now();
+    ta.value = ""; grow(); toBottom(); ta.focus({ preventScroll: true });
+    Promise.resolve(api.sendMsg(cid, text)).catch((e) => {
+      console.error(e);
+      if (!ta.value) { ta.value = text; grow(); }
+      const cc = (state.chats || []).find((x) => x.id === cid);
+      toast(cc?.blockedBy?.length ? t("theyBlocked") : e.code === "permission-denied" || e.code === "fast" ? t("tooFast") : errMsg(e));
+    });
+  };
+  sendB.onclick = doSend;
+  ta.addEventListener("keydown", (e) => { if (e.key === "Enter" && !e.shiftKey && !("ontouchstart" in window)) { e.preventDefault(); doSend(); } });
+  api.markSeen(cid);
+}
+function openChatMenu(cid, sky) {
+  const c = (state.chats || []).find((x) => x.id === cid);
+  const mineB = (c?.blockedBy || []).includes(api.uid), n = sky ? cleanName(sky.name) : "…";
+  const blockBtn = h("button", { class: "btn ghost danger", type: "button", onclick: async (e) => {
+    const b = e.currentTarget;
+    if (!mineB && !b.dataset.armed) { b.dataset.armed = "1"; b.textContent = t("blockConfirm", { n }); setTimeout(() => { if (b.isConnected) { delete b.dataset.armed; b.textContent = t("blockUser"); } }, 5000); return; }
+    try { await api.setBlocked(cid, !mineB); closeSheet(); toast(mineB ? t("unblock") + " ✓" : t("blocked", { n })); if (state.chatView === cid) setTimeout(() => mount(), 300); }
+    catch (e2) { console.error(e2); toast(errMsg(e2)); }
+  } }, mineB ? t("unblock") : t("blockUser"));
+  openSheet(n,
+    sky ? h("button", { class: "btn ghost", type: "button", onclick: () => go(sky.id) }, "🌙 ", t("seeSky")) : null,
+    blockBtn,
+    h("button", { class: "btn ghost", type: "button", onclick: () => {
+      const hdn = chatHidden(); hdn[cid] = c?.lastAt || Date.now(); ls.set("nujoum_hidden_chats_" + (api.uid || "x"), hdn); closeSheet(); goChat("list"); paintChatBadge();
+    } }, t("deleteChat")));
+}
+const avCache = new Map();
+function avatarImg(code, cls = "av") {
+  const k = String(code || DEFAULT_AV); let u = avCache.get(k);
+  if (!u) { u = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(avatarSvg(k).replace("<svg ", '<svg xmlns="http://www.w3.org/2000/svg" ')); avCache.set(k, u); }
+  return h("img", { class: cls, src: u, alt: "", decoding: "async", style: "aspect-ratio:100/112" });
+}
+function titleEl(sk) { const ti = sk && titleOf(sk.title); return ti ? h("span", { class: "ttl" }, titleText(ti, sk.avatar || DEFAULT_AV)) : null; }
 
 /* Présence : la propriétaire signale qu'elle est là, toutes les minutes */
 let hbId = null;
@@ -1551,7 +2241,9 @@ function startHeartbeat() {
 }
 
 const plural = (n, one, many) => t(n <= 1 ? one : many);
-const ptsLabel = (n) => (n === 1 ? t("needPts1", { n }) : t("needPts", { n }));
+// Arabe : clé + "1" (1), "2" (duel), "3" (3 à 10, pluriel), sinon clé de base (0 / 11+, singulier)
+const arN = (n) => { const m = n % 100; return n === 1 ? "1" : n === 2 ? "2" : m >= 3 && m <= 10 ? "3" : ""; };
+const ptsLabel = (n) => (lang === "ar" ? t("needPts" + arN(n), { n }) : n === 1 ? t("needPts1", { n }) : t("needPts", { n }));
 function progressEl(st) {
   const nx = nextReward(st), p = pts(st);
   const pct = nx ? Math.round((p / nx.need) * 100) : 100;
@@ -1565,7 +2257,7 @@ function progressEl(st) {
 }
 function paintProgress() { const el = $("#progress"); if (el && state.stats) el.replaceChildren(progressEl(state.stats)); }
 
-function starsLabel(n) { return n === 0 ? t("nStars0") : n === 1 ? t("nStars1") : t("nStarsN", { c: n }); }
+function starsLabel(n) { return n === 0 ? t("nStars0") : lang === "ar" ? t("nStars" + (arN(n) || "N"), { c: n }) : n === 1 ? t("nStars1") : t("nStarsN", { c: n }); }
 function paintCount() {
   const el = $("#count"); if (el) el.textContent = state.starsLoaded ? starsLabel(state.stars.length) : "…";
   const e = $("#skyEmpty"); if (e) e.hidden = !state.starsLoaded || state.stars.length > 0;
@@ -1576,7 +2268,7 @@ function renderSky() {
   const parts = [demoBar(), skyEl({ withStars: true, theme: sky.theme, host: sky.avatar || DEFAULT_AV })];
 
   const info = h("div", { class: "card" },
-    h("h1", { class: "title" }, t("skyOf", { n: sky.name })),
+    h("h1", { class: "title" }, t("skyOf", { n: sky.name })), titleEl(sky),
     h("div", { class: "muted", id: "count" }, state.starsLoaded ? starsLabel(state.stars.length) : "…"));
   parts.push(info);
 
@@ -1604,6 +2296,7 @@ function renderSky() {
         h("button", { class: "btn ghost", type: "button", onclick: openDeposit }, t("editStar")));
       else if (devBlocked(sky.id)) info.append(h("div", { class: "banner teal" }, "📱", h("span", {}, t("deviceSelf", { n: cleanName(sky.name) }))));
       else parts.push(h("div", { class: "cta-bar" }, h("button", { class: "btn primary", type: "button", onclick: openDeposit }, t("ctaWrite", { n: cleanName(sky.name) }))));
+      if (!devBlocked(sky.id)) info.append(h("button", { class: "btn ghost mystery-btn", type: "button", onclick: openMystery }, t("mysteryBtn")));
     }
     parts.push(h("div", { class: "card center" },
       mine().length ? h("button", { class: "btn ghost", type: "button", onclick: () => go(mine()[0].id) }, t("mySkyBtn"))
@@ -1644,9 +2337,9 @@ function paintStars() {
     state.seen.add(s.uid);
     const size = { wish: 28, doua: 26, memory: 24, thanks: 24 }[s.kind] || 26;
     return h("button", {
-      class: "star" + (isMine ? " mine" : "") + (open && state.owner ? " open" : "") + (fresh ? " fresh" : ""),
+      class: "star" + (isMine ? " mine" : "") + (s.anon ? " mystery" : "") + (open && state.owner ? " open" : "") + (fresh ? " fresh" : ""),
       type: "button", style: `left:${x.toFixed(1)}%;top:${y.toFixed(1)}%;--s:${size}px;--dl:${(seeded(s.uid)() * 3).toFixed(2)}s`,
-      "aria-label": t("sealed", { f: cleanName(s.from) }),
+      "aria-label": s.anon ? t("mysterySealed") : t("sealed", { f: cleanName(s.from) }),
       html: starSvg(s.color),
       onclick: () => onStar(s),
     });
@@ -1657,17 +2350,18 @@ function onStar(s) {
   if (s.uid === api.uid && !isOpen()) return openDeposit();
   const av = s.av || DEFAULT_AV;
   const giveBack = h("div");
-  const addGive = (sid) => { if (sid && state.owner && !mine().some((m) => m.id === sid) && giveBack.isConnected !== false)
+  const addGive = (sid) => { if (sid && state.owner && !mine().some((m) => m.id === sid))
     giveBack.replaceChildren(h("button", { class: "btn primary", type: "button", onclick: () => go(sid, "deposit") }, tg("giveBack", av))); };
-  if (state.owner && !isOpen()) { if (s.sky) addGive(s.sky); else api.skyOf(s.uid).then(addGive).catch(() => {}); }
+  if (state.owner && !isOpen() && !s.anon) { if (s.sky) addGive(s.sky); else api.skyOf(s.uid).then(addGive).catch(() => {}); }
   const del = state.owner ? h("button", { class: "btn ghost danger", type: "button", onclick: async (e) => {
     const b = e.currentTarget;
     if (!b.dataset.armed) { b.dataset.armed = "1"; b.textContent = t("confirmHide"); setTimeout(() => { if (b.isConnected) { delete b.dataset.armed; b.textContent = t("deleteStar"); } }, 4000); return; }
     try { await api.removeStar(state.sky.id, s.uid); closeSheet(); toast(t("starDeleted")); } catch (e2) { console.error(e2); toast(errMsg(e2)); }
   } }, t("deleteStar")) : null;
-  const txt = isOpen() ? t("openedStar", { f: cleanName(s.from), n: cleanName(state.sky.name) }) : t("sealed", { f: cleanName(s.from) });
-  openSheet(t("sealedTitle"),
-    h("div", { class: "celebrate" }, h("div", { html: avatarSvg(av) }), h("b", {}, cleanName(s.from)),
+  const txt = s.anon ? (isOpen() ? t("mysteryOpened") : t("mysterySealed"))
+    : isOpen() ? t("openedStar", { f: cleanName(s.from), n: cleanName(state.sky.name) }) : t("sealed", { f: cleanName(s.from) });
+  openSheet(s.anon ? t("mysteryTitle") : t("sealedTitle"),
+    h("div", { class: "celebrate" }, s.anon ? h("div", { class: "mystery-av" }, "🤫") : h("div", { html: avatarSvg(av) }), h("b", {}, fromOf(s)),
       h("p", { class: "muted", style: "margin:0" }, txt)), giveBack, del);
 }
 
@@ -1705,7 +2399,7 @@ function openDeposit() {
     if (!from || !text) { err.textContent = t("tooShort"); return; }
     if (isRude(from)) { err.textContent = t("filterName"); return; }
     if (isRude(text)) { err.textContent = t("filter"); return; }
-    if (state.stars.some((s) => s.uid !== api.uid && norm(s.from) === norm(from))) { err.textContent = t("dupName", { n: from }); return; }
+    if (state.stars.some((s) => s.uid !== api.uid && !s.anon && norm(s.from) === norm(from))) { err.textContent = t("dupName", { n: from }); return; }
     const mine0 = state.stars.find((s) => s.uid === api.uid);
     if (state.myMsg && mine0 && Date.now() - (mine0.createdAt || 0) < 21000) { err.textContent = t("waitEdit"); return; }
     btn.disabled = true; err.textContent = "";
@@ -1728,6 +2422,52 @@ function openDeposit() {
     h("label", { class: "l" }, t("message")), textIn, counter,
     h("p", { class: "muted small-t" }, t("beKind")), err, btn);
   openSheet(state.myMsg ? t("editStar") : t("leaveStar"), form);
+}
+
+/* Étoile mystère : une seule par compte, coûte 5 points, auteur jamais affiché */
+async function openMystery() {
+  if (isOpen()) return toast(t("closed"));
+  if (state.owner) return toast(t("selfWrite"));
+  const skyId = state.sky?.id;
+  if (!api.uid) return requireUser("write", () => { if (state.sky?.id === skyId) { mount(); setTimeout(openMystery, 600); } });
+  if (devBlocked(skyId)) return toast(t("deviceSelf", { n: cleanName(state.sky.name) }));
+  openSheet(t("mysteryTitle"), h("div", { class: "spin", style: "margin:20px auto" }));
+  const st = await api.counts(mine()[0]?.id).catch(() => null);
+  if (state.sky?.id !== skyId) return;
+  const p = pts(st);
+  const info = [h("div", { class: "mystery-av", style: "margin:0 auto 6px" }, "🤫"), h("p", { class: "muted", style: "margin-top:0" }, t("mysteryInfo"))];
+  if (!st || st.anonUsed) return openSheet(t("mysteryTitle"), ...info, h("div", { class: "banner teal" }, "✨", h("span", {}, t("mysteryUsed"))));
+  if (p < ANON_COST) return openSheet(t("mysteryTitle"), ...info, h("div", { class: "banner teal" }, "⭐", h("span", {}, t("mysteryNeed", { p }))));
+  let kind = "wish", color = "gold";
+  const textIn = h("textarea", { maxlength: MAX_TEXT, placeholder: "…" });
+  const counter = h("div", { class: "counter", dir: "ltr" });
+  const upd = () => { counter.textContent = `${textIn.value.length} / ${MAX_TEXT}`; };
+  textIn.addEventListener("input", upd); upd();
+  const kindBox = h("div", { class: "chips" }), colorBox = h("div", { class: "swatches" });
+  const drawKinds = () => kindBox.replaceChildren(...Object.keys(KINDS).map((k) =>
+    h("button", { class: "chip", type: "button", "aria-pressed": String(k === kind), onclick: () => { kind = k; drawKinds(); } }, KINDS[k] + " " + t("kind_" + k))));
+  const drawColors = () => colorBox.replaceChildren(...Object.keys(COLORS).map((c) =>
+    h("button", { class: "swatch", type: "button", "aria-label": c, "aria-pressed": String(c === color), html: starSvg(c), onclick: () => { color = c; drawColors(); } })));
+  drawKinds(); drawColors();
+  const err = h("div", { class: "err" });
+  const btn = h("button", { class: "btn primary", type: "submit" }, t("mysterySend"));
+  const form = h("form", { onsubmit: async (e) => {
+    e.preventDefault();
+    const text = textIn.value.trim().slice(0, MAX_TEXT);
+    if (!text) { err.textContent = t("tooShort"); return; }
+    if (isRude(text)) { err.textContent = t("filter"); return; }
+    btn.disabled = true; err.textContent = "";
+    try {
+      await api.saveAnon(skyId, { kind, color, text });
+      ls.set("nujoum_pts_" + (api.uid || "x"), Math.max(0, p - ANON_COST));
+      closeSheet(); toast(t("mysterySent", { n: state.sky?.name || "" })); if (state.sky?.id === skyId) renderSky();
+    } catch (e2) { console.error(e2); err.textContent = isOpen() ? t("closed") : e2?.code === "permission-denied" ? t("mysteryUsed") : errMsg(e2); btn.disabled = false; }
+  } },
+    h("label", { class: "l" }, t("kindQ")), kindBox,
+    h("label", { class: "l" }, t("color")), colorBox,
+    h("label", { class: "l" }, t("message")), textIn, counter,
+    h("p", { class: "muted small-t" }, t("mysteryRule")), err, btn);
+  openSheet(t("mysteryTitle"), ...info, form);
 }
 
 /* Après l'envoi : +1 point, cadeaux éventuels, et la suite */
@@ -1766,13 +2506,14 @@ async function openCollection(skyId, onSaved, tryItem) {
   state.collLoading = false;
   const cur = parseAv(tryItem ? wearing(tryItem) : myAv());
   let theme = validTheme(skyId && state.sky?.id === skyId ? state.sky.theme : ls.get("nujoum_theme", "night"));
+  let title = (skyId && state.sky?.id === skyId ? state.sky.title : null) ?? mine()[0]?.title ?? ls.get("nujoum_title", "");
   let tab = tryItem ? (CAT.acc.includes(tryItem) ? "acc" : CAT.eyes.includes(tryItem) ? "eyes" : "outfit") : "g";
   const lockMsg = (it) => toast(t("lockedToast", { k: it.need - pts(st), item: itemName(it, cur.g === 0) }));
   const preview = h("div"), tabsBox = h("div", { class: "tabs" }), optsBox = h("div");
   const paintPreview = () => { preview.innerHTML = avatarSvg(avCode(cur)); };
-  const tabs = ["g", "skin", "hair", "eyes", "mouth", "outfit", "acc", "theme"];
+  const tabs = ["g", "title", "skin", "hair", "eyes", "mouth", "outfit", "acc", "theme"];
   const drawTabs = () => tabsBox.replaceChildren(...tabs.map((k) =>
-    h("button", { class: "chip", type: "button", "aria-pressed": String(k === tab), onclick: () => { tab = k; drawTabs(); drawOpts(); } }, t("tab_" + k) + (k === "acc" || k === "theme" ? " 🎁" : ""))));
+    h("button", { class: "chip", type: "button", "aria-pressed": String(k === tab), onclick: () => { tab = k; drawTabs(); drawOpts(); } }, (k === "title" ? t("titleTab") : t("tab_" + k)) + (k === "acc" || k === "theme" || k === "title" ? " 🎁" : ""))));
   const swatches = (key, pal) => h("div", { class: "swatch-row", style: "margin-top:14px" }, pal.map((c, i) =>
     h("button", { class: "opt", type: "button", style: `background:${c}`, "aria-label": c, "aria-pressed": String(cur[key] === i), onclick: () => { cur[key] = i; paintPreview(); drawOpts(); } })));
   const grid = (key) => h("div", { class: "opts" }, CAT[key].map((it, i) => {
@@ -1801,6 +2542,16 @@ async function openCollection(skyId, onSaved, tryItem) {
       mouth: () => [grid("mouth")],
       outfit: () => [grid("outfit"), swatches("oc", OUTC)],
       acc: () => [grid("acc")],
+      title: () => [h("p", { class: "muted small-t", style: "margin:12px 0 4px" }, t("titlePick")),
+        h("div", { class: "titles" },
+          h("button", { class: "tpick", type: "button", "aria-pressed": String(!title), onclick: () => { title = ""; drawOpts(); } }, t("titleNone")),
+          TITLES.map((ti) => {
+            const ok = titleOk(ti, st);
+            const sub = ok ? null : ti.special ? (lang === "ar" ? ti.desc_ar : ti.desc_fr) : t("titleLocked", { k: ti.need - pts(st) });
+            return h("button", { class: "tpick" + (ok ? "" : " locked"), type: "button", "aria-pressed": String(title === ti.k),
+              onclick: () => { if (!ok) return toast(sub); title = ti.k; drawOpts(); } },
+              h("span", {}, titleText(ti, avCode(cur))), sub ? h("small", {}, "🔒 " + sub) : null);
+          }))],
       theme: () => [h("div", { class: "opts", style: "grid-template-columns:repeat(2,minmax(0,1fr))" }, CAT.theme.map((it) => {
         const ok = isUnlocked(it, st);
         return h("button", { class: "opt" + (ok ? "" : " locked"), type: "button", "data-need": ptsLabel(it.need), "aria-pressed": String(theme === it.k),
@@ -1813,10 +2564,15 @@ async function openCollection(skyId, onSaved, tryItem) {
   const saveBtn = h("button", { class: "btn primary", type: "button", onclick: async () => {
     saveBtn.disabled = true;
     const code = avCode(cur);
-    ls.set("nujoum_avatar", code); ls.set("nujoum_theme", theme);
+    ls.set("nujoum_avatar", code); ls.set("nujoum_theme", theme); ls.set("nujoum_title", title);
     try {
       const target = skyId || mine()[0]?.id;
-      if (target) { await api.updateSky(target, { avatar: code, theme }); if (state.sky?.id === target) { state.sky.avatar = code; state.sky.theme = theme; } }
+      if (target) {
+        await api.updateSky(target, { avatar: code, theme, title });
+        if (state.sky?.id === target) Object.assign(state.sky, { avatar: code, theme, title });
+        if (mine()[0]?.id === target) setMySky({ ...mine()[0], avatar: code, theme, title });
+        friendCache.delete(target);
+      }
       toast(t("saved")); closeSheet(); paintAcct(); onSaved ? onSaved() : render();
     } catch (e) { console.error(e); toast(t("errGeneric")); saveBtn.disabled = false; }
   } }, t("save"));
@@ -1834,8 +2590,8 @@ function msgCard(m, onRemoved) {
   const st = state.stars.find((s) => s.uid === m.uid);
   const c = COLORS[st?.color] || COLORS.gold;
   return h("div", { class: "msg", style: `--c:${c}` },
-    h("div", { class: "who", html: avatarSvg(st?.av || DEFAULT_AV, "av mini") },
-      h("span", {}, cleanName(m.from)), h("span", { class: "kind" }, "· " + (KINDS[m.kind] || "") + " " + t("kind_" + (KINDS[m.kind] ? m.kind : "wish")))),
+    h("div", { class: "who", html: m.anon || st?.anon ? '<span class="mystery-mini">🤫</span>' : avatarSvg(st?.av || DEFAULT_AV, "av mini") },
+      h("span", {}, m.anon || st?.anon ? t("mystery") : cleanName(m.from)), h("span", { class: "kind" }, "· " + (KINDS[m.kind] || "") + " " + t("kind_" + (KINDS[m.kind] ? m.kind : "wish")))),
     h("p", {}, String(m.text || "")),
     h("button", { class: "hide", type: "button", "aria-label": t("hide"), onclick: async (e) => {
       const b = e.currentTarget;
@@ -1903,12 +2659,13 @@ $("#view").replaceChildren(h("div", { class: "spin" }), h("p", { class: "center 
   try { api = CONFIG.firebase && !TEST_MODE ? await makeFirebase(CONFIG.firebase) : makeDemo(); }
   catch (e) { console.error(e); return renderError(); }
   ["nujoum_mine", "nujoum_pending_sky", "nujoum_given"].forEach(ls.del);        // anciennes versions (code secret)
-  state.id = validId(new URLSearchParams(location.search).get("c"));
+  readRoute();
   state.knownUid = api.uid;
   if (api.uid) { const c = ls.get("nujoum_me", null); if (c?.uid === api.uid) state.me = c; }
   paintAcct();
   mount();
   setInterval(tick, 1000);
+  startChatWatch();
   if (api.uid) refreshMe().then(() => { paintAcct(); startHeartbeat(); if (!state.id) render(); });
   api.onAuth((uid) => onAuthChange(uid));
   setTimeout(() => api.warmAuth?.(), 1500);

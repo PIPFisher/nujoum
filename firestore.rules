@@ -31,7 +31,31 @@ service cloud.firestore {
     }
     // L'auteur peut retirer son étoile avant l'ouverture ; le propriétaire peut toujours supprimer une étoile
     function canDelete(skyId, uid) {
-      return (signedIn() && me() == uid && !opened()) || (exists(skyDoc(skyId)) && isOwner(skyId));
+      return (signedIn() && me() == uid && !opened()) || (exists(skyDoc(skyId)) && isOwner(skyId))
+        || (signedIn() && !opened() && exists(anonDoc(me())) && get(anonDoc(me())).data.aid == uid);
+    }
+    // Étoile mystère : une seule par compte (users/{uid}/private/anon, jamais modifiable),
+    // rangée sous un identifiant au hasard pour que l'auteur ne soit pas visible.
+    function anonDoc(u) { return /databases/$(database)/documents/users/$(u)/private/anon; }
+    function canWriteAnon(skyId, aid) {
+      return signedIn() && !opened() && exists(skyDoc(skyId)) && !isOwner(skyId)
+        && !exists(anonDoc(me()))
+        && getAfter(anonDoc(me())).data.aid == aid
+        && getAfter(anonDoc(me())).data.sky == skyId;
+    }
+    function validAnonStar() {
+      return request.resource.data.keys().hasOnly(['from', 'kind', 'color', 'anon', 'createdAt'])
+        && request.resource.data.from == '?' && request.resource.data.anon == true
+        && validKind(request.resource.data.kind) && validColor(request.resource.data.color)
+        && request.resource.data.createdAt == request.time;
+    }
+    function validAnonMessage() {
+      return request.resource.data.keys().hasOnly(['from', 'kind', 'text', 'anon', 'createdAt'])
+        && request.resource.data.from == '?' && request.resource.data.anon == true
+        && validKind(request.resource.data.kind)
+        && request.resource.data.text is string
+        && request.resource.data.text.size() >= 1 && request.resource.data.text.size() <= 400
+        && request.resource.data.createdAt == request.time;
     }
     // Pas plus d'une modification toutes les 20 secondes
     function notTooFast() {
@@ -89,8 +113,9 @@ service cloud.firestore {
         && getAfter(acctDoc(me())).data.sky == skyId;
       // Le propriétaire peut changer son avatar, le décor de son ciel et signaler sa présence
       allow update: if isOwner(skyId)
-        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['avatar', 'theme', 'lastSeen'])
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['avatar', 'theme', 'title', 'lastSeen'])
         && validAv(request.resource.data.get('avatar', ''))
+        && request.resource.data.get('title', '') is string && request.resource.data.get('title', '').size() <= 24
         && validTheme(request.resource.data.get('theme', 'night'))
         && (!request.resource.data.diff(resource.data).affectedKeys().hasAny(['lastSeen'])
             || (request.resource.data.lastSeen == request.time
@@ -101,8 +126,10 @@ service cloud.firestore {
       // Partie visible des étoiles : prénom, type, couleur
       match /stars/{uid} {
         allow read: if true;
-        allow create: if canWriteOwn(skyId, uid) && validStar()
-          && existsAfter(/databases/$(database)/documents/skies/$(skyId)/messages/$(uid));
+        allow create: if (canWriteOwn(skyId, uid) && validStar()
+            && existsAfter(/databases/$(database)/documents/skies/$(skyId)/messages/$(uid)))
+          || (canWriteAnon(skyId, uid) && validAnonStar()
+            && existsAfter(/databases/$(database)/documents/skies/$(skyId)/messages/$(uid)));
         allow update: if canWriteOwn(skyId, uid) && validStar() && notTooFast();
         allow delete: if canDelete(skyId, uid);
       }
@@ -118,14 +145,90 @@ service cloud.firestore {
       match /messages/{uid} {
         allow get: if (signedIn() && me() == uid) || (isOwner(skyId) && opened());
         allow list: if isOwner(skyId) && opened();
-        allow create: if canWriteOwn(skyId, uid) && validMessage()
-          && existsAfter(/databases/$(database)/documents/skies/$(skyId)/stars/$(uid));
+        allow create: if (canWriteOwn(skyId, uid) && validMessage()
+            && existsAfter(/databases/$(database)/documents/skies/$(skyId)/stars/$(uid)))
+          || (canWriteAnon(skyId, uid) && validAnonMessage()
+            && existsAfter(/databases/$(database)/documents/skies/$(skyId)/stars/$(uid)));
         allow update: if canWriteOwn(skyId, uid) && validMessage() && notTooFast();
         allow delete: if canDelete(skyId, uid);
       }
     }
 
+    // ---------- Chat entre amis ----------
+    // Discussion possible seulement entre deux comptes qui ont chacun un ciel et qui se sont écrit une étoile chacun.
+    function chatDoc(c) { return /databases/$(database)/documents/chats/$(c); }
+    function skyOfAcct(u) { return get(acctDoc(u)).data.sky; }
+    function areFriends(a, b) {
+      let sa = skyOfAcct(a);
+      let sb = skyOfAcct(b);
+      return exists(/databases/$(database)/documents/skies/$(sa)/stars/$(b))
+        && exists(/databases/$(database)/documents/skies/$(sb)/stars/$(a));
+    }
+    function validNewChat(cid, d) {
+      let m0 = d.members[0];
+      let m1 = d.members[1];
+      let other = m0 == me() ? m1 : m0;
+      return d.keys().hasOnly(['members', 'skies', 'createdAt', 'lastAt', 'lastBy', 'last', 'seen', 'blockedBy'])
+        && d.lastBy.size() == 0
+        && d.members.size() == 2 && m0 < m1 && me() in d.members
+        && cid == m0 + '_' + m1
+        && d.skies.keys().hasOnly([m0, m1])
+        && d.skies[m0] == skyOfAcct(m0) && d.skies[m1] == skyOfAcct(m1)
+        && d.createdAt == request.time && d.lastAt == request.time
+        && d.last.keys().hasOnly(['from', 'text']) && d.last.from == '' && d.last.text == ''
+        && d.seen.size() == 0 && d.blockedBy.size() == 0
+        && areFriends(me(), other);
+    }
+    function validChatUpdate(d, old) {
+      let keys = d.diff(old).affectedKeys();
+      return keys.hasOnly(['last', 'lastAt', 'lastBy', 'seen', 'blockedBy'])
+        && (!keys.hasAny(['last', 'lastAt', 'lastBy']) || (
+              d.lastAt == request.time
+              && d.lastBy.diff(old.get('lastBy', {})).affectedKeys().hasOnly([me()]) && d.lastBy[me()] == request.time
+              && request.time > old.get('lastBy', {}).get(me(), timestamp.value(0)) + duration.value(1, 's')
+              && d.last.keys().hasOnly(['from', 'text', 'id']) && d.last.id is string && d.last.from == me()
+              && d.last.text is string && d.last.text.size() <= 100
+              && old.blockedBy.size() == 0 && d.blockedBy.size() == 0))
+        && (!keys.hasAny(['seen']) || (d.seen.diff(old.seen).affectedKeys().hasOnly([me()]) && d.seen[me()] == request.time))
+        && (!keys.hasAny(['blockedBy']) || (
+              d.blockedBy.toSet().difference(old.blockedBy.toSet()).hasOnly([me()])
+              && old.blockedBy.toSet().difference(d.blockedBy.toSet()).hasOnly([me()])));
+    }
+    match /chats/{cid} {
+      allow get: if signedIn() && resource != null && me() in resource.data.members;
+      allow list: if signedIn() && me() in resource.data.members;
+      allow create: if signedIn() && validNewChat(cid, request.resource.data);
+      allow update: if signedIn() && me() in resource.data.members && validChatUpdate(request.resource.data, resource.data);
+      allow delete: if false;
+      match /msgs/{mid} {
+        allow read: if signedIn() && me() in get(chatDoc(cid)).data.members;
+        allow create: if signedIn()
+          && me() in getAfter(chatDoc(cid)).data.members
+          && get(chatDoc(cid)).data.blockedBy.size() == 0
+          && getAfter(chatDoc(cid)).data.lastAt == request.time
+          && getAfter(chatDoc(cid)).data.last.id == mid
+          && request.resource.data.keys().hasOnly(['from', 'text', 'at'])
+          && request.resource.data.from == me()
+          && request.resource.data.text is string
+          && request.resource.data.text.size() >= 1 && request.resource.data.text.size() <= 500
+          && request.resource.data.at == request.time;
+        allow update: if false;
+        // Chacun peut effacer ses propres messages (suppression du compte)
+        allow delete: if signedIn() && resource.data.from == me();
+      }
+    }
+
     // Étoiles envoyées par chaque compte (pour les points et les badges)
+    match /users/{uid}/private/{docId} {
+      allow get: if signedIn() && me() == uid;
+      allow create: if signedIn() && me() == uid && docId == 'anon'
+        && request.resource.data.keys().hasOnly(['sky', 'aid', 'createdAt'])
+        && request.resource.data.createdAt == request.time
+        && request.resource.data.sky is string && request.resource.data.aid is string
+        && getAfter(/databases/$(database)/documents/skies/$(request.resource.data.sky)/stars/$(request.resource.data.aid)).data.anon == true;
+      allow update, delete: if false;
+    }
+
     match /users/{uid}/given/{skyId} {
       allow read: if signedIn() && me() == uid;
       allow create, update: if signedIn() && me() == uid
